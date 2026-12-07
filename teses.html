@@ -160,6 +160,42 @@ section.blk{padding:0 0 64px;scroll-margin-top:130px}
 .fontes{font-size:12px;color:var(--mut2);margin-top:12px;line-height:1.6}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--mut2);line-height:1.6}
 @media (max-width:900px){.hero-t,.placar,.radar,.mapa{grid-template-columns:1fr}.gatilhos{grid-template-columns:1fr}.hero-l h1,.hero-t h1{font-size:34px}}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ header.top .wrap{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:10px}
+ .logo{font-size:18px;white-space:nowrap}
+ nav.menu{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ nav.menu::-webkit-scrollbar{display:none}
+ nav.menu a{white-space:nowrap;padding:7px 12px;font-size:13.5px}
+ .hero-l{padding:36px 0 18px}.hero-l h1,.hero-t h1{font-size:30px}
+ .hero-l p,.hero-t p{font-size:15.5px}
+ .grid-t{grid-template-columns:1fr;padding-bottom:48px}
+ .hero-t{gap:22px;padding-top:14px}
+ .hero-t img{width:220px!important}
+ .tabs{top:0;overflow-x:auto;scrollbar-width:none;margin-bottom:20px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs a{white-space:nowrap;padding:12px 12px;font-size:14px}
+ .blk-h{flex-direction:column;align-items:flex-start;gap:8px}
+ .blk-h h2{font-size:24px}
+ .upd{white-space:normal}
+ section.blk{padding-bottom:44px}
+ .card{padding:16px}
+ .chart-wrap{height:250px}
+ .legend{flex-wrap:wrap;gap:10px 14px}
+ .legend .muted{margin-left:0!important;width:100%}
+ .kpi .v{font-size:22px}
+ .status .big{font-size:22px}
+ .svgbox{min-height:0;padding:14px 4px 34px}
+ .stage{width:90%}
+ .node{width:58px;height:58px;gap:0}
+ .node b{font-size:10.5px}
+ .node small{display:none}
+ .stage .centro b{font-size:13px}.stage .centro small{font-size:10.5px}
+ .painel h3{font-size:22px}
+ .nums{grid-template-columns:1fr 1fr}
+ .num b{font-size:18px}
+ .rep{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -242,7 +278,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;col
 <section class="blk" id="s-mapa">
 <div class="blk-h"><div><div class="kick">Mapa do ouroboros</div><h2>Quem financia quem</h2></div><div class="upd">relatórios atualizam após cada balanço</div></div>
 <div class="mapa">
-<div class="svgbox" id="mapbox"><div class="stage" id="stage"><div class="floor"></div><img class="ghost" src="teses/ouroboros/cobra-silhueta.png" alt="Silhueta do ouroboros, cobra mordendo a própria cauda, com as empresas da IA ao longo do corpo"><svg id="map" viewBox="0 0 600 619" aria-hidden="true"></svg><div class="centro"><b>O mesmo dinheiro</b><small>dá a volta no círculo</small></div></div><div class="hint">Clique numa empresa · mexa o mouse para girar</div></div>
+<div class="svgbox" id="mapbox"><div class="stage" id="stage"><div class="floor"></div><img class="ghost" src="teses/ouroboros/cobra-silhueta.png" alt="Silhueta do ouroboros, cobra mordendo a própria cauda, com as empresas da IA ao longo do corpo"><svg id="map" viewBox="0 0 600 619" aria-hidden="true"></svg><div class="centro"><b>O mesmo dinheiro</b><small>dá a volta no círculo</small></div></div><div class="hint">Toque ou clique numa empresa</div></div>
 <div class="card painel" id="painel"></div>
 </div>
 <div class="fontes">Acordos anunciados publicamente entre 2025 e 2026. Valores de contratos são os anunciados, que costumam ser plurianuais e podem mudar. Na versão do site, receita, lucro e capex do último trimestre das empresas listadas entram sozinhos pela base de dados da SEC (EDGAR) depois de cada balanço.</div>
