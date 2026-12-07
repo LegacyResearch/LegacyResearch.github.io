@@ -1,51 +1,51 @@
 {
   "atualizado": "2026-12-07",
   "proxima": "2026-12-10",
-  "nota": "Notícias da semana do lançamento, antes do marco zero. A cada 3 dias entram notícias novas.",
+  "nota": "Notícias desde 04/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-04",
-      "fonte": "WSJ, via Motley Fool",
-      "url": "https://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/",
-      "titulo": "OpenAI está abaixo das metas de receita do trimestre",
-      "porque": "É a ponta do ciclo que precisa pagar a conta. <b>Se o cliente final fatura menos que o esperado, o dinheiro que gira no círculo encolhe.</b>"
+      "data": "2026-12-06",
+      "fonte": "Bloomberg, via Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ai-computing-neoclouds-set-spend-050400364.html",
+      "titulo": "Bloomberg Intelligence corta em 40% gasto previsto das neoclouds",
+      "porque": "A projeção de capex de CoreWeave, Nebius e cia. até 2030 caiu de US$ 1,27 tri para US$ 755 bi. <b>É a bolha murchando devagar</b>, exatamente o cenário em que a tese aposta."
+    },
+    {
+      "data": "2026-12-07",
+      "fonte": "PiQ Markets",
+      "url": "https://piqmarkets.com/originals/morning-blast-7th-december-payrolls-go-negative-nvidia-s-late-10-q-and-openai-s",
+      "titulo": "Nvidia liga atraso do balanço a falhas em controles internos",
+      "porque": "Não é só papelada atrasada: a empresa no centro do círculo admite <b>fraqueza nos próprios controles</b>. Isso pesa na confiança sobre quem financia e vende ao mesmo tempo."
     },
     {
       "data": "2026-12-04",
-      "fonte": "Semafor, via Unusual Whales",
-      "url": "https://unusualwhales.com/news/nvidia-stock-falls-semafor-filing-delay-report-2026-12-04",
-      "titulo": "Nvidia cai cerca de 7% com atraso no relatório trimestral (10-Q)",
-      "porque": "Atraso de balanço na empresa que está no centro do ouroboros aumenta a dúvida sobre os números. <b>A Nasdaq caiu 2,37% no dia.</b>"
-    },
-    {
-      "data": "2026-12-04",
-      "fonte": "Share Talk",
-      "url": "https://www.share-talk.com/ftse-100-breaks-11000-for-first-time-as-ai-sell-off-hits-nvidia.md",
-      "titulo": "Bolsa de Londres passa de 11.000 pontos pela primeira vez",
-      "porque": "Mostra a lógica da tese funcionando: <b>bolsas com pouca tecnologia viraram abrigo</b> enquanto a IA balança. O caminho existe, mas por enquanto o dinheiro foi para Londres."
+      "fonte": "GuruFocus, via Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/ai/articles/coreweaves-4-3-billion-financing-160058971.html",
+      "titulo": "CoreWeave pega US$ 4,3 bi com chips de IA como garantia",
+      "porque": "A dívida líquida da CoreWeave mais que triplicou no ano, para uns US$ 42,7 bi. <b>O chip vira garantia do empréstimo que compra mais chip</b>: o ouroboros em versão crédito."
     }
   ],
   "contra": [
     {
       "data": "2026-12-04",
-      "fonte": "Money Times",
-      "url": "https://moneytimes.com.br/ibovespa-4-12-26-lils",
-      "titulo": "Dólar sobe 3,5% na semana e fecha a R$ 5,71",
-      "porque": "O pedágio fiscal apareceu antes da largada: <b>a tese começa com o dólar em R$ 5,71</b>. Para acertar, ele precisa terminar abaixo disso. O gatilho de saída é R$ 6,10."
+      "fonte": "InfoMoney / O Globo",
+      "url": "https://www.infomoney.com.br/politica/com-vetos-de-lula-novo-pacote-fiscal-desagrada-ao-mercado-antes-de-ser-apresentado/",
+      "titulo": "Novo pacote fiscal desagrada o mercado antes mesmo de sair",
+      "porque": "Na véspera do marco zero o dólar subiu 1,76% e os juros futuros de 2028 foram de 13,64% para 13,79%. <b>O pedágio fiscal é hoje o maior obstáculo da fuga</b>, e o pacote sai nesta segunda."
     },
     {
       "data": "2026-12-04",
-      "fonte": "BB Investalk / Broadcast",
-      "url": "https://investalk.bb.com.br/noticias/mercado/mercado-agora-04-12-26",
-      "titulo": "Ibovespa tem a quarta queda seguida, puxado por bancos",
-      "porque": "A bolsa brasileira caiu junto com Nova York. <b>A fuga ainda não descolou:</b> na semana do lançamento, o Brasil sofreu com o fiscal mais do que ganhou com o medo da IA."
+      "fonte": "BM&C News",
+      "url": "https://bmcnews.com.br/economia/investidores-estrangeiros-sacam-r-1-3-bi-da-b3-e-dezembro-fica-negativo/",
+      "titulo": "Estrangeiros tiram R$ 1,3 bi da B3 e dezembro fica negativo",
+      "porque": "Foi a terceira saída seguida, e o mês já acumula R$ 2 bi no vermelho. <b>O gringo ainda não está usando o Brasil como abrigo da IA.</b>"
     },
     {
-      "data": "2026-12-04",
-      "fonte": "Journal Arta",
-      "url": "https://journalarta.com/en/2026/12/05/nasdaq-composite-falls-2-37-as-chip-stocks-slide-at-friday-close/",
-      "titulo": "Emprego nos EUA cai 6 mil vagas em novembro",
-      "porque": "Recessão americana derruba todo mundo, inclusive emergentes. <b>É o cenário em que ninguém escapa da cobra.</b>"
+      "data": "2026-12-07",
+      "fonte": "Reuters, via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-dow-futures-drift-investors-110354057.html",
+      "titulo": "Mercado espera alta de juros do Fed nesta quarta",
+      "porque": "O consenso é de alta de 0,25 ponto nos EUA. <b>Juro americano subindo costuma fortalecer o dólar</b> e tirar dinheiro de emergentes, o que joga contra o real."
     }
   ]
 }
