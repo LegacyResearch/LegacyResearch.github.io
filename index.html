@@ -182,6 +182,7 @@
 .fc-s3 i { width:10px; height:10px; border-radius:50%; background:#F4F6F8; border:2px solid var(--acc); }
 .fc-canvas-wrap { position:relative; height:clamp(240px, 42vw, 360px); }
 #fc-grafico-png { width:100%; height:auto; border-radius:10px; display:block; }
+#fc-grafico-png[hidden], .fc-canvas-wrap[hidden] { display:none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .fc-card { animation:none; } #fc-grafico, #fc-grafico.revela { clip-path:none; transition:none; } .fc-pulso::after { animation:none; }
