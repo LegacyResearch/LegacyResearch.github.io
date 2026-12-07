@@ -118,32 +118,20 @@
 .fc-pulso::after { content:""; position:absolute; inset:0; border-radius:50%; background:#4ADE80; animation:fc-pulso 1.8s ease-out infinite; }
 @keyframes fc-pulso { from { transform:scale(1); opacity:.7; } to { transform:scale(3); opacity:0; } }
 
-/* ---------- cortina azul da transição ---------- */
-.fc-cortina { position:fixed; inset:0; z-index:100; background:var(--acc); visibility:hidden; pointer-events:none;
-  clip-path:circle(0px at var(--x, 50%) var(--y, 0%)); display:flex; align-items:center; justify-content:center; }
-.fc-cortina.abrindo { visibility:visible; clip-path:circle(150vmax at var(--x, 50%) var(--y, 0%)); transition:clip-path .65s cubic-bezier(.7,0,.25,1); }
-.fc-cortina.saindo { visibility:visible; clip-path:circle(150vmax at var(--x, 50%) var(--y, 0%)); transform:translateY(-100%); transition:transform .6s cubic-bezier(.7,0,.25,1); }
-.fc-cortina-marca { display:flex; flex-direction:column; align-items:center; gap:14px; color:#fff; opacity:0; transform:translateY(12px) scale(.96); transition:opacity .3s ease, transform .3s ease; }
-.fc-cortina.marca .fc-cortina-marca { opacity:1; transform:none; }
-.fc-cortina-marca span { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(22px, 4vw, 34px); letter-spacing:6px; }
-.fc-barra { display:block; width:160px; height:3px; background:rgba(255,255,255,.3); border-radius:3px; overflow:hidden; }
-.fc-barra b { display:block; height:100%; width:0; background:#fff; }
-.fc-cortina.marca .fc-barra b { width:100%; transition:width .6s cubic-bezier(.5,0,.2,1) .1s; }
-
 /* ---------- tela própria do painel ---------- */
 .fc-tela { position:fixed; inset:0; z-index:90; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; }
 .fc-tela[hidden] { display:none; }
 .fc-tela::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
   background-image:linear-gradient(#1A2130 1px, transparent 1px), linear-gradient(90deg, #1A2130 1px, transparent 1px); background-size:48px 48px;
   -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); }
-.fc-tela.fechando { opacity:0; transform:translateY(16px); transition:opacity .28s ease, transform .28s ease; }
 .fc-barra-topo { position:sticky; top:0; z-index:2; background:rgba(11,13,16,.85); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
 .fc-barra-topo-in { display:flex; align-items:center; justify-content:space-between; min-height:64px; max-width:1240px; margin:0 auto; padding:0 24px; }
-.fc-marca-mini { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:17px; }
-.fc-fechar { display:inline-flex; align-items:center; gap:10px; min-height:40px; padding:0 16px; border-radius:999px; border:1px solid #2A303A; background:transparent; color:var(--text);
-  font:600 14px Inter, system-ui, sans-serif; cursor:pointer; }
-.fc-fechar:hover { border-color:var(--acc); }
-.fc-fechar:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+.fc-marca-mini { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; letter-spacing:.5px; color:var(--text); text-decoration:none; white-space:nowrap; }
+.fc-nav { display:flex; gap:6px; }
+.fc-nav a { text-decoration:none; font:500 14px Inter, system-ui, sans-serif; color:var(--mut); padding:8px 14px; border-radius:999px; white-space:nowrap; }
+.fc-nav a:hover { color:var(--text); }
+.fc-nav a.on { color:var(--text); background:#1B2029; }
+@media (max-width:640px) { .fc-barra-topo-in { flex-wrap:wrap; padding:12px 18px 10px; gap:6px; } .fc-marca-mini { font-size:18px; } .fc-nav { width:100%; overflow-x:auto; scrollbar-width:none; } .fc-nav a { padding:7px 12px; font-size:13.5px; } }
 .fc-conteudo { position:relative; max-width:1240px; margin:0 auto; padding:22px 24px 32px; }
 .fc-cabeca { display:flex; align-items:flex-end; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; margin-bottom:16px; }
 .fc-cabeca h2 { margin:0 0 4px; font-size:clamp(26px, 3vw, 34px); }
@@ -184,17 +172,6 @@
   .fc-leitura .fc-leitura-texto { font-size:15.5px; }
 }
 
-/* entrada escalonada dos elementos */
-.fc-in { opacity:0; transform:translateY(18px); }
-.fc-tela.ativa .fc-in { opacity:1; transform:none; transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
-.fc-tela.ativa .fc-in:nth-child(1) { transition-delay:.05s; } .fc-tela.ativa .fc-in:nth-child(2) { transition-delay:.12s; }
-.fc-tela.ativa .fc-in:nth-child(3) { transition-delay:.19s; } .fc-tela.ativa .fc-in:nth-child(4) { transition-delay:.26s; }
-.fc-tela.ativa figure.fc-in { transition-delay:.4s; }
-.fc-card { animation:fc-sobe-card .5s cubic-bezier(.2,.7,.2,1) both; }
-.fc-card:nth-child(2) { animation-delay:.08s; }
-@keyframes fc-sobe-card { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-#fc-grafico { clip-path:inset(0 100% 0 0); }
-#fc-grafico.revela { clip-path:inset(0 0 0 0); transition:clip-path 1s cubic-bezier(.5,0,.2,1); }
 /* gráfico interativo */
 .fc-grafico-box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 10px; }
 .fc-grafico-topo { display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:10px; font-size:13px; color:var(--sub); }
@@ -207,7 +184,6 @@
 #fc-grafico-png { width:100%; height:auto; border-radius:10px; display:block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fc-cortina { display:none; } .fc-in, .fc-tela.ativa .fc-in { opacity:1; transform:none; transition:none; }
   .fc-card { animation:none; } #fc-grafico, #fc-grafico.revela { clip-path:none; transition:none; } .fc-pulso::after { animation:none; }
 }
 </style>
@@ -303,19 +279,11 @@
   </div>
 </section>
 
-<div class="fc-cortina" id="fc-cortina" aria-hidden="true">
-<div class="fc-cortina-marca">
-<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="30,12 40,27 58,24 73,31 88,43 93,50 87,58 73,64 54,70 38,90 16,84 18,44 23,29" fill="#fff"/><polygon points="66,37 77,39 72,43" fill="#3D7BFF"/><polygon points="87,44 94,50 87,52" fill="#3D7BFF"/></svg>
-<span>ANÁLISE DO FOCUS</span>
-<i class="fc-barra"><b></b></i>
-</div>
-</div>
-
 <div id="focus" class="fc-tela" role="dialog" aria-modal="true" aria-labelledby="fc-titulo" hidden>
 <div class="fc-barra-topo">
 <div class="fc-barra-topo-in">
-<span class="fc-marca-mini"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,12 40,27 58,24 73,31 88,43 93,50 87,58 73,64 54,70 38,90 16,84 18,44 23,29" fill="#3D7BFF"/></svg>Legacy <span class="acc">Research</span></span>
-<button type="button" class="fc-fechar" id="fc-fechar">Voltar ao site <span aria-hidden="true">✕</span></button>
+<a class="fc-marca-mini" href="./" data-fechar><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,12 40,27 58,24 73,31 88,43 93,50 87,58 73,64 54,70 38,90 16,84 18,44 23,29" fill="#3D7BFF"/><polygon points="66,37 77,39 72,43" fill="#0B0D10"/><path d="M73,43 Q76,52 82,59" stroke="#0B0D10" stroke-width="3.2" fill="none" stroke-linecap="round"/><polygon points="87,44 94,50 87,52" fill="#0B0D10"/><g fill="#0B0D10"><circle cx="42" cy="38" r="2.6"/><circle cx="51" cy="31" r="2.2"/><circle cx="33" cy="52" r="2.8"/><circle cx="45" cy="50" r="2.2"/><circle cx="28" cy="68" r="2.8"/><circle cx="40" cy="64" r="2.2"/></g></svg>Legacy <span class="acc">Research</span></a>
+<nav class="fc-nav" aria-label="Navegação principal"><a href="./" id="fc-fechar" data-fechar>Início</a><a href="#focus" class="on" aria-current="page">Análise do Focus</a><a href="teses.html">Teses do Mês</a></nav>
 </div>
 </div>
 <div class="fc-conteudo">
@@ -772,7 +740,7 @@ document.querySelectorAll("#fc-abas button").forEach(function (b) {
 });
 
 // ---------- abrir e fechar a tela do Focus ----------
-var tela = document.getElementById("focus"), cortina = document.getElementById("fc-cortina"),
+var tela = document.getElementById("focus"),
     chip = document.getElementById("fc-chip"), aberto = false, ocupado = false;
 function travarRolagem(on) { document.documentElement.style.overflow = on ? "hidden" : ""; }
 function mostrarTela() {
@@ -785,35 +753,23 @@ function abrir(x, y, comHistorico) {
   if (aberto || ocupado) return;
   aberto = true;
   if (comHistorico) { try { history.pushState({ focus: true }, "", "#focus"); } catch (e) {} } // algumas prévias bloqueiam o histórico
-  if (calmo) { mostrarTela(); return; }
-  ocupado = true;
-  cortina.style.setProperty("--x", x + "px"); cortina.style.setProperty("--y", y + "px");
-  cortina.className = "fc-cortina"; void cortina.offsetWidth;
-  cortina.classList.add("abrindo");                                    // 1. círculo azul cresce a partir do botão
-  setTimeout(function () { cortina.classList.add("marca"); }, 450);   // 2. marca + barra de carregamento
-  setTimeout(function () {                                             // 3. cortina sobe e revela o painel
-    mostrarTela();
-    cortina.classList.remove("abrindo"); cortina.classList.add("saindo");
-  }, 1250);
-  setTimeout(function () { cortina.className = "fc-cortina"; ocupado = false; }, 1900);
+  mostrarTela();
 }
 function fechar(viaHistorico) {
   if (!aberto) return;
   if (!viaHistorico && history.state && history.state.focus && location.hash === "#focus") { history.back(); return; } // o popstate fecha
   aberto = false;
   if (!viaHistorico) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
-  tela.classList.add("fechando");
-  setTimeout(function () {
-    tela.hidden = true; tela.classList.remove("ativa", "fechando"); travarRolagem(false);
-    chip.focus({ preventScroll: true });
-  }, calmo ? 0 : 280);
+  tela.hidden = true; tela.classList.remove("ativa"); travarRolagem(false);
+  chip.focus({ preventScroll: true });
 }
 chip.addEventListener("click", function (e) {
   e.preventDefault();
   var r = chip.getBoundingClientRect();
   abrir(r.left + r.width / 2, r.top + r.height / 2, true);
 });
-document.getElementById("fc-fechar").addEventListener("click", function () { fechar(false); });
+document.querySelectorAll("[data-fechar]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); fechar(false); }); });
+tela.querySelector('.fc-nav a.on').addEventListener("click", function (e) { e.preventDefault(); });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && aberto) fechar(false); });
 window.addEventListener("popstate", function () {
   if (location.hash === "#focus") abrir(window.innerWidth / 2, 0, false);
