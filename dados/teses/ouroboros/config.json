@@ -1,0 +1,23 @@
+{
+  "id": "ouroboros",
+  "numero": 1,
+  "titulo": "O ouroboros da IA e a fuga pela bolsa brasileira",
+  "estudo_iniciado": "2026-11-27",
+  "publicada": "2026-12-07",
+  "fim": "2027-02-26",
+  "marco_zero": {
+    "data": "2026-12-04",
+    "ibov": 170284,
+    "usd": 5.7084,
+    "nasdaq": 24186.78,
+    "fontes": "Broadcast via BB Investalk (Ibovespa e dólar); Journal Arta (Nasdaq)"
+  },
+  "regras": {
+    "acertou": "Em 26/02/2027, o Ibovespa em dólar rendeu mais que a Nasdaq desde o marco zero E o dólar está abaixo do valor do marco zero (R$ 5,7084).",
+    "parcial": "Só uma das duas condições aconteceu.",
+    "errou": "Nenhuma das duas condições aconteceu.",
+    "usd_alvo": 5.7084,
+    "usd_gatilho_saida": 6.10,
+    "queda_gatilho_saida_pct": -10
+  }
+}

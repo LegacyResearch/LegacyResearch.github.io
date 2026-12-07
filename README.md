@@ -35,6 +35,19 @@ python focus_mobile.py
 - O relatório de segunda usa os dados até a sexta anterior. Por isso, a comparação de duas semanas usa o último dia com dado antes de cada relatório.
 - As escalas dos gráficos têm um tamanho mínimo, para que mudanças pequenas não pareçam enormes.
 
+## Teses do Mês
+
+Cada mês, uma tese com regra de acerto, prazo e placar público: [legacyresearch.github.io/teses.html](https://legacyresearch.github.io/teses.html). O método completo de cada tese fica no repositório [legacy-research](https://github.com/LegacyResearch/legacy-research/tree/main/Teses).
+
+| Arquivo | O que faz |
+|---|---|
+| `teses.html` | Página das teses: placar diário, radar de notícias e mapa |
+| `teses.py` | Busca os fechamentos do dia no Yahoo Finance (Ibovespa, dólar e Nasdaq) e acrescenta no placar de cada tese |
+| `.github/workflows/atualizar-teses.yml` | Roda o `teses.py` nos dias úteis, às 19h30 de Brasília |
+| `dados/teses/<tese>/config.json` | Marco zero, prazo e regras da tese, escritos antes do resultado |
+| `dados/teses/<tese>/placar.csv` | Um fechamento por dia desde o marco zero. A linha do marco zero nunca muda |
+| `dados/teses/<tese>/radar.json` | Notícias a favor e contra a tese, atualizadas a cada 3 dias |
+
 ## Aviso
 
 Conteúdo educacional. A Legacy Research não faz recomendação de investimento. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código. A análise e as opiniões são do time.

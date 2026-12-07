@@ -1,0 +1,51 @@
+{
+  "atualizado": "2026-12-07",
+  "proxima": "2026-12-10",
+  "nota": "Notícias da semana do lançamento, antes do marco zero. A cada 3 dias entram notícias novas.",
+  "a_favor": [
+    {
+      "data": "2026-12-04",
+      "fonte": "WSJ, via Motley Fool",
+      "url": "https://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/",
+      "titulo": "OpenAI está abaixo das metas de receita do trimestre",
+      "porque": "É a ponta do ciclo que precisa pagar a conta. <b>Se o cliente final fatura menos que o esperado, o dinheiro que gira no círculo encolhe.</b>"
+    },
+    {
+      "data": "2026-12-04",
+      "fonte": "Semafor, via Unusual Whales",
+      "url": "https://unusualwhales.com/news/nvidia-stock-falls-semafor-filing-delay-report-2026-12-04",
+      "titulo": "Nvidia cai cerca de 7% com atraso no relatório trimestral (10-Q)",
+      "porque": "Atraso de balanço na empresa que está no centro do ouroboros aumenta a dúvida sobre os números. <b>A Nasdaq caiu 2,37% no dia.</b>"
+    },
+    {
+      "data": "2026-12-04",
+      "fonte": "Share Talk",
+      "url": "https://www.share-talk.com/ftse-100-breaks-11000-for-first-time-as-ai-sell-off-hits-nvidia.md",
+      "titulo": "Bolsa de Londres passa de 11.000 pontos pela primeira vez",
+      "porque": "Mostra a lógica da tese funcionando: <b>bolsas com pouca tecnologia viraram abrigo</b> enquanto a IA balança. O caminho existe, mas por enquanto o dinheiro foi para Londres."
+    }
+  ],
+  "contra": [
+    {
+      "data": "2026-12-04",
+      "fonte": "Money Times",
+      "url": "https://moneytimes.com.br/ibovespa-4-12-26-lils",
+      "titulo": "Dólar sobe 3,5% na semana e fecha a R$ 5,71",
+      "porque": "O pedágio fiscal apareceu antes da largada: <b>a tese começa com o dólar em R$ 5,71</b>. Para acertar, ele precisa terminar abaixo disso. O gatilho de saída é R$ 6,10."
+    },
+    {
+      "data": "2026-12-04",
+      "fonte": "BB Investalk / Broadcast",
+      "url": "https://investalk.bb.com.br/noticias/mercado/mercado-agora-04-12-26",
+      "titulo": "Ibovespa tem a quarta queda seguida, puxado por bancos",
+      "porque": "A bolsa brasileira caiu junto com Nova York. <b>A fuga ainda não descolou:</b> na semana do lançamento, o Brasil sofreu com o fiscal mais do que ganhou com o medo da IA."
+    },
+    {
+      "data": "2026-12-04",
+      "fonte": "Journal Arta",
+      "url": "https://journalarta.com/en/2026/12/05/nasdaq-composite-falls-2-37-as-chip-stocks-slide-at-friday-close/",
+      "titulo": "Emprego nos EUA cai 6 mil vagas em novembro",
+      "porque": "Recessão americana derruba todo mundo, inclusive emergentes. <b>É o cenário em que ninguém escapa da cobra.</b>"
+    }
+  ]
+}
