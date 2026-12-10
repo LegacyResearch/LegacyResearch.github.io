@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-07",
-  "proxima": "2026-12-10",
-  "nota": "Notícias desde 04/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-10",
+  "proxima": "2026-12-13",
+  "nota": "Notícias desde 07/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-06",
-      "fonte": "Bloomberg, via Yahoo Finance",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-computing-neoclouds-set-spend-050400364.html",
-      "titulo": "Bloomberg Intelligence corta em 40% gasto previsto das neoclouds",
-      "porque": "A projeção de capex de CoreWeave, Nebius e cia. até 2030 caiu de US$ 1,27 tri para US$ 755 bi. <b>É a bolha murchando devagar</b>, exatamente o cenário em que a tese aposta."
+      "data": "2026-12-09",
+      "fonte": "Fortune",
+      "url": "https://fortune.com/2026/12/09/apollo-marc-rowan-nvidia-ai-financing-risk/",
+      "titulo": "Chefe da Apollo vê risco no ecossistema que financia a IA",
+      "porque": "Marc Rowan, de uma das maiores gestoras de crédito do mundo, alertou para o risco das garantias que bancam a IA, lidas como recado à Nvidia (que tem US$ 105 bi em garantias ligadas a um projeto da OpenAI). <b>Quando o credor fica com medo, o ouroboros perde fôlego.</b>"
     },
     {
       "data": "2026-12-07",
-      "fonte": "PiQ Markets",
-      "url": "https://piqmarkets.com/originals/morning-blast-7th-december-payrolls-go-negative-nvidia-s-late-10-q-and-openai-s",
-      "titulo": "Nvidia liga atraso do balanço a falhas em controles internos",
-      "porque": "Não é só papelada atrasada: a empresa no centro do círculo admite <b>fraqueza nos próprios controles</b>. Isso pesa na confiança sobre quem financia e vende ao mesmo tempo."
+      "fonte": "BIS (Relatório Trimestral)",
+      "url": "https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets",
+      "titulo": "BIS vê crédito encarecendo e Nasdaq 100 caindo 10% no trimestre",
+      "porque": "O banco central dos bancos centrais mostra que as big techs emitiram quase 8 vezes mais dívida longa que em 2023 e que o mercado começou a <b>reprecificar o risco de crédito</b>. É o alerta oficial de que a conta do círculo está chegando."
     },
     {
-      "data": "2026-12-04",
-      "fonte": "GuruFocus, via Yahoo Finance",
-      "url": "https://finance.yahoo.com/technology/ai/articles/coreweaves-4-3-billion-financing-160058971.html",
-      "titulo": "CoreWeave pega US$ 4,3 bi com chips de IA como garantia",
-      "porque": "A dívida líquida da CoreWeave mais que triplicou no ano, para uns US$ 42,7 bi. <b>O chip vira garantia do empréstimo que compra mais chip</b>: o ouroboros em versão crédito."
+      "data": "2026-12-09",
+      "fonte": "Agência Estado, via A Crítica",
+      "url": "https://acritica.net/economia/dolar-cai-0-66-fecha-abaixo-5-70-quarta-9-dezembro/",
+      "titulo": "Dólar cai 0,66% e volta abaixo de R$ 5,70 com alívio fiscal",
+      "porque": "A ideia de apertar o limite de gastos e a aprovação na Câmara de parte do pacote fizeram o dólar fechar em R$ 5,6867. <b>Abaixo dos R$ 5,7084 do marco zero</b>, que é a metade cambial da aposta."
     }
   ],
   "contra": [
     {
-      "data": "2026-12-04",
-      "fonte": "InfoMoney / O Globo",
-      "url": "https://www.infomoney.com.br/politica/com-vetos-de-lula-novo-pacote-fiscal-desagrada-ao-mercado-antes-de-ser-apresentado/",
-      "titulo": "Novo pacote fiscal desagrada o mercado antes mesmo de sair",
-      "porque": "Na véspera do marco zero o dólar subiu 1,76% e os juros futuros de 2028 foram de 13,64% para 13,79%. <b>O pedágio fiscal é hoje o maior obstáculo da fuga</b>, e o pacote sai nesta segunda."
+      "data": "2026-12-09",
+      "fonte": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/",
+      "titulo": "Fed sobe juros para 4%-4,25% e promete mais duas altas",
+      "porque": "Juro americano mais alto por mais tempo fortalece o dólar e puxa dinheiro de emergentes. E mesmo assim a Nasdaq subiu, com a Micron disparando 11%: <b>a bolha não está murchando tão rápido</b>."
     },
     {
-      "data": "2026-12-04",
-      "fonte": "BM&C News",
-      "url": "https://bmcnews.com.br/economia/investidores-estrangeiros-sacam-r-1-3-bi-da-b3-e-dezembro-fica-negativo/",
-      "titulo": "Estrangeiros tiram R$ 1,3 bi da B3 e dezembro fica negativo",
-      "porque": "Foi a terceira saída seguida, e o mês já acumula R$ 2 bi no vermelho. <b>O gringo ainda não está usando o Brasil como abrigo da IA.</b>"
+      "data": "2026-12-10",
+      "fonte": "TV Sim Brasil",
+      "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/10/dolar-sobe-fed-juros-eua-senado-trava-pacote-fiscal",
+      "titulo": "Senado adia PEC do pacote fiscal e dólar abre em alta",
+      "porque": "Sem acordo entre os partidos, a votação da PEC ficou para depois e o dólar abriu a R$ 5,72 nesta quinta. <b>O pedágio fiscal continua cobrando</b> a cada tropeço em Brasília."
     },
     {
-      "data": "2026-12-07",
-      "fonte": "Reuters, via Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-dow-futures-drift-investors-110354057.html",
-      "titulo": "Mercado espera alta de juros do Fed nesta quarta",
-      "porque": "O consenso é de alta de 0,25 ponto nos EUA. <b>Juro americano subindo costuma fortalecer o dólar</b> e tirar dinheiro de emergentes, o que joga contra o real."
+      "data": "2026-12-09",
+      "fonte": "Reuters, via KFGO",
+      "url": "https://kfgo.com/2026/12/09/three-portfolio-plays-for-investors-looking-beyond-the-ai-whiplash/",
+      "titulo": "Quem foge da IA está indo para Índia e saúde, não Brasil",
+      "porque": "Estrangeiros tiraram US$ 22,8 bi de ações e títulos de emergentes em novembro (dados do IIF), enquanto a Índia recebeu entrada recorde. <b>A fuga da IA existe, mas o Brasil não é o destino preferido</b> por enquanto."
     }
   ]
 }
