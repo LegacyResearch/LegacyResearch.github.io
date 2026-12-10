@@ -77,6 +77,9 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 .seg button.on{background:var(--az);color:#fff}
 .fig{position:relative;flex:1;min-height:460px}
 #chart{position:absolute;inset:0}
+#tv{position:absolute;inset:0;border-radius:10px;overflow:hidden}#tv .vazio{margin:60px 20px}
+.hide{display:none!important}
+.seg button .pt{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E5484D;margin-right:6px;vertical-align:1px}
 .leg{position:absolute;left:10px;top:8px;max-width:calc(100% - 90px);z-index:3;font-size:12.5px;color:var(--mut);pointer-events:none;background:rgba(21,25,32,.85);padding:6px 9px;border-radius:9px;line-height:1.5}
 .leg b{color:var(--tx);font-family:'Space Grotesk';font-size:14px}
 .g-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut2);margin-top:8px}
@@ -115,8 +118,9 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 <div class="mesa">
 <section class="card grafico" aria-label="Gráfico do Ibovespa em velas">
 <div class="g-top"><div class="seg" id="periodos" role="group" aria-label="Período"></div><div class="seg" id="intervalos" role="group" aria-label="Tamanho da vela"></div></div>
-<div class="fig"><div class="leg" id="leg"></div><div id="chart"></div></div>
-<div class="g-foot"><span>Arraste e dê zoom para ver qualquer período. Clique numa vela para abrir a análise do dia.</span><span><i style="background:var(--ok)"></i>maioria certa<i style="background:var(--warn)"></i>metade<i style="background:var(--bad)"></i>maioria errada</span></div>
+<div class="fig"><div class="leg" id="leg"></div><div id="chart"></div><div id="tv" class="hide" aria-label="Gráfico ao vivo do Ibovespa, da TradingView"></div></div>
+<div class="g-foot" id="foot-vivo" style="display:none"><span>Gráfico ao vivo da TradingView, com atraso de 15 minutos. Troque o tempo das velas (1, 5, 15 minutos…) no topo do gráfico.</span></div>
+<div class="g-foot" id="foot-nosso"><span>Arraste e dê zoom para ver qualquer período. Clique numa vela para abrir a análise do dia.</span><span><i style="background:var(--ok)"></i>maioria certa<i style="background:var(--warn)"></i>metade<i style="background:var(--bad)"></i>maioria errada</span></div>
 </section>
 <aside class="card painel" aria-label="Análise do dia">
 <div class="cot"><div><small id="cot-k">Ibovespa no fechamento</small><b id="cot-v">–</b></div><span class="v" id="cot-x"></span></div>
@@ -294,14 +298,31 @@ function legenda(v){
   const var_ = v.close / v.open - 1;
   el.innerHTML = `<b>Ibovespa</b> · ${intervalo === 'h' ? 'vela de 1 hora' : 'vela diária'}<br>A ${fmt(v.open)} · M ${fmt(v.high)} · m ${fmt(v.low)} · F ${fmt(v.close)} <span class="${var_ >= 0 ? 'up' : 'dn'}">${pct(var_)}</span>`;
 }
+let tvPronto = false;
+function aoVivo(on){
+  const tv = document.getElementById('tv');
+  for (const id of ['chart', 'leg']) document.getElementById(id).classList.toggle('hide', on);
+  tv.classList.toggle('hide', !on); document.getElementById('periodos').classList.toggle('hide', on);
+  document.getElementById('foot-vivo').style.display = on ? '' : 'none'; document.getElementById('foot-nosso').style.display = on ? 'none' : '';
+  if (!on || tvPronto) return; tvPronto = true;
+  tv.innerHTML = '<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
+  const sc = document.createElement('script');
+  sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'; sc.async = true;
+  sc.text = JSON.stringify({autosize:true, symbol:'BMFBOVESPA:IBOV', interval:'15', timezone:'America/Sao_Paulo', theme:'dark', style:'1', locale:'br',
+    backgroundColor:'#151920', gridColor:'rgba(38,44,54,0.55)', hide_side_toolbar:true, allow_symbol_change:false, calendar:false, save_image:false, support_host:'https://www.tradingview.com'});
+  tv.firstChild.appendChild(sc);
+  setTimeout(() => { if (!tv.querySelector('iframe')) tv.innerHTML = '<div class="vazio">O gráfico ao vivo não carregou agora. <a href="https://br.tradingview.com/chart/?symbol=BMFBOVESPA%3AIBOV" target="_blank" rel="noopener" style="color:var(--az)">Abrir na TradingView</a></div>'; }, 10000);
+}
 function botoes(){
   const per = document.getElementById('periodos'), itv = document.getElementById('intervalos');
   per.innerHTML = PER.map(p => `<button data-p="${p[0]}" class="${p[0] === periodo ? 'on' : ''}">${p[0]}</button>`).join('');
-  itv.innerHTML = [['d','Diário'],['h','1 hora']].map(x => `<button data-i="${x[0]}" class="${x[0] === intervalo ? 'on' : ''}" ${x[0] === 'h' && !D.horas.length ? 'disabled' : ''}>${x[1]}</button>`).join('');
+  itv.innerHTML = [['d','Diário'],['h','1 hora'],['v','<i class="pt"></i>Ao vivo']].map(x => `<button data-i="${x[0]}" class="${x[0] === intervalo ? 'on' : ''}" ${x[0] === 'h' && !D.horas.length ? 'disabled' : ''}>${x[1]}</button>`).join('');
 }
-document.getElementById('periodos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; periodo = b.dataset.p;
+document.getElementById('periodos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; periodo = b.dataset.p; if (intervalo === 'v') { intervalo = 'd'; aoVivo(false); }
   if (periodo === '5D' && D.horas.length) intervalo = 'h'; if (['6M','1A','Tudo'].includes(periodo)) intervalo = 'd'; botoes(); desenhar(); });
-document.getElementById('intervalos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; intervalo = b.dataset.i;
+document.getElementById('intervalos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.i === 'v') { intervalo = 'v'; botoes(); aoVivo(true); return; }
+  const vinhaDoVivo = intervalo === 'v'; intervalo = b.dataset.i; aoVivo(false); if (vinhaDoVivo) { botoes(); desenhar(); return; }
   if (intervalo === 'h' && ['6M','1A','Tudo'].includes(periodo)) periodo = '1M'; if (intervalo === 'd' && periodo === '5D') periodo = '1M'; botoes(); desenhar(); });
 
 /* ---------- textos do dia ---------- */
