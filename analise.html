@@ -30,17 +30,18 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.5px;text-decoration:none;white-space:nowrap}
 .logo span{color:var(--az)}
+.logo{color:var(--tx)}
+@media (max-width:640px){.wrap{padding:0 18px}.logo{font-size:18px}}
 nav.menu{display:flex;gap:6px}
-nav.menu a{flex:none;text-decoration:none;font-size:14px;color:var(--mut);padding:8px 14px;border-radius:999px;white-space:nowrap}
+nav.menu a{text-decoration:none;font-size:14px;color:var(--mut);padding:8px 14px;border-radius:999px}
 nav.menu a.on{color:var(--tx);background:var(--card2)}
-nav.menu a.equipe{font-size:12px;color:var(--mut2);padding:8px 6px 8px 10px;margin-left:6px;opacity:.7}nav.menu a.equipe:hover{opacity:1;color:var(--mut)}
 .previa{background:#2A1F0B;border-bottom:1px solid #5C4313;color:#F3D29A;font-size:13px;padding:9px 0;text-align:center;display:none}
 .previa.on{display:block}
-@media (max-width:760px){header.top .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:10px}nav.menu{width:100%;overflow-x:auto;scrollbar-width:none}nav.menu::-webkit-scrollbar{display:none}nav.menu a{padding:7px 12px;font-size:13.5px}}
+@media (max-width:860px){header.top .wrap{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:10px}nav.menu{width:100%;overflow-x:auto;scrollbar-width:none}nav.menu::-webkit-scrollbar{display:none}nav.menu a{flex:none;white-space:nowrap;padding:7px 12px;font-size:13.5px}}
 </style>
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html">LEGACY<span>.</span>RESEARCH</a>
-<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="index.html#focus">Análise do Focus</a><a href="teses.html">Teses do Mês</a><a href="analise.html" class="on" aria-current="page">Análise diária</a><a href="team.html" class="equipe" title="Acesso restrito" rel="nofollow">team</a></nav>
+<a class="logo" href="index.html" aria-label="Legacy Research, página inicial"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true" style="vertical-align:-8px;margin-right:10px"><polygon points="30,12 40,27 58,24 73,31 88,43 93,50 87,58 73,64 54,70 38,90 16,84 18,44 23,29" fill="#3D7BFF"/><polygon points="66,37 77,39 72,43" fill="#0B0D10"/><path d="M73,43 Q76,52 82,59" stroke="#0B0D10" stroke-width="3.2" fill="none" stroke-linecap="round"/><polygon points="87,44 94,50 87,52" fill="#0B0D10"/><g fill="#0B0D10"><circle cx="42" cy="38" r="2.6"/><circle cx="51" cy="31" r="2.2"/><circle cx="33" cy="52" r="2.8"/><circle cx="45" cy="50" r="2.2"/><circle cx="28" cy="68" r="2.8"/><circle cx="40" cy="64" r="2.2"/></g></svg>Legacy <span>Research</span></a>
+<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="index.html#focus">Análise do Focus</a><a href="teses.html">Teses do Mês</a><a href="analise.html" class="on" aria-current="page">Análise diária</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
 </div></header>
 <div class="previa" id="previa">Prévia com dados fictícios: as velas, as análises e o placar desta página são de exemplo.</div>
 
@@ -376,6 +377,7 @@ document.getElementById('ant').addEventListener('click', () => { const i = D.dia
 document.getElementById('prox').addEventListener('click', () => { const i = D.dias.indexOf(sel); if (i < D.dias.length - 1) escolher(D.dias[i+1], false); });
 
 (async () => {
+  try { const m = document.querySelector('nav.menu'), on = m.querySelector('.on'); if (m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - m.clientWidth / 2 + on.offsetWidth / 2; } catch (e) {}
   const x = await carregar();
   const ultVela = x.diarias[x.diarias.length-1]?.t;
   if (ultVela && !x.analises.some(a => a.data === ultVela)) x.analises.push({data:ultVela, teses:[]});
