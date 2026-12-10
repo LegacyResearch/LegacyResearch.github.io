@@ -14,13 +14,16 @@ Por segurança, se o Yahoo devolver bem menos velas do que já temos
 import json
 import math
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, time, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 PASTA = RAIZ / "dados" / "ibov"
 TICKER = "^BVSP"
 INICIO_DIARIO = "2020-01-01"
+BRT = ZoneInfo("America/Sao_Paulo")
+FECHOU = time(18, 30)  # antes disso, a vela de hoje ainda está se formando e fica de fora
 
 
 def baixar(**kwargs):
@@ -45,10 +48,12 @@ def diarias() -> list:
     tabela = baixar(start=INICIO_DIARIO, interval="1d")
     if tabela is None:
         return []
+    agora = datetime.now(BRT)
+    hoje = agora.date().isoformat() if agora.time() < FECHOU else None
     velas = []
     for i, r in tabela.iterrows():
         o, h, l, c = (float(r[k]) for k in ("Open", "High", "Low", "Close"))
-        if not vela_ok(o, h, l, c):
+        if not vela_ok(o, h, l, c) or i.date().isoformat() == hoje:
             continue
         velas.append({"t": i.date().isoformat(), "o": round(o), "h": round(h), "l": round(l), "c": round(c)})
     return velas
