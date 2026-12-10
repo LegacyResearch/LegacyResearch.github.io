@@ -48,6 +48,23 @@ Cada mês, uma tese com regra de acerto, prazo e placar público: [legacyresearc
 | `dados/teses/<tese>/placar.csv` | Um fechamento por dia desde o marco zero. A linha do marco zero nunca muda |
 | `dados/teses/<tese>/radar.json` | Notícias a favor e contra a tese, atualizadas a cada 3 dias |
 
+## Análise diária e team
+
+A [Análise diária](https://legacyresearch.github.io/analise.html) mostra o Ibovespa em velas, a análise do pregão em páginas e o placar das teses da equipe. A equipe escreve tudo no **team** (`team.html`, com login); nada disso passa pelo código.
+
+| Arquivo | O que faz |
+|---|---|
+| `analise.html` | Página pública: gráfico em velas, quadro da análise em páginas, teses do dia, placar e histórico |
+| `team.html` | Área da equipe com login: registrar teses (travam às 10h), marcar teses livres e montar a análise do dia |
+| `velas.py` | Busca as velas do Ibovespa no Yahoo Finance (diárias desde 2020 e de 1 hora dos últimos 6 meses) |
+| `conferir.py` | Confere as teses de formato fixo com o fechamento do dia e grava acertou ou errou no banco |
+| `.github/workflows/atualizar-velas.yml` | Roda os dois nos dias úteis, às 19h15 de Brasília |
+| `dados/ibov/` | Velas do Ibovespa que o gráfico lê |
+| `supabase/schema.sql` | Tabelas, trava das 10h e regras de acesso do banco (Supabase) |
+| `vendor/` | Bibliotecas usadas pelas páginas (Lightweight Charts™ da TradingView e supabase-js) |
+
+As teses e as análises ficam no Supabase. O site usa só a chave pública, e as regras do banco deixam o público apenas ler o que foi publicado. A chave secreta do robô conferente fica nos segredos do GitHub (`SUPABASE_SECRET_KEY`).
+
 ## Aviso
 
 Conteúdo educacional. A Legacy Research não faz recomendação de investimento. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código. A análise e as opiniões são do time.

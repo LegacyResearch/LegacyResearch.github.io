@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>team · Legacy Research</title>
+<meta name="claude:search" content="Área interna com login de uma equipe de research, no estilo de um painel com menu lateral: início com os integrantes e suas funções, registro das teses do pregão, montagem da análise operacional em páginas, andamento das teses com placar e calibração, e perfil com foto. Visual escuro e discreto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ferramenta interna, discreta e direta. IDEA: o painel de um serviço, com menu lateral e conta no topo, como o do Supabase.
+   PICTURE: os próprios quadros de trabalho (integrantes, teses, páginas da análise, placar). COLOUR and TYPE: as do site (preto, azul Legacy;
+   verde e vermelho só para acerto e erro); Space Grotesk + Inter. LAYOUT: menu fixo à esquerda, barra com a conta em cima, conteúdo em uma coluna larga. */
+:root{--bg:#0B0D10;--side:#0F1216;--card:#151920;--card2:#1B2029;--line:#262C36;--tx:#F4F6F8;--mut:#8C96A3;--mut2:#5E6875;--az:#3D7BFF;--ok:#2FBF71;--warn:#E9A23B;--bad:#E5484D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.muted{color:var(--mut)}.small{font-size:13px}.hide{display:none!important}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:1px}
+button{font:600 14.5px Inter,sans-serif;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--tx)}
+button.pri{background:var(--az);border-color:var(--az);color:#fff}
+button.lnk{background:none;border:0;color:var(--mut);padding:0 4px;min-height:32px;font-weight:500;text-decoration:underline}
+button:disabled{opacity:.45;cursor:default}
+.msg{font-size:14px;border-radius:10px;padding:10px 12px;margin-top:12px}
+.msg.ok{background:#0F2419;color:#7FE0A8}.msg.err{background:#2A1214;color:#FF9A9D}.msg.info{background:#14213F;color:#BFD2FF}
+.campo{margin-bottom:14px}.linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.av{border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none;overflow:hidden;font-family:'Space Grotesk'}
+.av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.porta{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.porta .caixa{width:100%;max-width:380px}
+.porta .logo{display:block;text-align:center;margin-bottom:22px}
+.porta h1{font-size:24px;margin-bottom:4px}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:.5px;text-decoration:none;color:var(--tx);white-space:nowrap}
+.logo span{color:var(--az)}.logo small{font-family:Inter;font-weight:500;font-size:12px;color:var(--mut2);letter-spacing:0;margin-left:7px}
+</style>
+<div id="v-load" class="porta muted">Carregando…</div>
+
+<section id="v-login" class="porta hide"><div class="caixa">
+<a class="logo" href="index.html">LEGACY<span>.</span>RESEARCH<small>team</small></a>
+<form id="f-login" class="card">
+<h1>Entrar</h1><p class="muted small" style="margin:0 0 16px">Acesso só para a equipe.</p>
+<div class="campo"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="email" required></div>
+<div class="campo"><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" required></div>
+<button class="pri" style="width:100%">Entrar</button>
+<div style="text-align:center;margin-top:10px"><button type="button" class="lnk" id="esqueci">Esqueci minha senha</button></div>
+<div id="m-login"></div>
+</form></div></section>
+
+<section id="v-senha" class="porta hide"><div class="caixa">
+<a class="logo" href="index.html">LEGACY<span>.</span>RESEARCH<small>team</small></a>
+<form id="f-senha" class="card">
+<h1 id="s-tit">Crie sua senha</h1><p class="muted small" style="margin:0 0 16px">Ela vale para os próximos acessos ao team.</p>
+<div class="campo"><label for="s1">Nova senha (mínimo de 8 caracteres)</label><input id="s1" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="campo"><label for="s2">Repita a senha</label><input id="s2" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="pri" style="width:100%">Salvar senha</button>
+<div id="m-senha"></div>
+</form></div></section>
+
+<style>
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 12px;gap:4px;overflow-y:auto}
+.side .logo{padding:6px 10px 18px}
+.side .grupo{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut2);padding:14px 10px 6px;font-weight:600}
+.side a.it{display:flex;align-items:center;gap:11px;padding:0 10px;min-height:40px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:500}
+.side a.it svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side a.it:hover{background:var(--card);color:var(--tx)}
+.side a.it.on{background:var(--card2);color:var(--tx)}
+.side a.it .n{margin-left:auto;font-size:11.5px;background:#14213F;color:#9DBBFF;border-radius:999px;padding:1px 8px}
+.side .pe{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut2);line-height:1.5}
+.side .pe a{color:var(--mut)}
+.bar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;background:rgba(11,13,16,.94);backdrop-filter:blur(8px);z-index:20}
+.bar h2{font-size:17px;font-family:Inter;font-weight:600;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .menu{display:none;min-height:40px;padding:0 10px}
+.conta{margin-left:auto;position:relative}
+.conta>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:999px;padding:3px}
+.conta>button:focus-visible{outline:2px solid var(--az)}
+.conta .nm{font-size:13.5px;color:var(--mut)}
+.drop{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:220px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.drop .who{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;font-size:13px}
+.drop .who b{display:block;font-size:14px}
+.drop button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--tx)}
+.drop button:hover,.drop button:focus-visible{background:var(--card2)}
+.cont{padding:26px 24px 60px;max-width:1080px}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.cab h1{font-size:28px}
+.cab p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.dia{display:flex;gap:8px;align-items:center}.dia input{width:auto}
+.veu{display:none}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .2s}
+ .app.aberto .side{transform:none}
+ .app.aberto .veu{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30}
+ .bar{padding:0 14px}.bar .menu{display:inline-flex;align-items:center}
+ .conta .nm{display:none}
+ .cont{padding:20px 16px 50px}
+}
+</style>
+<div id="v-app" class="app hide">
+<aside class="side" aria-label="Menu do team">
+<a class="logo" href="index.html">LEGACY<span>.</span>RESEARCH<small>team</small></a>
+<a class="it" href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+<div class="grupo">Pesquisa</div>
+<a class="it" href="#teses" data-v="teses"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l8-8"/></svg>Teses do Mês</a>
+<div class="grupo">Análise operacional diária</div>
+<a class="it" href="#op-teses" data-v="op-teses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Teses do pregão<span class="n hide" id="n-teses"></span></a>
+<a class="it" href="#op-analise" data-v="op-analise"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Análise do pregão</a>
+<a class="it" href="#op-placar" data-v="op-placar"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg>Placar diário</a>
+<div class="grupo">Conta</div>
+<a class="it" href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Meu perfil</a>
+<div class="pe">Ver o site: <a href="analise.html">Análise diária</a> · <a href="teses.html">Teses do Mês</a></div>
+</aside>
+<div class="veu" id="veu"></div>
+<div>
+<header class="bar">
+<button class="menu" id="abrir-menu" aria-label="Abrir menu">☰</button>
+<h2 id="bar-tit">Início</h2>
+<div class="conta"><button id="conta-bt" aria-haspopup="true" aria-expanded="false"><span class="nm" id="conta-nm"></span><span id="conta-av"></span></button>
+<div class="drop hide" id="drop" role="menu"><div class="who"><b id="drop-nm"></b><span class="muted" id="drop-em"></span></div>
+<button role="menuitem" data-ir="perfil">Meu perfil e foto</button><button role="menuitem" data-ir="senha">Trocar senha</button><button role="menuitem" id="sair">Sair</button></div></div>
+</header>
+<main class="cont">
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.st small{font-size:12.5px;color:var(--mut);display:block}
+.st b{font-family:'Space Grotesk';font-size:24px;display:block;margin:4px 0 2px;white-space:nowrap}
+.st span{font-size:13px;color:var(--mut2)}
+.st a{color:var(--az);text-decoration:none;font-size:13px}
+.ok{color:var(--ok)!important}.bad{color:var(--bad)!important}.wn{color:var(--warn)!important}
+.membros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mb{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mb.eu{border-color:#2B4A8F}
+.mb b{display:block;font-size:15px;overflow-wrap:anywhere}.mb .fn{font-size:13.5px;color:#C9D0D8}.mb .sub{font-size:12.5px;color:var(--mut2);margin-top:3px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--mut);margin-top:6px}
+.tag.v{background:#0F2419;color:#7FE0A8}.tag.p{background:#2A1F0B;color:#F3D29A}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="p-inicio" class="hide">
+<div class="cab"><div><h1 id="ola">Olá</h1><p id="hoje-txt"></p></div></div>
+<div class="stats" id="ini-stats"></div>
+<a href="#teses" class="card" id="ini-mes" style="display:block;text-decoration:none;color:inherit;margin:-14px 0 28px"></a>
+<div class="cab"><div><h1 style="font-size:21px">Integrantes</h1><p>Quem tem acesso ao team e a função de cada um. Para mudar a sua, vá em Meu perfil.</p></div></div>
+<div class="membros" id="membros"></div>
+<p class="muted small" style="margin-top:18px">Para dar acesso a alguém: no Supabase, Authentication › Users › Add user › Send invitation. A pessoa aparece aqui como "convite pendente" até entrar pela primeira vez.</p>
+</section>
+
+<style>
+.trava{font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.trava.aberta{background:#0F2419;color:#7FE0A8}.trava.fechada{background:#2A1214;color:#FF9A9D}
+.prev{font-family:'Space Grotesk';font-size:18px;margin:4px 0 14px}
+.conf{display:flex;align-items:center;gap:12px}.conf input{padding:0;min-height:30px;accent-color:var(--az);background:none;border:0}.conf b{min-width:42px;text-align:right;font-family:'Space Grotesk';font-size:18px}
+.lista{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.ts{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mut2);border-radius:12px;padding:13px 15px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.ts.acertou{border-left-color:var(--ok)}.ts.errou{border-left-color:var(--bad)}.ts.pendente{border-left-color:var(--az)}
+.ts h3{font-size:16px}.ts .meta{font-size:13px;color:var(--mut)}.ts .ex{grid-column:2/-1;font-size:13.5px;color:#C9D0D8;margin:0}
+.ts .acoes{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ts .acoes input{flex:1;min-width:180px}
+.selo{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.selo.acertou{background:#0F2419;color:var(--ok)}.selo.errou{background:#2A1214;color:var(--bad)}.selo.pendente{background:#14213F;color:#9DBBFF}.selo.manual{background:#2A1F0B;color:var(--warn)}
+.vazio{color:var(--mut);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:12px}
+</style>
+<section id="p-teses" class="hide">
+<div class="cab"><div><h1 id="t-tit">–</h1><p>As teses travam às 10h do dia do pregão. As de formato fixo são conferidas pelo robô às 19h15.</p></div>
+<div class="dia"><input type="date" id="t-dia" aria-label="Dia do pregão"><span class="trava" id="t-trava"></span></div></div>
+<div id="t-manuais"></div>
+<form id="f-tese" class="card">
+<div class="linha">
+<div class="campo"><label for="t-ativo">Ativo</label><select id="t-ativo">
+<option value="ibov">Ibovespa</option><option value="usd">Dólar</option><option value="spx">S&amp;P 500</option><option value="ndx">Nasdaq</option><option value="brent">Brent</option><option value="btc">Bitcoin</option><option value="livre">Tese livre (conferida pela equipe)</option></select></div>
+<div class="campo" id="c-cond"><label for="t-cond">Condição no fechamento</label><select id="t-cond">
+<option value="alta">fecha em alta</option><option value="queda">fecha em queda</option><option value="acima">fecha acima de…</option><option value="abaixo">fecha abaixo de…</option><option value="entre">fecha entre… e…</option></select></div>
+</div>
+<div class="linha" id="c-niveis">
+<div class="campo"><label for="t-n1" id="t-n1l">Nível</label><input id="t-n1" inputmode="decimal" autocomplete="off"></div>
+<div class="campo" id="c-n2"><label for="t-n2">Até</label><input id="t-n2" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="campo hide" id="c-livre"><label for="t-livre">Tese (texto livre)</label><input id="t-livre" maxlength="200" placeholder="ex.: Vale sobe mais que o Ibovespa"></div>
+<div class="prev" id="t-prev" aria-live="polite"></div>
+<div class="campo"><label for="t-conf">Confiança</label><div class="conf"><input type="range" id="t-conf" min="5" max="95" step="5" value="60"><b id="t-confv">60%</b></div></div>
+<div class="campo"><label for="t-porque">Por quê (uma linha)</label><input id="t-porque" maxlength="400" placeholder="ex.: CPI americano deve vir em linha"></div>
+<button class="pri" id="t-salvar">Registrar tese</button>
+<div id="m-tese"></div>
+</form>
+<div class="lista" id="t-lista"></div>
+</section>
+
+<style>
+.pags{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.pg-h b{font-family:'Space Grotesk'}.pg-h .bt{display:flex;gap:6px}.pg-h .bt button{min-height:36px;padding:0 10px;font-weight:500}
+.pg img{max-width:100%;max-height:340px;border-radius:10px;display:block;border:1px solid var(--line);margin-bottom:12px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}.chk input{width:20px;min-height:20px;accent-color:var(--az)}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.estado{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--card2);color:var(--mut)}.estado.pub{background:#0F2419;color:#7FE0A8}
+</style>
+<section id="p-analise" class="hide">
+<div class="cab"><div><h1 id="a-tit">–</h1><p>Cada página aparece no quadro ao lado do gráfico, na ordem abaixo. Cole o texto ou suba a imagem de um slide (PNG ou JPG, até 5 MB).</p></div>
+<div class="dia"><input type="date" id="a-dia" aria-label="Dia da análise"><span class="estado" id="a-estado">rascunho</span></div></div>
+<div class="pags" id="a-pags"></div>
+<div class="barra">
+<button type="button" id="a-txt">+ Página de texto</button>
+<input type="file" id="a-arq" accept="image/png,image/jpeg,image/webp,image/gif" class="hide" aria-label="Imagem da página">
+<button type="button" id="a-img">+ Página de imagem</button>
+</div>
+<div class="barra" style="border-top:1px solid var(--line);padding-top:16px;margin-top:20px">
+<button type="button" id="a-rasc">Salvar rascunho</button>
+<button type="button" class="pri" id="a-pub">Publicar no site</button>
+<button type="button" class="lnk hide" id="a-despub">tirar do site</button>
+<a class="small muted" href="analise.html" style="margin-left:auto">ver a página pública</a>
+</div>
+<div id="m-analise"></div>
+</section>
+
+<style>
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.rw{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.rw .bar{height:9px;background:var(--card2);border-radius:99px;overflow:hidden}.rw .bar div{height:100%;background:var(--ok);border-radius:99px}
+.rw span{text-align:right;color:var(--mut);white-space:nowrap}
+.dias{display:flex;flex-direction:column;gap:6px}
+.dl{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.dl .pts{display:flex;gap:4px;flex-wrap:wrap}.dl .pts i{width:12px;height:12px;border-radius:50%}
+.dl b{text-align:right;font-weight:600}
+.tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tm div{background:var(--card2);border-radius:10px;padding:12px}.tm small{font-size:12px;color:var(--mut);display:block}.tm b{font-family:'Space Grotesk';font-size:20px}
+@media (max-width:900px){.duas,.tm{grid-template-columns:1fr}}
+@media (max-width:480px){.rw{grid-template-columns:90px minmax(0,1fr) 76px}.dl{grid-template-columns:100px minmax(0,1fr) 44px}}
+</style>
+<section id="p-andamento" class="hide">
+<div class="cab"><div><h1>Placar diário</h1><p>Como estão as teses do pregão: acerto, calibração e o dia a dia.</p></div>
+<div class="dia"><select id="an-per" aria-label="Período"><option value="mes">Este mês</option><option value="30">Últimos 30 dias</option><option value="tudo">Desde o início</option></select></div></div>
+<div class="stats" id="an-stats"></div>
+<div class="duas">
+<div class="card"><h3 style="font-size:16px;margin-bottom:14px">Acerto por ativo</h3><div class="rows" id="an-ativos"></div></div>
+<div class="card"><h3 style="font-size:16px;margin-bottom:6px">Calibração</h3><p class="muted small" style="margin:0 0 14px">Se a confiança e o acerto andam juntos, estamos bem calibrados.</p><div class="rows" id="an-calib"></div></div>
+</div>
+<h3 style="font-size:16px;margin:24px 0 10px">Dia a dia</h3>
+<div class="dias" id="an-dias"></div>
+</section>
+
+<style>
+.tmes{margin-bottom:16px}.tmes h2{font-size:24px;margin:4px 0 8px;line-height:1.15}
+.tm-top{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:6px}
+.tm-top img{width:150px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
+.tm-datas{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:6px}.prog div{height:100%;background:var(--az);border-radius:99px}
+.h3{font-size:15px;margin:0 0 10px}
+.tmes .duas>div{background:var(--card2);border-radius:12px;padding:14px}
+.radar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.radar a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;background:var(--card2);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.35}
+.radar a:hover{outline:1px solid var(--az)}
+.radar small{color:var(--mut2);font-size:12.5px}
+.lado{font-size:11.5px;font-weight:600;color:var(--ok);text-transform:uppercase;letter-spacing:.8px}.lado.c{color:var(--warn)}
+.estudo{border-style:dashed;opacity:.85}
+.vered{display:inline-block;font-family:'Space Grotesk';font-weight:700;font-size:20px;padding:6px 16px;border-radius:10px;white-space:nowrap}
+.v-ok{background:#0F2419;color:var(--ok);border:1px solid #1F5A3A}.v-mid{background:#2A1F0B;color:var(--warn);border:1px solid #5C4313}.v-bad{background:#2A1214;color:var(--bad);border:1px solid #5C2427}
+.vered-l{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 12px;font-size:14px;color:#C9D0D8}
+@media (max-width:700px){.tm-top{grid-template-columns:1fr}.tm-top img{width:100%;height:160px}.radar{grid-template-columns:1fr}}
+</style>
+<section id="p-mes" class="hide">
+<div class="cab"><div><h1>Teses do Mês</h1><p>As teses publicadas no site, com o placar que o robô atualiza todo dia útil e o radar de notícias.</p></div></div>
+<div id="mes-lista"></div>
+</section>
+
+<style>
+.perfil{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.foto{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+@media (max-width:700px){.perfil{grid-template-columns:1fr}}
+</style>
+<section id="p-perfil" class="hide">
+<div class="cab"><div><h1>Meu perfil</h1><p>O que a equipe vê no Início. Nada disso aparece no site público.</p></div></div>
+<div class="card perfil">
+<div class="foto"><span id="pf-av"></span><input type="file" id="pf-arq" accept="image/png,image/jpeg,image/webp" class="hide" aria-label="Foto de perfil"><button type="button" id="pf-foto">Trocar foto</button><span class="muted small">PNG ou JPG, até 2 MB</span></div>
+<form id="f-perfil">
+<div class="campo"><label for="pf-nome">Nome</label><input id="pf-nome" maxlength="60" autocomplete="name"></div>
+<div class="campo"><label for="pf-fn">Função na equipe</label><input id="pf-fn" maxlength="60" list="funcoes" placeholder="ex.: Macro Brasil"><datalist id="funcoes"><option value="Coordenação"><option value="Macro Brasil"><option value="Internacional"><option value="Commodities"><option value="Renda variável"><option value="Cripto"><option value="Design e redes"><option value="Dados e site"></datalist></div>
+<div class="campo"><label for="pf-em">E-mail de acesso</label><input id="pf-em" disabled></div>
+<button class="pri">Salvar perfil</button><div id="m-perfil"></div>
+</form></div>
+<div class="card" style="max-width:520px;margin-top:16px" id="bloco-senha">
+<h3 style="font-size:17px;margin-bottom:14px">Trocar senha</h3>
+<form id="f-troca">
+<div class="campo"><label for="c1">Nova senha (mínimo de 8 caracteres)</label><input id="c1" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="campo"><label for="c2">Repita a senha</label><input id="c2" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="pri">Salvar nova senha</button><div id="m-troca"></div>
+</form></div>
+</section>
+
+</main></div></div>
+
+<script src="vendor/supabase-js-2.120.0.js"></script>
+<script>
+{
+const SB_URL = 'https://dggwdkssypuamjyshkmg.supabase.co';
+const SB_KEY = 'sb_publishable_hoCFkymJ7dZGhBarLBmDpw_CgXGxl8i'; // chave pública: pode ficar no site, as regras do banco protegem os dados
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg = (id, txt, tipo = 'info') => { $(id).innerHTML = txt ? `<div class="msg ${tipo}">${esc(txt)}</div>` : ''; };
+const NOME = {ibov:'Ibovespa', usd:'Dólar', spx:'S&P 500', ndx:'Nasdaq', brent:'Brent', btc:'Bitcoin', livre:'Teses livres'};
+const MS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], DS = ['dom','seg','ter','qua','qui','sex','sáb'];
+const dTxt = iso => { const [y,m,d] = iso.split('-').map(Number); return `${DS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]}, ${d} de ${MS[m-1]}`; };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+// ---------- Horário de Brasília ----------
+function brt(){ const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return {dia:`${p.year}-${p.month}-${p.day}`, min:+p.hour * 60 + +p.minute}; }
+const somaDia = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; };
+const travada = dia => { const a = brt(); return dia < a.dia || (dia === a.dia && a.min >= 600); };
+function proximoAberto(){ let d = brt().dia; while (!util(d) || travada(d)) d = somaDia(d, 1); return d; }
+function ultimoPregao(){ const a = brt(); let d = a.dia; if (a.min < 17 * 60) d = somaDia(d, -1); while (!util(d)) d = somaDia(d, -1); return d; }
+
+// ---------- Números no formato brasileiro ----------
+function num(txt, ativo){ let s = String(txt || '').trim().replace(/\s|R\$|US\$|pts|pontos/gi, ''); if (!s) return null;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s) && ['ibov','spx','ndx','btc'].includes(ativo)) s = s.replace(/\./g, '');
+  const n = Number(s); return Number.isFinite(n) && n > 0 ? n : null; }
+function fmtNivel(ativo, n){ const f = (v, c) => v.toLocaleString('pt-BR', {minimumFractionDigits:c, maximumFractionDigits:c});
+  if (ativo === 'usd') return 'R$ ' + f(n, n < 100 ? 2 : 0); if (ativo === 'brent') return 'US$ ' + f(n, 2); if (ativo === 'btc') return 'US$ ' + f(n, 0); return f(n, 0) + ' pontos'; }
+
+// ---------- Supabase e sessão ----------
+const hashIni = new URLSearchParams(location.hash.slice(1));
+const tipoLink = hashIni.get('type'), erroLink = hashIni.get('error_description');
+const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'implicit'}});
+let USER = null, ME = null, PERFIS = [], recuperando = tipoLink === 'invite' || tipoLink === 'recovery';
+const SEC = {inicio:'p-inicio', teses:'p-mes', 'op-teses':'p-teses', 'op-analise':'p-analise', 'op-placar':'p-andamento', perfil:'p-perfil'}, VIEWS = Object.keys(SEC);
+const TIT = {inicio:'Início', teses:'Teses do Mês', 'op-teses':'Análise operacional · Teses do pregão', 'op-analise':'Análise operacional · Análise do pregão', 'op-placar':'Análise operacional · Placar diário', perfil:'Meu perfil'};
+
+function tela(v){ for (const x of ['v-load','v-login','v-senha','v-app']) $(x).classList.toggle('hide', x !== v); }
+async function iniciar(){
+  const {data:{session}} = await sb.auth.getSession(); USER = session?.user || null;
+  if (!USER) { tela('v-login'); if (erroLink) msg('m-login', 'O link expirou ou já foi usado. Peça um novo convite ou use "Esqueci minha senha".', 'err'); return; }
+  if (recuperando) { $('s-tit').textContent = tipoLink === 'recovery' ? 'Nova senha' : 'Crie sua senha'; tela('v-senha'); return; }
+  tela('v-app'); await carregarPerfis();
+  sb.from('perfis').update({ultimo_acesso:new Date().toISOString()}).eq('id', USER.id).then(() => {});
+  rota();
+}
+sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') recuperando = true; });
+
+async function carregarPerfis(){
+  const {data} = await sb.from('perfis').select('*').order('criado_em'); PERFIS = data || [];
+  ME = PERFIS.find(p => p.id === USER.id) || {id:USER.id, email:USER.email, nome:'', funcao:'', foto_url:''};
+  const nm = ME.nome || USER.email.split('@')[0];
+  $('conta-nm').textContent = nm; $('conta-av').innerHTML = av(ME, 34); $('drop-nm').textContent = nm; $('drop-em').textContent = USER.email;
+}
+function cor(s){ let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 45% 38%)`; }
+function av(p, t){ const nm = p?.nome || p?.email || '?', ini = nm.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x => x[0].toUpperCase()).join('');
+  return `<span class="av" style="width:${t}px;height:${t}px;font-size:${Math.round(t*.38)}px;background:${p?.foto_url ? 'var(--card2)' : cor(nm)}">${p?.foto_url ? `<img src="${esc(p.foto_url)}" alt="">` : esc(ini)}</span>`; }
+const perfil = id => PERFIS.find(p => p.id === id);
+
+// ---------- Navegação ----------
+function rota(){ if (!USER || recuperando) return; let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = 'inicio';
+  for (const x of VIEWS) $(SEC[x]).classList.toggle('hide', x !== v);
+  for (const a of document.querySelectorAll('.side a.it')) a.classList.toggle('on', a.dataset.v === v);
+  $('bar-tit').textContent = TIT[v]; $('v-app').classList.remove('aberto'); fecharDrop();
+  ({inicio:verInicio, teses:verTesesMes, 'op-teses':() => { if (!$('t-dia').value) $('t-dia').value = proximoAberto(); carregarTeses(); }, 'op-analise':() => { if (!$('a-dia').value) $('a-dia').value = ultimoPregao(); carregarAnalise(); }, 'op-placar':verAndamento, perfil:verPerfil})[v]();
+  window.scrollTo(0, 0); }
+addEventListener('hashchange', rota);
+$('abrir-menu').addEventListener('click', () => $('v-app').classList.add('aberto'));
+$('veu').addEventListener('click', () => $('v-app').classList.remove('aberto'));
+function fecharDrop(){ $('drop').classList.add('hide'); $('conta-bt').setAttribute('aria-expanded', 'false'); }
+$('conta-bt').addEventListener('click', e => { e.stopPropagation(); const fechou = $('drop').classList.toggle('hide'); $('conta-bt').setAttribute('aria-expanded', String(!fechou)); });
+document.addEventListener('click', e => { if (!e.target.closest('.conta')) fecharDrop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharDrop(); $('v-app').classList.remove('aberto'); } });
+$('drop').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (!b) return; fecharDrop();
+  if (location.hash !== '#perfil') location.hash = 'perfil'; else rota();
+  if (b.dataset.ir === 'senha') setTimeout(() => { $('bloco-senha').scrollIntoView({behavior:'smooth'}); $('c1').focus(); }, 80); });
+
+// ---------- Login e senha ----------
+$('f-login').addEventListener('submit', async e => { e.preventDefault(); msg('m-login', 'Entrando…');
+  const {error} = await sb.auth.signInWithPassword({email:$('l-email').value.trim(), password:$('l-senha').value});
+  if (error) return msg('m-login', 'E-mail ou senha incorretos.', 'err'); msg('m-login', ''); iniciar(); });
+$('esqueci').addEventListener('click', async () => { const email = $('l-email').value.trim();
+  if (!email) return msg('m-login', 'Escreva seu e-mail no campo acima e clique de novo.', 'err');
+  const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+  msg('m-login', error ? 'Não deu para enviar agora. Tente de novo em alguns minutos.' : 'Se esse e-mail for da equipe, chega um link para criar uma nova senha.', error ? 'err' : 'ok'); });
+async function salvarSenha(a, b, alvo){ if ($(a).value.length < 8) { msg(alvo, 'A senha precisa ter pelo menos 8 caracteres.', 'err'); return false; }
+  if ($(a).value !== $(b).value) { msg(alvo, 'As duas senhas estão diferentes.', 'err'); return false; }
+  const {error} = await sb.auth.updateUser({password:$(a).value}); if (error) { msg(alvo, 'Não deu para salvar: ' + error.message, 'err'); return false; }
+  $(a).value = $(b).value = ''; msg(alvo, 'Senha salva.', 'ok'); return true; }
+$('f-senha').addEventListener('submit', async e => { e.preventDefault(); if (await salvarSenha('s1','s2','m-senha')) { recuperando = false; history.replaceState(null, '', location.pathname); setTimeout(iniciar, 700); } });
+$('f-troca').addEventListener('submit', e => { e.preventDefault(); salvarSenha('c1','c2','m-troca'); });
+$('sair').addEventListener('click', async () => { await sb.auth.signOut(); USER = null; fecharDrop(); history.replaceState(null, '', location.pathname); iniciar(); });
+
+// ---------- Início ----------
+async function verInicio(){
+  const hoje = brt().dia, prox = proximoAberto(), ult = ultimoPregao(), mes = hoje.slice(0, 7);
+  $('ola').textContent = `Olá, ${ME.nome || USER.email.split('@')[0]}`;
+  $('hoje-txt').textContent = `${dTxt(hoje)[0].toUpperCase() + dTxt(hoje).slice(1)}. ${util(hoje) ? (travada(hoje) ? 'As teses de hoje já travaram.' : 'As teses de hoje travam às 10h.') : 'Hoje não tem pregão.'}`;
+  await carregarPerfis();
+  const [{data:ts}, {data:an}] = await Promise.all([sb.from('teses').select('*').order('dia'), sb.from('analises').select('*').eq('dia', ult).maybeSingle()]);
+  const T = ts || [], doMes = T.filter(t => t.dia.startsWith(mes) && t.resultado), okMes = doMes.filter(t => t.resultado === 'acertou').length, nProx = T.filter(t => t.dia === prox).length;
+  $('n-teses').textContent = nProx; $('n-teses').classList.toggle('hide', !nProx);
+  $('ini-stats').innerHTML = [
+    ['Próximo pregão aberto', `${nProx} ${nProx === 1 ? 'tese' : 'teses'}`, `${dTxt(prox)} · <a href="#op-teses">registrar</a>`],
+    ['Análise de ' + dTxt(ult).split(', ')[1], an?.publicada ? '<span class="ok">Publicada</span>' : an ? '<span class="wn">Rascunho</span>' : '<span class="muted">Não feita</span>', '<a href="#op-analise">abrir</a>'],
+    ['Acerto no mês', doMes.length ? `${pct(okMes, doMes.length)}%` : '–', `${okMes} de ${doMes.length} conferidas`],
+    ['Teses livres sem resultado', String(T.filter(t => t.ativo === 'livre' && !t.resultado && t.dia < hoje).length), '<a href="#op-teses">marcar</a>']
+  ].map(s => `<div class="card st"><small>${s[0]}</small><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
+  resumoMes().then(r => { $('ini-mes').innerHTML = r; });
+  $('membros').innerHTML = PERFIS.map(p => { const n = T.filter(t => t.criado_por === p.id && t.dia.startsWith(mes)).length, eu = p.id === USER.id;
+    const st = p.ultimo_acesso ? '<span class="tag v">ativo</span>' : '<span class="tag p">convite pendente</span>';
+    return `<div class="mb ${eu ? 'eu' : ''}">${av(p, 52)}<div><b>${esc(p.nome || p.email)}${eu ? ' <span class="muted small">(você)</span>' : ''}</b><div class="fn">${esc(p.funcao || 'Função não definida')}</div><div class="sub">${n} ${n === 1 ? 'tese' : 'teses'} no mês</div>${st}</div></div>`; }).join('') || '<div class="vazio">Ninguém ainda.</div>';
+}
+
+// ---------- Teses do dia ----------
+function textoTese(){ const a = $('t-ativo').value, c = $('t-cond').value;
+  if (a === 'livre') return $('t-livre').value.trim();
+  const n1 = num($('t-n1').value, a), n2 = num($('t-n2').value, a), base = `${NOME[a]} fecha `;
+  if (c === 'alta') return base + 'em alta'; if (c === 'queda') return base + 'em queda';
+  if (c === 'acima' || c === 'abaixo') return n1 ? `${base}${c} de ${fmtNivel(a, n1)}` : '';
+  return n1 && n2 ? `${base}entre ${fmtNivel(a, n1)} e ${fmtNivel(a, n2)}` : ''; }
+function formTese(){ const a = $('t-ativo').value, c = $('t-cond').value, livre = a === 'livre';
+  $('c-cond').classList.toggle('hide', livre); $('c-livre').classList.toggle('hide', !livre);
+  $('c-niveis').classList.toggle('hide', livre || c === 'alta' || c === 'queda'); $('c-n2').classList.toggle('hide', c !== 'entre');
+  $('t-n1l').textContent = c === 'entre' ? 'De' : 'Nível';
+  $('t-n1').placeholder = {usd:'ex.: 5,65', brent:'ex.: 63,50', btc:'ex.: 92.000'}[a] || 'ex.: 168.000';
+  $('t-confv').textContent = $('t-conf').value + '%'; const t = textoTese(); $('t-prev').textContent = t ? `“${t}”` : ''; }
+for (const id of ['t-ativo','t-cond','t-n1','t-n2','t-livre','t-conf']) $(id).addEventListener('input', formTese);
+async function carregarTeses(){
+  const dia = $('t-dia').value, trav = travada(dia);
+  $('t-tit').textContent = dTxt(dia)[0].toUpperCase() + dTxt(dia).slice(1) + (util(dia) ? '' : ' (fim de semana)');
+  $('t-trava').textContent = trav ? 'travado' : 'aberto até 10h'; $('t-trava').className = 'trava ' + (trav ? 'fechada' : 'aberta');
+  for (const el of $('f-tese').elements) el.disabled = trav; $('f-tese').classList.toggle('hide', trav); formTese();
+  const [{data, error}, man] = await Promise.all([sb.from('teses').select('*').eq('dia', dia).order('criado_em'),
+    sb.from('teses').select('*').eq('ativo', 'livre').is('resultado', null).lt('dia', brt().dia).order('dia')]);
+  if (error) return $('t-lista').innerHTML = `<div class="msg err">Não deu para carregar: ${esc(error.message)}</div>`;
+  $('t-lista').innerHTML = (data || []).map(t => cartao(t, trav)).join('') || `<div class="vazio">Nenhuma tese para este pregão${trav ? '.' : ' ainda.'}</div>`;
+  const pend = (man.data || []).filter(t => t.dia !== dia);
+  $('t-manuais').innerHTML = pend.length ? `<div class="card" style="margin-bottom:16px;border-color:#5C4313"><b>Teses livres esperando o resultado</b><div class="lista">${pend.map(t => cartao(t, true)).join('')}</div></div>` : '';
+}
+function cartao(t, trav){
+  const st = t.resultado || (t.conferido_em ? 'semp' : 'pendente'), quem = perfil(t.criado_por);
+  const selo = t.resultado ? `<span class="selo ${t.resultado}">${t.resultado === 'acertou' ? 'Acertou' : 'Errou'}</span>` : t.conferido_em ? '<span class="selo manual">Sem pregão</span>' : t.ativo === 'livre' && trav ? '<span class="selo manual">Marcar resultado</span>' : `<span class="selo pendente">${trav ? 'Aguardando o robô' : 'Aberta'}</span>`;
+  let acoes = '';
+  if (!trav) acoes = `<div class="acoes"><button type="button" data-apagar="${t.id}">Apagar</button></div>`;
+  else if (t.ativo === 'livre' && !t.resultado) acoes = `<div class="acoes"><input placeholder="O que aconteceu (opcional)" id="ex-${t.id}" maxlength="400" aria-label="O que aconteceu"><button type="button" data-res="acertou" data-id="${t.id}">Acertou</button><button type="button" data-res="errou" data-id="${t.id}">Errou</button></div>`;
+  return `<div class="ts ${st}">${av(quem, 30)}<div><h3>${esc(t.texto)}</h3><div class="meta">${esc(quem?.nome || 'equipe')} · ${dTxt(t.dia)} · confiança ${+t.confianca}%${t.porque ? ' · ' + esc(t.porque) : ''}</div></div>${selo}${t.explicacao ? `<p class="ex">${esc(t.explicacao)}</p>` : ''}${acoes}</div>`;
+}
+$('t-dia').addEventListener('change', carregarTeses);
+$('f-tese').addEventListener('submit', async e => { e.preventDefault();
+  const a = $('t-ativo').value, c = a === 'livre' ? 'livre' : $('t-cond').value, texto = textoTese();
+  if (!texto || texto.length < 3) return msg('m-tese', a === 'livre' ? 'Escreva a tese.' : 'Preencha o nível da tese.', 'err');
+  const n1 = num($('t-n1').value, a), n2 = num($('t-n2').value, a);
+  if (c === 'entre' && !(n2 > n1)) return msg('m-tese', 'No "entre", o segundo nível precisa ser maior que o primeiro.', 'err');
+  $('t-salvar').disabled = true;
+  const {error} = await sb.from('teses').insert({dia:$('t-dia').value, ativo:a, condicao:c, nivel:['acima','abaixo','entre'].includes(c) ? n1 : null, nivel2:c === 'entre' ? n2 : null, texto, confianca:+$('t-conf').value, porque:$('t-porque').value.trim(), criado_por:USER.id});
+  $('t-salvar').disabled = false;
+  if (error) return msg('m-tese', error.message.includes('travaram') ? 'Esse pregão já travou às 10h.' : 'Não deu para salvar: ' + error.message, 'err');
+  msg('m-tese', 'Tese registrada.', 'ok'); $('t-n1').value = $('t-n2').value = $('t-livre').value = $('t-porque').value = ''; carregarTeses(); });
+document.addEventListener('click', async e => {
+  const ap = e.target.closest('[data-apagar]'), rs = e.target.closest('[data-res]');
+  if (ap) { if (ap.dataset.ok !== '1') { ap.dataset.ok = '1'; ap.textContent = 'Confirmar apagar'; return; }
+    const {error} = await sb.from('teses').delete().eq('id', ap.dataset.apagar); if (error) msg('m-tese', error.message, 'err'); carregarTeses(); }
+  if (rs) { const id = rs.dataset.id; const {error} = await sb.from('teses').update({resultado:rs.dataset.res, explicacao:($('ex-' + id)?.value || '').trim()}).eq('id', id);
+    if (error) msg('m-tese', error.message, 'err'); carregarTeses(); }
+});
+
+// ---------- Análise operacional ----------
+let PAGS = [], PUB = false;
+async function carregarAnalise(){
+  const dia = $('a-dia').value; $('a-tit').textContent = 'Análise de ' + dTxt(dia); msg('m-analise', '');
+  const {data, error} = await sb.from('analises').select('*').eq('dia', dia).maybeSingle();
+  if (error) return msg('m-analise', 'Não deu para carregar: ' + error.message, 'err');
+  PAGS = data?.paginas?.length ? data.paginas : [{tipo:'texto', aba:'O pregão', titulo:'', texto:[]}, {tipo:'texto', aba:'Próximo pregão', titulo:'', texto:[], agenda:[], proximo:true}];
+  PUB = !!data?.publicada; estado(); desenharPags(); }
+function estado(){ $('a-estado').textContent = PUB ? 'publicada no site' : 'rascunho'; $('a-estado').className = 'estado' + (PUB ? ' pub' : '');
+  $('a-despub').classList.toggle('hide', !PUB); $('a-rasc').classList.toggle('hide', PUB); $('a-pub').textContent = PUB ? 'Atualizar no site' : 'Publicar no site'; }
+function desenharPags(){
+  $('a-pags').innerHTML = PAGS.map((p, i) => `<div class="pg" data-i="${i}">
+    <div class="pg-h"><b>Página ${i + 1} · ${p.tipo === 'imagem' ? 'imagem' : 'texto'}</b><div class="bt"><button type="button" data-mv="-1" ${i ? '' : 'disabled'} aria-label="Subir">↑</button><button type="button" data-mv="1" ${i < PAGS.length - 1 ? '' : 'disabled'} aria-label="Descer">↓</button><button type="button" data-rm="1">Remover</button></div></div>
+    ${p.tipo === 'imagem' ? `<img src="${esc(p.src)}" alt="">` : ''}
+    <div class="linha"><div class="campo"><label>Nome da página (aparece embaixo do quadro)</label><input data-k="aba" value="${esc(p.aba || '')}" maxlength="40"></div>
+    <div class="campo"><label>Título</label><input data-k="titulo" value="${esc(p.titulo || '')}" maxlength="120"></div></div>
+    ${p.tipo === 'imagem' ? `<div class="campo"><label>Legenda (opcional)</label><input data-k="legenda" value="${esc(p.legenda || '')}" maxlength="300"></div>` :
+    `<div class="campo"><label>Texto (separe os parágrafos com uma linha em branco)</label><textarea data-k="texto">${esc((p.texto || []).join('\n\n'))}</textarea></div>
+    <div class="campo"><label>Agenda (opcional, uma por linha: 10h30 CPI dos EUA)</label><textarea data-k="agenda" style="min-height:70px">${esc((p.agenda || []).map(x => x.join(' ')).join('\n'))}</textarea></div>
+    <label class="chk"><input type="checkbox" data-k="proximo" ${p.proximo ? 'checked' : ''}> Fala do próximo pregão (mostra as teses já registradas para ele)</label>`}
+  </div>`).join('') || '<div class="vazio">Nenhuma página. Use os botões abaixo.</div>'; }
+function lerPags(){ for (const el of document.querySelectorAll('#a-pags .pg')) { const p = PAGS[+el.dataset.i];
+  for (const f of el.querySelectorAll('[data-k]')) { const k = f.dataset.k;
+    if (k === 'proximo') p.proximo = f.checked;
+    else if (k === 'texto') p.texto = f.value.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    else if (k === 'agenda') p.agenda = f.value.split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', x]; });
+    else p[k] = f.value.trim(); } } }
+$('a-pags').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lerPags(); const i = +b.closest('.pg').dataset.i;
+  if (b.dataset.mv) { const j = i + +b.dataset.mv; [PAGS[i], PAGS[j]] = [PAGS[j], PAGS[i]]; }
+  if (b.dataset.rm) { if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Confirmar'; return; } PAGS.splice(i, 1); }
+  desenharPags(); });
+$('a-txt').addEventListener('click', () => { lerPags(); PAGS.push({tipo:'texto', aba:'', titulo:'', texto:[]}); desenharPags(); });
+$('a-img').addEventListener('click', () => $('a-arq').click());
+$('a-arq').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (f.size > 5 * 1024 * 1024) return msg('m-analise', 'A imagem passa de 5 MB. Exporte menor (PNG ou JPG).', 'err');
+  msg('m-analise', 'Enviando a imagem…'); lerPags();
+  const nome = `${$('a-dia').value}/${Date.now()}-${f.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
+  const {error} = await sb.storage.from('analises').upload(nome, f, {contentType:f.type, upsert:false});
+  if (error) return msg('m-analise', 'Não deu para enviar: ' + error.message, 'err');
+  PAGS.push({tipo:'imagem', aba:'', titulo:'', src:sb.storage.from('analises').getPublicUrl(nome).data.publicUrl, legenda:''});
+  msg('m-analise', 'Imagem adicionada. Lembre de salvar.', 'ok'); desenharPags(); });
+async function salvar(publicar){ lerPags();
+  const vazias = PAGS.filter(p => p.tipo === 'texto' && !p.titulo && !(p.texto || []).length);
+  if (publicar && vazias.length === PAGS.length) return msg('m-analise', 'Escreva pelo menos uma página antes de publicar.', 'err');
+  const paginas = publicar ? PAGS.filter(p => !vazias.includes(p)) : PAGS;
+  const {error} = await sb.from('analises').upsert({dia:$('a-dia').value, paginas, publicada:publicar});
+  if (error) return msg('m-analise', 'Não deu para salvar: ' + error.message, 'err');
+  PUB = publicar; PAGS = paginas; estado(); desenharPags(); msg('m-analise', publicar ? 'Publicada. Já aparece na Análise diária do site.' : 'Rascunho salvo. Não aparece no site.', 'ok'); }
+$('a-rasc').addEventListener('click', () => salvar(false));
+$('a-pub').addEventListener('click', () => salvar(true));
+$('a-despub').addEventListener('click', () => salvar(false));
+$('a-dia').addEventListener('change', carregarAnalise);
+
+// ---------- Andamento das teses ----------
+async function verAndamento(){
+  const hoje = brt().dia, per = $('an-per').value, desde = per === 'mes' ? hoje.slice(0,7) + '-01' : per === '30' ? somaDia(hoje, -30) : '0000-01-01';
+  const {data} = await sb.from('teses').select('*').order('dia'); const T = (data || []).filter(t => t.dia >= desde && t.resultado);
+  const ok = T.filter(t => t.resultado === 'acertou').length;
+  const porDia = {}; for (const t of T) (porDia[t.dia] ||= []).push(t);
+  let seq = 0; for (const d of Object.keys(porDia).sort().reverse()) { const x = porDia[d]; if (x.filter(t => t.resultado === 'acertou').length / x.length > .5) seq++; else break; }
+  $('an-stats').innerHTML = [
+    ['Acerto', T.length ? `${pct(ok, T.length)}%` : '–', `${ok} de ${T.length} teses`],
+    ['Pregões com teses', String(Object.keys(porDia).length), 'no período'],
+    ['Confiança média', T.length ? `${Math.round(T.reduce((s, t) => s + +t.confianca, 0) / T.length)}%` : '–', 'nas teses conferidas'],
+    ['Sequência', `${seq} ${seq === 1 ? 'dia' : 'dias'}`, 'com maioria certa, até o último pregão']
+  ].map(s => `<div class="card st"><small>${s[0]}</small><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
+  const linhas = (grupos, rot) => grupos.filter(g => g[1].length).map(([n, x]) => { const k = x.filter(t => t.resultado === 'acertou').length;
+    return `<div class="rw"><b style="font-weight:500">${esc(rot(n))}</b><div class="bar"><div style="width:${pct(k, x.length)}%"></div></div><span>${k}/${x.length} · ${pct(k, x.length)}%</span></div>`; }).join('') || '<div class="vazio">Sem teses conferidas no período.</div>';
+  $('an-ativos').innerHTML = linhas(Object.keys(NOME).map(a => [a, T.filter(t => t.ativo === a)]), a => NOME[a]);
+  $('an-calib').innerHTML = linhas([['5 a 49%', T.filter(t => t.confianca < 50)], ['50 a 59%', T.filter(t => t.confianca >= 50 && t.confianca < 60)], ['60 a 74%', T.filter(t => t.confianca >= 60 && t.confianca < 75)], ['75 a 95%', T.filter(t => t.confianca >= 75)]], f => f);
+  $('an-dias').innerHTML = Object.keys(porDia).sort().reverse().slice(0, 30).map(d => { const x = porDia[d], k = x.filter(t => t.resultado === 'acertou').length;
+    return `<div class="dl"><span>${dTxt(d)}</span><span class="pts">${x.map(t => `<i title="${esc(t.texto)}" style="background:${t.resultado === 'acertou' ? 'var(--ok)' : 'var(--bad)'}"></i>`).join('')}</span><b class="${k / x.length > .5 ? 'ok' : k / x.length < .5 ? 'bad' : 'wn'}">${k}/${x.length}</b></div>`; }).join('') || '<div class="vazio">Sem teses conferidas no período.</div>';
+}
+$('an-per').addEventListener('change', verAndamento);
+// ---------- Teses do Mês ----------
+const TESES_MES = [{id:'ouroboros', capa:'teses/ouroboros/capa.jpg'}];   // nova tese: acrescente aqui e em teses.html
+const EM_ESTUDO = [{numero:2}];   // tese seguinte, ainda sem tema publicado
+function veredito(x){ const fim = x.encerrada, c = x.cond;
+  const rot = c === 2 ? (fim ? 'Acertou' : 'Acertando') : c === 1 ? 'Parcial' : (fim ? 'Errou' : 'Errando'), cls = c === 2 ? 'v-ok' : c === 1 ? 'v-mid' : 'v-bad';
+  const ib = x.ul.ibUsd > x.ul.nas, us = x.ul.usd < x.cfg.regras.usd_alvo;
+  const pq = c === 2 ? 'Ibovespa em dólar à frente da Nasdaq e dólar abaixo do marco zero.' : c === 0 ? 'Ibovespa em dólar atrás da Nasdaq e dólar acima do marco zero.' : ib ? 'Ibovespa em dólar à frente da Nasdaq, mas o dólar está acima do marco zero.' : 'Dólar abaixo do marco zero, mas o Ibovespa em dólar está atrás da Nasdaq.';
+  return {rot, cls, pq}; }
+const pc = x => (x >= 0 ? '+' : '') + (x * 100).toFixed(2).replace('.', ',') + '%';
+const brData = iso => iso.split('-').reverse().join('/');
+async function dadosTese(t){
+  const pega = (f, tipo) => fetch(`dados/teses/${t.id}/${f}`, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return tipo === 'json' ? r.json() : r.text(); });
+  const [cfg, csv, radar] = await Promise.all([pega('config.json','json'), pega('placar.csv','txt'), pega('radar.json','json').catch(() => null)]);
+  const L = csv.trim().split('\n').slice(1).map(l => l.split(',')).map(c => ({d:c[0], ib:+c[1], usd:+c[2], nas:+c[3]})), z = L[0], u = L[L.length - 1];
+  const serie = L.map(x => ({d:x.d, ibUsd:(x.ib / x.usd) / (z.ib / z.usd) - 1, nas:x.nas / z.nas - 1, usd:x.usd}));
+  const ul = serie[serie.length - 1], hoje = brt().dia, fim = cfg.fim, ini = cfg.marco_zero.data;
+  const total = (new Date(fim) - new Date(ini)) / 864e5, passou = Math.min(total, Math.max(0, (new Date(hoje) - new Date(ini)) / 864e5));
+  const cond = (ul.ibUsd > ul.nas) + (ul.usd < cfg.regras.usd_alvo);
+  return {t, cfg, radar, serie, ul, cond, encerrada: hoje > fim, faltam: Math.max(0, Math.round((new Date(fim) - new Date(hoje)) / 864e5)), prog: total ? passou / total : 0};
+}
+async function resumoMes(){
+  try { const x = await dadosTese(TESES_MES[TESES_MES.length - 1]);
+    const v = veredito(x);
+    return `<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><div class="muted small">Tese do Mês Nº ${x.cfg.numero} · faltam ${x.faltam} dias</div><b style="font-family:'Space Grotesk';font-size:18px">${esc(x.cfg.titulo)}</b></div><span class="vered ${v.cls}">${v.rot}</span></div>`;
+  } catch (e) { return '<span class="muted small">Não deu para ler a Tese do Mês agora.</span>'; }
+}
+function linhaTM(serie){ const W = 600, H = 120, v = serie.map(s => s.ibUsd - s.nas), mx = Math.max(.01, ...v.map(Math.abs)) * 1.15;
+  const X = i => serie.length > 1 ? i / (serie.length - 1) * W : W / 2, Y = y => H / 2 - y / mx * (H / 2 - 8);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:120px;display:block" role="img" aria-label="Diferença entre Ibovespa em dólar e Nasdaq desde o marco zero"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#262C36" stroke-dasharray="4 4"/><polyline fill="none" stroke="#3D7BFF" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/>${v.length ? `<circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="4" fill="${v[v.length - 1] >= 0 ? '#2FBF71' : '#E5484D'}"/>` : ''}</svg>`; }
+async function verTesesMes(){
+  $('mes-lista').innerHTML = '<div class="muted">Carregando…</div>';
+  const res = await Promise.all(TESES_MES.map(t => dadosTese(t).catch(() => null)));
+  $('mes-lista').innerHTML = res.map((x, i) => { if (!x) return `<div class="vazio">Não deu para ler a tese ${esc(TESES_MES[i].id)} agora.</div>`;
+    const {cfg, ul, radar, serie} = x, r = cfg.regras, ganha = ul.ibUsd > ul.nas;
+    const saidaUsd = Math.max(0, Math.min(1, (ul.usd - cfg.marco_zero.usd) / (r.usd_gatilho_saida - cfg.marco_zero.usd)));
+    const novas = radar ? [...(radar.a_favor || []).map(n => ({...n, lado:'a favor'})), ...(radar.contra || []).map(n => ({...n, lado:'contra'}))].sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 4) : [];
+    const v = veredito(x);
+    return `<article class="card tmes">
+      <div class="tm-top"><img src="${esc(x.t.capa)}" alt=""><div><div class="muted small">Tese do Mês Nº ${+cfg.numero} · ${x.encerrada ? 'encerrada' : 'em andamento'}</div><h2>${esc(cfg.titulo)}</h2>
+      <div class="vered-l"><span class="vered ${v.cls}">${v.rot}</span><span>${esc(v.pq)}</span></div>
+      <div class="tm-datas"><span>Estudo desde ${brData(cfg.estudo_iniciado)}</span><span>Publicada em ${brData(cfg.publicada)}</span><span>Marco zero ${brData(cfg.marco_zero.data)}</span><span>Prazo ${brData(cfg.fim)}</span></div>
+      <div class="prog"><div style="width:${(x.prog * 100).toFixed(1)}%"></div></div><div class="muted small">${x.encerrada ? 'Prazo encerrado.' : `Faltam ${x.faltam} dias · ${Math.round(x.prog * 100)}% do prazo`}</div></div></div>
+      <div class="tm">
+        <div><small>Ibovespa em US$ desde o marco zero</small><b class="${ganha ? 'ok' : 'bad'}">${pc(ul.ibUsd)}</b></div>
+        <div><small>Nasdaq desde o marco zero</small><b>${pc(ul.nas)}</b></div>
+        <div><small>Dólar (acerta abaixo de R$ ${r.usd_alvo.toLocaleString('pt-BR', {minimumFractionDigits:4})})</small><b class="${ul.usd < r.usd_alvo ? 'ok' : 'bad'}">R$ ${ul.usd.toLocaleString('pt-BR', {minimumFractionDigits:4, maximumFractionDigits:4})}</b></div>
+      </div>
+      <div class="duas">
+        <div><h3 class="h3">Ibovespa em US$ menos Nasdaq, dia a dia</h3>${linhaTM(serie)}<div class="muted small">Acima da linha tracejada, a tese está ganhando. Último dado: ${brData(ul.d)}.</div></div>
+        <div><h3 class="h3">Gatilhos de saída</h3>
+          <div class="rows"><div class="rw"><b style="font-weight:500">Dólar até R$ ${r.usd_gatilho_saida.toLocaleString('pt-BR', {minimumFractionDigits:2})}</b><div class="bar"><div style="width:${(saidaUsd * 100).toFixed(0)}%;background:var(--warn)"></div></div><span>${Math.round(saidaUsd * 100)}% do caminho</span></div>
+          <div class="rw"><b style="font-weight:500">Ibov US$ ${r.queda_gatilho_saida_pct}%</b><div class="bar"><div style="width:${Math.min(100, Math.max(0, ul.ibUsd / (r.queda_gatilho_saida_pct / 100) * 100)).toFixed(0)}%;background:var(--warn)"></div></div><span>${pc(ul.ibUsd)}</span></div>
+          <div class="rw"><b style="font-weight:500">Nasdaq ${r.queda_gatilho_saida_pct}%</b><div class="bar"><div style="width:${Math.min(100, Math.max(0, ul.nas / (r.queda_gatilho_saida_pct / 100) * 100)).toFixed(0)}%;background:var(--warn)"></div></div><span>${pc(ul.nas)}</span></div></div>
+          <p class="muted small" style="margin:10px 0 0">A tese encerra antes se o dólar fechar acima do gatilho, ou se Ibovespa em dólar e Nasdaq caírem os dois mais de ${Math.abs(r.queda_gatilho_saida_pct)}%.</p></div>
+      </div>
+      ${radar ? `<h3 class="h3" style="margin-top:18px">Radar de notícias · ${radar.a_favor?.length || 0} a favor e ${radar.contra?.length || 0} contra</h3><div class="muted small" style="margin-bottom:8px">Atualizado em ${brData(radar.atualizado)}; o próximo sai em ${brData(radar.proxima)}.</div>
+      <div class="radar">${novas.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="lado ${n.lado === 'contra' ? 'c' : ''}">${n.lado}</span><b>${esc(n.titulo)}</b><small>${esc(n.fonte)} · ${brData(n.data)}</small></a>`).join('')}</div>` : ''}
+      <div class="barra"><a class="small" style="color:var(--az)" href="teses.html">Abrir a tese no site</a></div>
+    </article>`; }).join('') + EM_ESTUDO.map(e => `<article class="card tmes estudo"><div class="muted small">Tese do Mês Nº ${e.numero}</div><h2>Em estudo</h2></article>`).join('');
+}
+
+// ---------- Meu perfil ----------
+function verPerfil(){ $('pf-av').innerHTML = av(ME, 120); $('pf-nome').value = ME.nome || ''; $('pf-fn').value = ME.funcao || ''; $('pf-em').value = USER.email; msg('m-perfil', ''); }
+$('f-perfil').addEventListener('submit', async e => { e.preventDefault();
+  const {error} = await sb.from('perfis').update({nome:$('pf-nome').value.trim(), funcao:$('pf-fn').value.trim()}).eq('id', USER.id);
+  if (error) return msg('m-perfil', 'Não deu para salvar: ' + error.message, 'err');
+  await carregarPerfis(); verPerfil(); msg('m-perfil', 'Perfil salvo.', 'ok'); });
+$('pf-foto').addEventListener('click', () => $('pf-arq').click());
+$('pf-arq').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (f.size > 2 * 1024 * 1024) return msg('m-perfil', 'A foto passa de 2 MB. Use uma menor.', 'err');
+  msg('m-perfil', 'Enviando a foto…');
+  const nome = `${USER.id}/${Date.now()}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`;
+  const {error} = await sb.storage.from('perfis').upload(nome, f, {contentType:f.type, upsert:false});
+  if (error) return msg('m-perfil', 'Não deu para enviar: ' + error.message, 'err');
+  const url = sb.storage.from('perfis').getPublicUrl(nome).data.publicUrl;
+  const r = await sb.from('perfis').update({foto_url:url}).eq('id', USER.id); if (r.error) return msg('m-perfil', 'Não deu para salvar: ' + r.error.message, 'err');
+  await carregarPerfis(); verPerfil(); msg('m-perfil', 'Foto atualizada.', 'ok'); });
+
+iniciar();
+}
+</script>
+</body>
+</html>

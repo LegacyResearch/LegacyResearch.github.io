@@ -1,0 +1,45 @@
+name: Velas do Ibovespa e conferência das teses
+
+on:
+  schedule:
+    - cron: "15 22 * * 1-5"   # dias úteis, 19h15 de Brasília (depois do fechamento da B3 e de Nova York)
+  push:
+    branches: [main]
+    paths:
+      - velas.py
+      - conferir.py
+      - .github/workflows/atualizar-velas.yml
+  workflow_dispatch:          # botão para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-velas
+  cancel-in-progress: false
+
+jobs:
+  velas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - name: Velas do Ibovespa
+        run: python velas.py
+      - name: Salvar velas no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/ibov
+          git diff --staged --quiet && exit 0
+          git commit -m "Atualiza velas do Ibovespa de $(date +'%d/%m/%Y')"
+          git pull --rebase
+          git push
+      - name: Conferir as teses do dia
+        env:
+          SUPABASE_URL: https://dggwdkssypuamjyshkmg.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python conferir.py

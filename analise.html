@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise diária · Legacy Research</title>
+<meta name="claude:search" content="Página de análise operacional diária de um laboratório de research: gráfico em velas do Ibovespa com zoom livre e botões de período, com um painel ao lado trazendo a análise do pregão e do próximo pregão, marcadores de acerto e erro das teses da equipe e placar do mês. Visual escuro, parecido com um terminal de mercado ou uma página de research.">
+<meta name="description" content="Análise diária da Legacy Research: o pregão de hoje, o que esperamos do próximo e o placar das nossas teses, com acertos e erros à vista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: research sério e jovem, como a página das teses. IDEA: a mesa do pregão, com o gráfico em velas no centro.
+   PICTURE: o próprio gráfico do Ibovespa com o placar marcado em cima das velas. COLOUR and TYPE: as do site (preto, azul Legacy, verde e vermelho só para alta, baixa, acerto e erro); Space Grotesk + Inter.
+   LAYOUT: números do dia em cima, gráfico grande, depois pregão e próximo pregão lado a lado, teses, placar e histórico. */
+:root{--bg:#0B0D10;--card:#151920;--card2:#1B2029;--line:#262C36;--tx:#F4F6F8;--mut:#8C96A3;--mut2:#5E6875;--az:#3D7BFF;--ok:#2FBF71;--warn:#E9A23B;--bad:#E5484D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px;text-wrap:balance}
+.kick{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--az);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(8px);z-index:20}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.5px;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--az)}
+nav.menu{display:flex;gap:6px}
+nav.menu a{flex:none;text-decoration:none;font-size:14px;color:var(--mut);padding:8px 14px;border-radius:999px;white-space:nowrap}
+nav.menu a.on{color:var(--tx);background:var(--card2)}
+nav.menu a.equipe{font-size:12px;color:var(--mut2);padding:8px 6px 8px 10px;margin-left:6px;opacity:.7}nav.menu a.equipe:hover{opacity:1;color:var(--mut)}
+.previa{background:#2A1F0B;border-bottom:1px solid #5C4313;color:#F3D29A;font-size:13px;padding:9px 0;text-align:center;display:none}
+.previa.on{display:block}
+@media (max-width:760px){header.top .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:10px}nav.menu{width:100%;overflow-x:auto;scrollbar-width:none}nav.menu::-webkit-scrollbar{display:none}nav.menu a{padding:7px 12px;font-size:13.5px}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">LEGACY<span>.</span>RESEARCH</a>
+<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="index.html#focus">Análise do Focus</a><a href="teses.html">Teses do Mês</a><a href="analise.html" class="on" aria-current="page">Análise diária</a><a href="team.html" class="equipe" title="Acesso restrito" rel="nofollow">team</a></nav>
+</div></header>
+<div class="previa" id="previa">Prévia com dados fictícios: as velas, as análises e o placar desta página são de exemplo.</div>
+
+<style>
+.hero{padding:36px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:40px;line-height:1.05;margin:10px 0 0}
+.dia-sel{display:flex;align-items:center;gap:8px}
+.dia-sel button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}
+.dia-sel button:disabled{opacity:.35;cursor:default}
+.dia-sel button:focus-visible,.seg button:focus-visible,.hist button:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+.dia-sel .d{min-width:190px;text-align:center}
+.dia-sel .d b{font-family:'Space Grotesk';font-size:19px;display:block}
+.dia-sel .d small{font-size:12.5px;color:var(--mut)}
+.up{color:var(--ok)!important}.dn{color:var(--bad)!important}
+@media (max-width:600px){.hero{padding-top:24px}.hero h1{font-size:30px}.dia-sel{width:100%}.dia-sel .d{flex:1;min-width:0}}
+</style>
+<main class="wrap">
+<section class="hero">
+<div><div class="kick">Análise operacional diária</div><h1>O pregão em velas, lido pela equipe.</h1></div>
+<div class="dia-sel" aria-label="Escolher o dia">
+<button id="ant" aria-label="Dia anterior">‹</button>
+<div class="d"><b id="dia-nome">–</b><small id="dia-sub">carregando…</small></div>
+<button id="prox" aria-label="Próximo dia">›</button>
+</div>
+</section>
+
+<style>
+.mesa{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.grafico{padding:16px 16px 12px;display:flex;flex-direction:column}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--mut);font:500 13.5px Inter,sans-serif;padding:0 11px;min-height:36px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--az);color:#fff}
+.fig{position:relative;flex:1;min-height:460px}
+#chart{position:absolute;inset:0}
+.leg{position:absolute;left:10px;top:8px;max-width:calc(100% - 90px);z-index:3;font-size:12.5px;color:var(--mut);pointer-events:none;background:rgba(21,25,32,.85);padding:6px 9px;border-radius:9px;line-height:1.5}
+.leg b{color:var(--tx);font-family:'Space Grotesk';font-size:14px}
+.g-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut2);margin-top:8px}
+.g-foot i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 12px;vertical-align:-1px}
+.painel{display:flex;flex-direction:column;gap:16px;padding:20px 22px}
+.cot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cot small{font-size:12.5px;color:var(--mut);display:block}
+.cot b{font-family:'Space Grotesk';font-size:28px;white-space:nowrap}
+.cot .v{font-family:'Space Grotesk';font-size:17px;font-weight:700;white-space:nowrap}
+.painel h2{font-size:22px;line-height:1.2;margin:6px 0 8px}
+.painel p{margin:0 0 8px;font-size:15.5px;line-height:1.6;color:#C9D0D8}
+.painel .sep{border-top:1px solid var(--line);padding-top:14px}
+.agenda{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.agenda li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.45;color:var(--mut)}
+.agenda li b{font-family:'Space Grotesk';color:var(--tx);white-space:nowrap}
+.pags{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-height:0}
+.pags::-webkit-scrollbar{display:none}
+.pag{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding-right:6px}
+.pag img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
+.pag figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.pnav button{width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:17px;cursor:pointer}
+.pnav button:disabled{opacity:.35;cursor:default}
+.pnav button:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+.pnav .pi{flex:1;text-align:center;font-size:13px;color:var(--mut)}
+.pnav .pi b{color:var(--tx);font-weight:600}
+.pdots{display:flex;gap:5px;justify-content:center;margin-top:5px}
+.pdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.pdots i.on{background:var(--az)}
+@media (min-width:1001px){.pags{height:440px;flex:none}}
+.mini{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.mini div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;background:var(--card2);border-radius:10px;padding:9px 11px}
+.mini span{color:var(--mut);white-space:nowrap}
+@media (max-width:1000px){.mesa{grid-template-columns:1fr}.fig{min-height:400px}}
+@media (max-width:600px){.fig{min-height:340px}.grafico{padding:12px 8px 10px}.leg{font-size:11.5px;top:4px;left:4px}.painel{padding:18px}}
+</style>
+<div class="mesa">
+<section class="card grafico" aria-label="Gráfico do Ibovespa em velas">
+<div class="g-top"><div class="seg" id="periodos" role="group" aria-label="Período"></div><div class="seg" id="intervalos" role="group" aria-label="Tamanho da vela"></div></div>
+<div class="fig"><div class="leg" id="leg"></div><div id="chart"></div></div>
+<div class="g-foot"><span>Arraste e dê zoom para ver qualquer período. Clique numa vela para abrir a análise do dia.</span><span><i style="background:var(--ok)"></i>maioria certa<i style="background:var(--warn)"></i>metade<i style="background:var(--bad)"></i>maioria errada</span></div>
+</section>
+<aside class="card painel" aria-label="Análise do dia">
+<div class="cot"><div><small id="cot-k">Ibovespa no fechamento</small><b id="cot-v">–</b></div><span class="v" id="cot-x"></span></div>
+<div class="pags" id="pags" tabindex="0" aria-label="Páginas da análise; use as setas para trocar"></div>
+<div class="pnav"><button id="pv" aria-label="Página anterior">‹</button><div class="pi"><div id="pinfo"></div><div class="pdots" id="pdots"></div></div><button id="pn" aria-label="Próxima página">›</button></div>
+</aside>
+</div>
+
+<style>
+.blk{margin-top:36px}
+.blk-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.blk-h h2{font-size:26px;margin-top:8px}
+.blk-h p{margin:0;font-size:14px;color:var(--mut);max-width:520px;line-height:1.5}
+.baixo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px}
+.teses{display:flex;flex-direction:column;gap:10px}
+.ts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;border-left:3px solid var(--mut2)}
+.ts.acertou{border-left-color:var(--ok)}.ts.errou{border-left-color:var(--bad)}.ts.pendente{border-left-color:var(--az)}
+.ts h3{font-size:17px;line-height:1.3}
+.ts .meta{font-size:13px;color:var(--mut)}
+.ts .ex{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5;color:#C9D0D8}
+.selo{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap;align-self:start}
+.selo.acertou{background:#0F2419;color:var(--ok)}.selo.errou{background:#2A1214;color:var(--bad)}.selo.pendente{background:#14213F;color:#9DBBFF}
+.vazio{color:var(--mut);font-size:14.5px;padding:18px;border:1px dashed var(--line);border-radius:14px}
+.big{font-family:'Space Grotesk';font-size:clamp(44px,6vw,60px);font-weight:700;line-height:1}
+.pl .sub{color:var(--mut);font-size:14px;margin-top:8px;line-height:1.5}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.dots i{width:22px;height:22px;border-radius:6px;display:inline-block}
+.calib{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);line-height:1.55}
+.calib b{color:var(--tx)}
+@media (max-width:1000px){.baixo{grid-template-columns:1fr}}
+</style>
+<div class="baixo blk">
+<section><div class="blk-h"><div><div class="kick">Teses da equipe</div><h2 id="ts-h">As apostas do pregão</h2></div><p>Registradas antes da abertura e travadas às 10h.</p></div><div class="teses" id="teses"></div></section>
+<section><div class="blk-h"><div><div class="kick">Placar</div><h2 id="pl-h">O mês até aqui</h2></div></div>
+<div class="card pl"><div class="big" id="pl-big">–</div><div class="sub" id="pl-sub"></div><div class="dots" id="pl-dots" aria-label="Resultado de cada dia do mês"></div><div class="calib" id="pl-cal"></div></div></section>
+</div>
+
+<style>
+.hist{display:flex;flex-direction:column;gap:8px}
+.hist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr) 90px 50px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14px}
+.hist button:hover,.hist button.on{border-color:var(--az)}
+.hist .dt{font-family:'Space Grotesk';font-weight:700}
+.hist .tt{color:#C9D0D8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .vv,.hist .pp{text-align:right;white-space:nowrap}.hist .pp{color:var(--mut)}
+@media (max-width:600px){.hist button{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.hist .tt{grid-column:1/-1;grid-row:2;white-space:normal}.hist .vv{display:none}}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;margin-top:56px;font-size:12.5px;color:var(--mut2);line-height:1.6}
+footer a{color:var(--mut)}
+</style>
+<section class="blk">
+<div class="blk-h"><div><div class="kick">Histórico</div><h2>Dias anteriores</h2></div></div>
+<div class="hist" id="hist"></div>
+</section>
+</main>
+<footer><div class="wrap">Legacy Research é um laboratório de estudo de universitários. Este conteúdo é educativo e não é recomendação de investimento. Velas do Ibovespa: Yahoo Finance (^BVSP), atualizadas pelo GitHub Actions depois do fechamento. Gráfico feito com <a href="https://www.tradingview.com/" target="_blank" rel="noopener">Lightweight Charts™ da TradingView</a>. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código; a análise e as opiniões são do time.</div></footer>
+
+<script src="vendor/lightweight-charts-5.4.0.js"></script>
+<script>
+{
+const OFF = -3 * 3600; // Brasília (sem horário de verão)
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const pct = x => (x >= 0 ? '+' : '') + (x * 100).toFixed(2).replace('.', ',') + '%';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dLong = iso => { const [y,m,d] = iso.split('-').map(Number); const w = new Date(Date.UTC(y,m-1,d)).getUTCDay(); return {nome:`${d} de ${MS[m-1]}`, sem:DS[w], curto:`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`}; };
+const diaDeTs = t => new Date((t + OFF) * 1000).toISOString().slice(0, 10);
+
+/* ---------- dados de exemplo (só aparecem quando os arquivos reais não existem) ---------- */
+function rnd(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function exemplo(){
+  const r = rnd(20261209), N = () => { let u = 0, v = 0; while(!u) u = r(); while(!v) v = r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+  const dias = []; for (let d = new Date(Date.UTC(2020,0,2)); d <= new Date(Date.UTC(2026,11,9)); d.setUTCDate(d.getUTCDate()+1)) { const w = d.getUTCDay(); if (w && w < 6) dias.push(d.toISOString().slice(0,10)); }
+  const anc = {'2026-12-01':172910,'2026-12-02':171640,'2026-12-03':171980,'2026-12-04':170284,'2026-12-07':168867,'2026-12-08':167726,'2026-12-09':168112};
+  const c = new Array(dias.length); c[dias.length-1] = 168112;
+  for (let i = dias.length-2; i >= 0; i--) c[i] = anc[dias[i]] ?? c[i+1] / (1 + 0.0004 + N()*0.0115);
+  const diarias = [], horas = [], iniH = dias.length - 125;
+  for (let i = 0; i < dias.length; i++) {
+    const o = i ? c[i-1] * (1 + N()*0.0028) : c[i] * 0.997; let h = Math.max(o, c[i]) * (1 + Math.abs(N())*0.004), l = Math.min(o, c[i]) * (1 - Math.abs(N())*0.004);
+    if (i >= iniH) {
+      const [y,m,d] = dias[i].split('-').map(Number), pts = [o];
+      for (let k = 1; k <= 8; k++) pts.push(o + (c[i]-o)*k/8 + (k < 8 ? N()*c[i]*0.0022*Math.sqrt(k*(8-k)/8) : 0));
+      h = -Infinity; l = Infinity;
+      for (let k = 0; k < 8; k++) { const a = pts[k], b = pts[k+1], hh = Math.max(a,b)*(1+Math.abs(N())*0.0011), ll = Math.min(a,b)*(1-Math.abs(N())*0.0011); h = Math.max(h,hh); l = Math.min(l,ll);
+        horas.push({t: Date.UTC(y,m-1,d,13+k)/1000, o:a, h:hh, l:ll, c:b}); }
+    }
+    diarias.push({t:dias[i], o, h, l, c:c[i]});
+  }
+  return {diarias, horas, analises: ANALISES_EXEMPLO};
+}
+const T = (tese, conf, porque, res, ex) => ({tese, conf, porque, res, ex});
+const SLIDE = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#0B0D10"/><rect x="60" y="60" width="960" height="960" rx="36" fill="#151920" stroke="#262C36" stroke-width="3"/><text x="110" y="170" fill="#3D7BFF" font-family="Inter,Arial" font-size="30" font-weight="700" letter-spacing="5">LEGACY RESEARCH · 09/12</text><text x="110" y="270" fill="#F4F6F8" font-family="Arial" font-size="68" font-weight="700">IPCA abaixo do</text><text x="110" y="350" fill="#F4F6F8" font-family="Arial" font-size="68" font-weight="700">esperado</text><g font-family="Arial"><rect x="110" y="430" width="400" height="190" rx="22" fill="#1B2029"/><text x="140" y="495" fill="#8C96A3" font-size="30">IPCA no mês</text><text x="140" y="580" fill="#2FBF71" font-size="64" font-weight="700">0,28%</text><rect x="570" y="430" width="400" height="190" rx="22" fill="#1B2029"/><text x="600" y="495" fill="#8C96A3" font-size="30">Consenso</text><text x="600" y="580" fill="#F4F6F8" font-size="64" font-weight="700">0,33%</text></g><polyline points="110,900 230,860 350,880 470,820 590,840 710,780 830,800 970,730" fill="none" stroke="#3D7BFF" stroke-width="8" stroke-linejoin="round"/><text x="110" y="980" fill="#5E6875" font-family="Arial" font-size="26">Exemplo de página feita fora do site (ex.: slide do Canva)</text></svg>`);
+const ANALISES_EXEMPLO = [
+ {data:'2026-12-01', pregao:{titulo:'Começo de mês no vermelho com petróleo fraco', texto:['Petrobras puxou o índice para baixo com o Brent caindo, e o dólar subiu junto. Bancos seguraram parte da queda.']}, proximo:{titulo:'PIB do trimestre pode mexer nos juros', texto:['Se o PIB vier forte, a curva de juros sobe e a bolsa sofre.'], agenda:[['09h00','PIB do 3º trimestre'],['12h00','Balança comercial']]},
+  teses:[T('Ibovespa fecha em alta',60,'Exterior positivo de manhã.','errou','O petróleo virou para baixo à tarde e levou Petrobras junto.'),T('Dólar fecha acima de R$ 5,65',55,'Fluxo de saída no fim do mês.','acertou','O dólar fechou em R$ 5,69.')]},
+ {data:'2026-12-02', pregao:{titulo:'PIB forte e juros para cima', texto:['O PIB veio acima do esperado e os juros futuros subiram. Varejo e construção apanharam.']}, proximo:{titulo:'Payroll de sexta já pesa no humor', texto:['Mercado deve andar de lado esperando os dados de emprego dos EUA.'], agenda:[['10h30','Pedidos de auxílio-desemprego (EUA)']]},
+  teses:[T('Ibovespa fecha em queda',65,'PIB forte pressiona os juros.','acertou','Fechou em -0,73%, com os juros longos subindo.'),T('DI jan/27 fecha acima de 14,20%',60,'PIB acima do consenso.','acertou','O DI fechou em 14,26%.'),T('Vale sobe mais de 1%',50,'Minério firme na China.','errou','Vale subiu só 0,4%.')]},
+ {data:'2026-12-03', pregao:{titulo:'Dia de lado, com bancos segurando o índice', texto:['Pregão sem direção. Bancos subiram e compensaram a queda de Petrobras e Vale.']}, proximo:{titulo:'Payroll decide a semana', texto:['Um emprego fraco nos EUA ajuda emergentes; um forte segura o dólar em alta.'], agenda:[['10h30','Payroll de novembro (EUA)']]},
+  teses:[T('Ibovespa fecha entre -0,5% e +0,5%',70,'Véspera de payroll costuma ser morna.','acertou','Fechou em +0,20%.'),T('Dólar fecha abaixo de R$ 5,68',55,'Exportadores vendendo dólar.','acertou','Fechou em R$ 5,67.')]},
+ {data:'2026-12-04', pregao:{titulo:'Payroll forte e bolsa de volta para baixo', texto:['O emprego nos EUA veio forte, os juros americanos subiram e o fluxo saiu de emergentes. O Ibovespa fechou em queda.']}, proximo:{titulo:'Semana de inflação aqui e lá fora', texto:['IPCA na quarta e CPI americano no meio da semana devem dar o tom.'], agenda:[['08h25','Boletim Focus'],['15h00','Balança comercial semanal']]},
+  teses:[T('Ibovespa fecha em alta',55,'Payroll fraco ajudaria emergentes.','errou','O payroll veio forte e virou o jogo.'),T('S&P 500 fecha em queda',60,'Juros longos pressionando.','acertou','O S&P caiu 0,6%.')]},
+ {data:'2026-12-07', pregao:{titulo:'Focus sem surpresa, bolsa ainda pressionada', texto:['O Focus mostrou expectativas estáveis e o mercado seguiu de olho no exterior. Queda moderada no índice.']}, proximo:{titulo:'Varejo e fiscal no radar', texto:['Dados de varejo e falas sobre o fiscal podem mexer com os juros longos.'], agenda:[['09h00','Vendas no varejo'],['14h30','Fala do ministro da Fazenda']]},
+  teses:[T('Ibovespa fecha em queda',60,'Exterior ainda negativo.','acertou','Fechou em -0,83%.'),T('Dólar fecha abaixo de R$ 5,70',55,'Real devolvendo a alta de sexta.','acertou','Fechou em R$ 5,69.')]},
+ {data:'2026-12-08', pregao:{titulo:'Terceiro dia de queda, puxado por varejo', texto:['O varejo veio fraco e as ações do setor caíram forte. O índice fechou na mínima da semana.']}, proximo:{titulo:'IPCA decide o humor da quarta', texto:['Um IPCA abaixo do esperado pode dar fôlego para a bolsa; acima, os juros sobem de novo.'], agenda:[['09h00','IPCA de novembro'],['12h00','Leilão do Tesouro']]},
+  teses:[T('Ibovespa fecha em alta',55,'Depois de duas quedas, um respiro.','errou','O varejo fraco levou o índice a mais uma queda.'),T('Dólar fecha acima de R$ 5,70',50,'Aversão a risco no exterior.','acertou','Fechou em R$ 5,71.')]},
+ {data:'2026-12-09', paginas:[
+   {tipo:'texto', aba:'O pregão', kick:'O pregão de 9 de dez', titulo:'IPCA ajuda e a bolsa respira', texto:['O IPCA veio um pouco abaixo do esperado, os juros futuros cederam e o Ibovespa interrompeu a sequência de quedas, com alta de 0,23%.','O dólar caiu para R$ 5,68. A leitura é de alívio, mas sem virada: o exterior ainda pesa.']},
+   {tipo:'imagem', aba:'Slide do IPCA', kick:'O dado do dia', titulo:'IPCA de novembro em um slide', src:SLIDE, legenda:'Página enviada como imagem. Pode ser um slide do Canva, um print ou um gráfico.'},
+   {tipo:'texto', aba:'Leitura técnica', kick:'Leitura técnica', titulo:'Suporte segurou nos 167 mil', texto:['O índice testou a região de 167 mil pela terceira vez no mês e voltou. Enquanto ela segurar, a queda perde força.','Acima de 170 mil, a leitura muda para recuperação. Abaixo de 166 mil, abre espaço para mais queda.']},
+   {tipo:'texto', proximo:true, aba:'Próximo pregão', kick:'O próximo pregão · 10 de dez', titulo:'Quinta de olho no CPI americano', texto:['O CPI dos EUA sai de manhã e deve definir a direção do dólar e dos juros. Se vier frio, emergentes ganham fôlego; se vier quente, a pressão volta.'], agenda:[['10h30','CPI de novembro (EUA)'],['14h00','Fala de diretor do Fed'],['17h00','Fechamento da B3']]}
+  ], pregao:{titulo:'IPCA ajuda e a bolsa respira', texto:['O IPCA veio um pouco abaixo do esperado, os juros futuros cederam e o Ibovespa interrompeu a sequência de quedas, com alta de 0,23%.','O dólar caiu para R$ 5,68. A leitura é de alívio, mas sem virada: o exterior ainda pesa.']}, proximo:{titulo:'Quinta de olho no CPI americano', texto:['O CPI dos EUA sai de manhã e deve definir a direção do dólar e dos juros. Se vier frio, emergentes ganham fôlego; se vier quente, a pressão volta.'], agenda:[['10h30','CPI de novembro (EUA)'],['14h00','Fala de diretor do Fed'],['17h00','Fechamento da B3']]},
+  teses:[T('Ibovespa fecha em alta',60,'IPCA deve vir comportado.','acertou','O IPCA veio abaixo do esperado e o índice subiu 0,23%.'),T('DI jan/27 fecha abaixo de 14,15%',55,'Inflação mais fraca derruba os juros curtos.','acertou','O DI fechou em 14,11%.'),T('Dólar fecha abaixo de R$ 5,65',65,'Alívio com a inflação.','errou','Caiu, mas parou em R$ 5,68.')]},
+ {data:'2026-12-10', teses:[T('Ibovespa fecha em alta',55,'CPI americano deve vir em linha.',null,''),T('Dólar fecha abaixo de R$ 5,68',60,'Continuação do alívio de ontem.',null,'')]}
+];
+
+/* ---------- estado ---------- */
+let D = null, chart = null, serie = null, marc = null, intervalo = 'd', periodo = innerWidth > 600 ? '3M' : '1M', sel = null;
+const PER = [['5D',5],['1M',22],['3M',66],['6M',130],['1A',252],['Tudo',0]];
+
+const SB_URL = 'https://dggwdkssypuamjyshkmg.supabase.co', SB_KEY = 'sb_publishable_hoCFkymJ7dZGhBarLBmDpw_CgXGxl8i';
+async function carregar(){
+  const pega = async p => { const r = await fetch(p, {cache:'no-cache'}); if (!r.ok) throw 0; return r.json(); };
+  const sb = async t => { const r = await fetch(`${SB_URL}/rest/v1/${t}`, {headers:{apikey:SB_KEY}}); if (!r.ok) throw 0; return r.json(); };
+  let d, h;
+  try { [d, h] = await Promise.all([pega('dados/ibov/velas_diarias.json'), pega('dados/ibov/velas_60min.json').catch(() => ({velas:[]}))]); if (!d.velas?.length) throw 0; }
+  catch (e) { document.getElementById('previa').classList.add('on'); return exemplo(); }
+  let an = [], ts = [];
+  try { [an, ts] = await Promise.all([sb('analises?select=dia,paginas&publicada=eq.true&order=dia'), sb('teses?select=dia,texto,confianca,porque,resultado,explicacao,conferido_em&order=dia,criado_em')]); }
+  catch (e) { console.warn('Sem acesso às análises agora.'); }
+  const porDia = {};
+  for (const a of an) (porDia[a.dia] ||= {data:a.dia, teses:[]}).paginas = a.paginas || [];
+  for (const t of ts) { if (t.conferido_em && !t.resultado) continue; (porDia[t.dia] ||= {data:t.dia, teses:[]}).teses.push({tese:t.texto, conf:t.confianca, porque:t.porque, res:t.resultado, ex:t.explicacao}); }
+  return {diarias:d.velas, horas:h.velas || [], analises:Object.values(porDia).sort((x, y) => x.data < y.data ? -1 : 1)};
+}
+
+function placarDia(a){ const t = (a?.teses || []).filter(x => x.res); const ok = t.filter(x => x.res === 'acertou').length; return t.length ? {ok, n:t.length} : null; }
+
+function montarGrafico(){
+  const el = document.getElementById('chart'), LW = window.LightweightCharts;
+  chart = LW.createChart(el, {autoSize:true,
+    layout:{background:{type:'solid',color:'transparent'},textColor:'#8C96A3',fontFamily:'Inter, sans-serif',fontSize:12,attributionLogo:true},
+    grid:{vertLines:{color:'rgba(38,44,54,.55)'},horzLines:{color:'rgba(38,44,54,.55)'}},
+    rightPriceScale:{borderColor:'#262C36',scaleMargins:{top:.14,bottom:.08}},
+    timeScale:{borderColor:'#262C36',rightOffset:3,minBarSpacing:1.5,tickMarkFormatter:(t, tipo) => { if (typeof t !== 'number') return null; const d = new Date(t*1000).toISOString(); return tipo <= 2 ? `${d.slice(8,10)}/${d.slice(5,7)}` : d.slice(11,16); }},
+    crosshair:{mode:0,vertLine:{color:'#5E6875',labelBackgroundColor:'#1B2029'},horzLine:{color:'#5E6875',labelBackgroundColor:'#1B2029'}},
+    localization:{locale:'pt-BR',priceFormatter:p => fmt(p),timeFormatter:t => typeof t === 'number' ? new Date(t*1000).toISOString().slice(11,16) + ' · ' + dLong(diaDeTs(t - OFF)).curto.slice(0,5) : dLong(typeof t === 'string' ? t : `${t.year}-${String(t.month).padStart(2,'0')}-${String(t.day).padStart(2,'0')}`).curto}});
+  serie = chart.addSeries(LW.CandlestickSeries, {upColor:'#2FBF71',downColor:'#E5484D',borderVisible:false,wickUpColor:'#2FBF71',wickDownColor:'#E5484D',priceLineColor:'#3D7BFF'});
+  marc = LW.createSeriesMarkers(serie, []);
+  chart.subscribeCrosshairMove(p => legenda(p.time ? p.seriesData.get(serie) : null));
+  chart.subscribeClick(p => { if (!p.time) return; const dia = typeof p.time === 'number' ? diaDeTs(p.time - OFF) : p.time; if (D.idx[dia]) escolher(dia, false); });
+}
+
+function velasAtuais(){ return intervalo === 'h' ? D.horas.map(v => ({time:v.t + OFF, open:v.o, high:v.h, low:v.l, close:v.c})) : D.diarias.map(v => ({time:v.t, open:v.o, high:v.h, low:v.l, close:v.c})); }
+
+function desenhar(){
+  const velas = velasAtuais(); serie.setData(velas);
+  const ultimaDoDia = {}; for (const v of velas) ultimaDoDia[typeof v.time === 'number' ? diaDeTs(v.time - OFF) : v.time] = v.time;
+  const m = [], comTexto = ['5D','1M'].includes(periodo) && innerWidth > 600 || periodo === '5D';
+  chart.applyOptions({timeScale:{timeVisible:intervalo === 'h'}});
+  for (const a of D.analises) { const p = placarDia(a), t = ultimaDoDia[a.data]; if (!p || t === undefined) continue;
+    const q = p.ok / p.n, cor = q > .5 ? '#2FBF71' : q < .5 ? '#E5484D' : '#E9A23B';
+    m.push({time:t, position:q >= .5 ? 'aboveBar' : 'belowBar', shape:'circle', color:cor, text:comTexto ? `${p.ok}/${p.n}` : '', size:comTexto ? 1 : .7}); }
+  if (sel && ultimaDoDia[sel] !== undefined) m.push({time:ultimaDoDia[sel], position:'belowBar', shape:'arrowUp', color:'#3D7BFF', text:'', size:1.2});
+  m.sort((a, b) => (a.time > b.time) - (a.time < b.time)); marc.setMarkers(m);
+  aplicarPeriodo(velas); legenda(null);
+}
+function aplicarPeriodo(velas){
+  const n = PER.find(p => p[0] === periodo)[1], ts = chart.timeScale();
+  if (!n) { ts.fitContent(); return; }
+  const barras = intervalo === 'h' ? n * 8 : n;
+  ts.setVisibleLogicalRange({from:velas.length - barras - .5, to:velas.length - .5 + 2});
+}
+function legenda(v){
+  const el = document.getElementById('leg'), velas = intervalo === 'h' ? D.horas : D.diarias;
+  if (!v) { const u = velas[velas.length-1]; if (!u) { el.innerHTML = ''; return; } v = {open:u.o, high:u.h, low:u.l, close:u.c}; }
+  const var_ = v.close / v.open - 1;
+  el.innerHTML = `<b>Ibovespa</b> · ${intervalo === 'h' ? 'vela de 1 hora' : 'vela diária'}<br>A ${fmt(v.open)} · M ${fmt(v.high)} · m ${fmt(v.low)} · F ${fmt(v.close)} <span class="${var_ >= 0 ? 'up' : 'dn'}">${pct(var_)}</span>`;
+}
+function botoes(){
+  const per = document.getElementById('periodos'), itv = document.getElementById('intervalos');
+  per.innerHTML = PER.map(p => `<button data-p="${p[0]}" class="${p[0] === periodo ? 'on' : ''}">${p[0]}</button>`).join('');
+  itv.innerHTML = [['d','Diário'],['h','1 hora']].map(x => `<button data-i="${x[0]}" class="${x[0] === intervalo ? 'on' : ''}" ${x[0] === 'h' && !D.horas.length ? 'disabled' : ''}>${x[1]}</button>`).join('');
+}
+document.getElementById('periodos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; periodo = b.dataset.p;
+  if (periodo === '5D' && D.horas.length) intervalo = 'h'; if (['6M','1A','Tudo'].includes(periodo)) intervalo = 'd'; botoes(); desenhar(); });
+document.getElementById('intervalos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; intervalo = b.dataset.i;
+  if (intervalo === 'h' && ['6M','1A','Tudo'].includes(periodo)) periodo = '1M'; if (intervalo === 'd' && periodo === '5D') periodo = '1M'; botoes(); desenhar(); });
+
+/* ---------- textos do dia ---------- */
+const SELO = {acertou:'Acertou', errou:'Errou', pendente:'Aguardando'};
+function linhaTese(t){
+  const st = t.res || 'pendente';
+  return `<div class="ts ${st}"><div><h3>${esc(t.tese)}</h3><div class="meta">Confiança ${+t.conf || 0}% · ${esc(t.porque)}</div></div><span class="selo ${st}">${SELO[st]}</span>${t.ex ? `<p class="ex">${esc(t.ex)}</p>` : ''}</div>`;
+}
+const temAnalise = a => !!(a?.pregao || a?.paginas?.length);
+function paginasDoDia(a, seg, nome, prox){
+  if (!temAnalise(a)) return [{tipo:'texto', kick:`O pregão de ${nome}`, titulo:'Análise ainda não publicada', texto:['A análise deste pregão sai depois do fechamento.']}];
+  const base = a.paginas?.length ? a.paginas : [{tipo:'texto', aba:'O pregão', ...a.pregao}, {tipo:'texto', aba:'Próximo pregão', ...a.proximo, proximo:true}];
+  return base.map((p, i) => ({...p, kick:p.kick || (p.proximo ? `O próximo pregão · ${prox}` : i === 0 ? `O pregão de ${nome}` : p.aba || ''), teses:p.proximo ? seg?.teses || [] : []}));
+}
+function htmlPagina(p){
+  if (p.tipo === 'imagem') return `<div class="pag"><div class="kick">${esc(p.kick || '')}</div><h2>${esc(p.titulo || '')}</h2><figure style="margin:0"><img src="${esc(p.src)}" alt="${esc(p.legenda || p.titulo || 'Página da análise')}" loading="lazy">${p.legenda ? `<figcaption>${esc(p.legenda)}</figcaption>` : ''}</figure></div>`;
+  return `<div class="pag"><div class="kick">${esc(p.kick || '')}</div><h2>${esc(p.titulo || '')}</h2>${(p.texto || []).map(t => `<p>${esc(t)}</p>`).join('')}
+    ${p.agenda?.length ? `<ul class="agenda">${p.agenda.map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>` : ''}
+    ${p.teses?.length ? `<div class="mini"><small style="color:var(--mut);font-size:12.5px">Teses da equipe para este pregão</small>${p.teses.map(t => `<div><b>${esc(t.tese)}</b><span>${+t.conf || 0}%${t.res ? ' · ' + SELO[t.res] : ''}</span></div>`).join('')}</div>` : ''}</div>`;
+}
+let PAGS = [], pAtual = 0;
+function paginas(lista){
+  PAGS = lista; pAtual = 0; const el = document.getElementById('pags');
+  el.innerHTML = lista.map(htmlPagina).join(''); el.scrollLeft = 0; navPag();
+}
+function navPag(){
+  const n = PAGS.length, p = PAGS[pAtual] || {};
+  document.getElementById('pinfo').innerHTML = `<b>${pAtual + 1} de ${n}</b> · ${esc(p.aba || (p.tipo === 'imagem' ? 'Imagem' : p.proximo ? 'Próximo pregão' : pAtual === 0 ? 'O pregão' : p.titulo || ''))}`;
+  document.getElementById('pdots').innerHTML = PAGS.map((_, k) => `<i class="${k === pAtual ? 'on' : ''}"></i>`).join('');
+  document.getElementById('pv').disabled = pAtual <= 0; document.getElementById('pn').disabled = pAtual >= n - 1;
+}
+function irPag(k){ const el = document.getElementById('pags'); k = Math.max(0, Math.min(PAGS.length - 1, k)); el.children[k]?.scrollIntoView({behavior:'smooth', block:'nearest', inline:'start'}); pAtual = k; navPag(); }
+document.getElementById('pv').addEventListener('click', () => irPag(pAtual - 1));
+document.getElementById('pn').addEventListener('click', () => irPag(pAtual + 1));
+document.getElementById('pags').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); irPag(pAtual + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); irPag(pAtual - 1); } });
+document.getElementById('pags').addEventListener('scroll', e => { const el = e.target, k = Math.round(el.scrollLeft / el.clientWidth); if (k !== pAtual) { pAtual = k; navPag(); } }, {passive:true});
+function escolher(dia, rolar){
+  sel = dia; const i = D.dias.indexOf(dia), a = D.idx[dia], seg = D.idx[D.dias[i+1]], vela = D.vIdx[dia], ant = D.vIdx[D.prevDia[dia]];
+  const L = dLong(dia), varD = vela && ant ? vela.c / ant.c - 1 : null;
+  document.getElementById('dia-nome').textContent = `${L.sem[0].toUpperCase() + L.sem.slice(1)}, ${L.nome}`;
+  document.getElementById('dia-sub').textContent = vela ? 'pregão fechado' : 'pregão ainda não fechou';
+  document.getElementById('ant').disabled = i <= 0; document.getElementById('prox').disabled = i >= D.dias.length - 1 || !temAnalise(D.idx[D.dias[i+1]]);
+  document.getElementById('cot-k').textContent = `Ibovespa · fechamento de ${L.curto.slice(0,5)}`;
+  document.getElementById('cot-v').textContent = vela ? fmt(vela.c) : '–';
+  const cx = document.getElementById('cot-x'); cx.textContent = varD === null ? '' : pct(varD); cx.className = 'v ' + (varD === null ? '' : varD >= 0 ? 'up' : 'dn');
+  const prox = D.dias[i+1] ? dLong(D.dias[i+1]).nome : 'próximo dia útil';
+  paginas(paginasDoDia(a, seg, L.nome, prox));
+  const p = placarDia(a);
+  document.getElementById('ts-h').textContent = p ? `${L.nome}: ${p.ok} de ${p.n} certas` : `As apostas de ${L.nome}`;
+  document.getElementById('teses').innerHTML = (a?.teses || []).map(linhaTese).join('') || '<div class="vazio">Nenhuma tese registrada para este pregão.</div>';
+  placarBloco(dia); historico(); desenhar();
+  if (rolar) document.querySelector('.hero').scrollIntoView({behavior:'smooth'});
+}
+function placarPeriodo(mes, ate){ const r = {ok:0, n:0, dias:[], alta:{ok:0, n:0}};
+  for (const a of D.analises) { if (!a.data.startsWith(mes) || a.data > ate) continue; const p = placarDia(a); if (p) r.dias.push([a.data, p]);
+    for (const t of a.teses || []) { if (!t.res) continue; const ok = t.res === 'acertou'; r.n++; r.ok += ok; if (+t.conf >= 60) { r.alta.n++; r.alta.ok += ok; } } }
+  return r; }
+function placarBloco(dia){
+  const r = placarPeriodo(dia.slice(0,7), dia), [y,m] = dia.split('-').map(Number);
+  document.getElementById('pl-h').textContent = `${MS[m-1][0].toUpperCase() + MS[m-1].slice(1)}/${y} até aqui`;
+  document.getElementById('pl-big').innerHTML = r.n ? `${Math.round(r.ok/r.n*100)}<span style="font-size:.42em;color:var(--mut)">% de acerto</span>` : '–';
+  document.getElementById('pl-sub').textContent = r.n ? `${r.ok} acertos e ${r.n - r.ok} erros em ${r.n} teses, em ${r.dias.length} pregões.` : 'Ainda não há teses conferidas neste mês.';
+  document.getElementById('pl-dots').innerHTML = r.dias.map(([d, p]) => { const q = p.ok / p.n; return `<i title="${dLong(d).curto.slice(0,5)}: ${p.ok}/${p.n}" style="background:${q > .5 ? 'var(--ok)' : q < .5 ? 'var(--bad)' : 'var(--warn)'}${d === sel ? ';outline:2px solid var(--tx);outline-offset:2px' : ''}"></i>`; }).join('');
+  document.getElementById('pl-cal').innerHTML = r.alta.n ? `<b>Calibração:</b> quando a confiança foi de 60% ou mais, acertamos ${Math.round(r.alta.ok/r.alta.n*100)}% das vezes (${r.alta.ok} de ${r.alta.n}). Bem abaixo disso, é sinal de confiança demais.` : '';
+}
+function historico(){
+  document.getElementById('hist').innerHTML = D.analises.filter(temAnalise).slice().reverse().map(a => {
+    const v = D.vIdx[a.data], ant = D.vIdx[D.prevDia[a.data]], x = v && ant ? v.c / ant.c - 1 : null, p = placarDia(a);
+    return `<button data-d="${esc(a.data)}" class="${a.data === sel ? 'on' : ''}"><span class="dt">${dLong(a.data).curto.slice(0,5)}</span><span class="tt">${esc(a.paginas?.[0]?.titulo || a.pregao?.titulo || 'Análise do dia')}</span><span class="vv ${x === null ? '' : x >= 0 ? 'up' : 'dn'}">${x === null ? '' : pct(x)}</span><span class="pp">${p ? `${p.ok}/${p.n}` : ''}</span></button>`; }).join('');
+}
+document.getElementById('hist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) escolher(b.dataset.d, true); });
+document.getElementById('ant').addEventListener('click', () => { const i = D.dias.indexOf(sel); if (i > 0) escolher(D.dias[i-1], false); });
+document.getElementById('prox').addEventListener('click', () => { const i = D.dias.indexOf(sel); if (i < D.dias.length - 1) escolher(D.dias[i+1], false); });
+
+(async () => {
+  const x = await carregar();
+  const ultVela = x.diarias[x.diarias.length-1]?.t;
+  if (ultVela && !x.analises.some(a => a.data === ultVela)) x.analises.push({data:ultVela, teses:[]});
+  x.analises.sort((p, q) => p.data < q.data ? -1 : 1);
+  const dias = x.analises.map(a => a.data), idx = Object.fromEntries(x.analises.map(a => [a.data, a])), vIdx = {}, prevDia = {};
+  x.diarias.forEach((v, i) => { vIdx[v.t] = v; if (i) prevDia[v.t] = x.diarias[i-1].t; });
+  D = {...x, dias, idx, vIdx, prevDia};
+  if (!window.LightweightCharts) { document.getElementById('chart').innerHTML = '<div class="vazio" style="margin:60px 20px">Não foi possível carregar o gráfico agora.</div>'; return; }
+  montarGrafico(); botoes();
+  const ultimo = [...dias].reverse().find(d => temAnalise(idx[d])) || ultVela || dias[dias.length-1];
+  escolher(ultimo, false);
+})();
+}
+</script>
+</body>
+</html>
