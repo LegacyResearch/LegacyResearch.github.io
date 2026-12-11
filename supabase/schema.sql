@@ -11,7 +11,7 @@
 create table if not exists public.teses (
   id           bigint generated always as identity primary key,
   dia          date not null,                         -- pregão a que a tese se refere
-  ativo        text not null check (ativo in ('ibov','usd','spx','ndx','brent','btc','livre')),
+  ativo        text not null,
   condicao     text not null check (condicao in ('alta','queda','acima','abaixo','entre','livre')),
   nivel        numeric,
   nivel2       numeric,
@@ -33,6 +33,9 @@ create table if not exists public.teses (
   constraint livre_com_livre check ((ativo = 'livre') = (condicao = 'livre'))
 );
 create index if not exists teses_dia on public.teses (dia);
+-- Ativos aceitos. 'win' (mini índice) e 'livre' são conferidos pela equipe; os outros, pelo robô.
+alter table public.teses drop constraint if exists teses_ativo_check;
+alter table public.teses add constraint teses_ativo_check check (ativo in ('ibov','win','usd','spx','ndx','brent','btc','livre'));
 
 -- ---------- Análises (uma por pregão, em páginas) ----------
 -- paginas: lista de páginas, cada uma:
@@ -59,8 +62,8 @@ $$;
 
 -- ---------- Trava das 10h ----------
 -- Antes das 10h: a equipe cria, edita e apaga à vontade.
--- Depois das 10h: nada muda, a não ser marcar acertou/errou em tese livre
--- (as teses com formato fixo são conferidas pelo robô).
+-- Depois das 10h: nada muda, a não ser marcar acertou/errou nas teses que a
+-- equipe confere (livre e mini índice); as outras são conferidas pelo robô.
 create or replace function public.teses_trava() returns trigger
 language plpgsql as $$
 begin
@@ -90,14 +93,14 @@ begin
     new.resultado := null; new.explicacao := ''; new.criado_por := old.criado_por;
     return new;
   end if;
-  if old.ativo = 'livre'
+  if old.ativo in ('livre', 'win')
      and new.dia = old.dia and new.ativo = old.ativo and new.condicao = old.condicao
      and new.texto = old.texto and new.confianca = old.confianca and new.porque = old.porque
      and new.nivel is not distinct from old.nivel and new.nivel2 is not distinct from old.nivel2 then
     new.conferido_em := now(); new.criado_por := old.criado_por;
     return new;
   end if;
-  raise exception 'Tese travada: depois das 10h só dá para marcar o resultado de tese livre.';
+  raise exception 'Tese travada: depois das 10h só dá para marcar o resultado de tese livre ou do mini índice.';
 end $$;
 
 drop trigger if exists teses_trava on public.teses;

@@ -177,7 +177,7 @@ button:disabled{opacity:.45;cursor:default}
 <form id="f-tese" class="card">
 <div class="linha">
 <div class="campo"><label for="t-ativo">Ativo</label><select id="t-ativo">
-<option value="ibov">Ibovespa</option><option value="usd">Dólar</option><option value="spx">S&amp;P 500</option><option value="ndx">Nasdaq</option><option value="brent">Brent</option><option value="btc">Bitcoin</option><option value="livre">Tese livre (conferida pela equipe)</option></select></div>
+<option value="ibov">Ibovespa</option><option value="win">Mini índice (WIN)</option><option value="usd">Dólar</option><option value="spx">S&amp;P 500</option><option value="ndx">Nasdaq</option><option value="brent">Brent</option><option value="btc">Bitcoin</option><option value="livre">Tese livre (conferida pela equipe)</option></select></div>
 <div class="campo" id="c-cond"><label for="t-cond">Condição no fechamento</label><select id="t-cond">
 <option value="alta">fecha em alta</option><option value="queda">fecha em queda</option><option value="acima">fecha acima de…</option><option value="abaixo">fecha abaixo de…</option><option value="entre">fecha entre… e…</option></select></div>
 </div>
@@ -187,6 +187,7 @@ button:disabled{opacity:.45;cursor:default}
 </div>
 <div class="campo hide" id="c-livre"><label for="t-livre">Tese (texto livre)</label><input id="t-livre" maxlength="200" placeholder="ex.: Vale sobe mais que o Ibovespa"></div>
 <div class="prev" id="t-prev" aria-live="polite"></div>
+<p class="muted small hide" id="t-manual" style="margin:-8px 0 14px">O robô não confere esta tese: depois do fechamento, alguém da equipe marca se acertou ou errou.</p>
 <div class="campo"><label for="t-conf">Confiança</label><div class="conf"><input type="range" id="t-conf" min="5" max="95" step="5" value="60"><b id="t-confv">60%</b></div></div>
 <div class="campo"><label for="t-porque">Por quê (uma linha)</label><input id="t-porque" maxlength="400" placeholder="ex.: CPI americano deve vir em linha"></div>
 <button class="pri" id="t-salvar">Registrar tese</button>
@@ -308,7 +309,7 @@ const SB_KEY = 'sb_publishable_hoCFkymJ7dZGhBarLBmDpw_CgXGxl8i'; // chave públi
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const msg = (id, txt, tipo = 'info') => { $(id).innerHTML = txt ? `<div class="msg ${tipo}">${esc(txt)}</div>` : ''; };
-const NOME = {ibov:'Ibovespa', usd:'Dólar', spx:'S&P 500', ndx:'Nasdaq', brent:'Brent', btc:'Bitcoin', livre:'Teses livres'};
+const NOME = {ibov:'Ibovespa', win:'Mini índice', usd:'Dólar', spx:'S&P 500', ndx:'Nasdaq', brent:'Brent', btc:'Bitcoin', livre:'Teses livres'};
 const MS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], DS = ['dom','seg','ter','qua','qui','sex','sáb'];
 const dTxt = iso => { const [y,m,d] = iso.split('-').map(Number); return `${DS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]}, ${d} de ${MS[m-1]}`; };
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -325,7 +326,7 @@ function ultimoPregao(){ const a = brt(); let d = a.dia; if (a.min < 17 * 60) d 
 // ---------- Números no formato brasileiro ----------
 function num(txt, ativo){ let s = String(txt || '').trim().replace(/\s|R\$|US\$|pts|pontos/gi, ''); if (!s) return null;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
-  else if (/^\d{1,3}(\.\d{3})+$/.test(s) && ['ibov','spx','ndx','btc'].includes(ativo)) s = s.replace(/\./g, '');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s) && ['ibov','win','spx','ndx','btc'].includes(ativo)) s = s.replace(/\./g, '');
   const n = Number(s); return Number.isFinite(n) && n > 0 ? n : null; }
 function fmtNivel(ativo, n){ const f = (v, c) => v.toLocaleString('pt-BR', {minimumFractionDigits:c, maximumFractionDigits:c});
   if (ativo === 'usd') return 'R$ ' + f(n, n < 100 ? 2 : 0); if (ativo === 'brent') return 'US$ ' + f(n, 2); if (ativo === 'btc') return 'US$ ' + f(n, 0); return f(n, 0) + ' pontos'; }
@@ -407,7 +408,7 @@ async function verInicio(){
     ['Próximo pregão aberto', `${nProx} ${nProx === 1 ? 'tese' : 'teses'}`, `${dTxt(prox)} · <a href="#op-teses">registrar</a>`],
     ['Análise de ' + dTxt(ult).split(', ')[1], an?.publicada ? '<span class="ok">Publicada</span>' : an ? '<span class="wn">Rascunho</span>' : '<span class="muted">Não feita</span>', '<a href="#op-analise">abrir</a>'],
     ['Acerto no mês', doMes.length ? `${pct(okMes, doMes.length)}%` : '–', `${okMes} de ${doMes.length} conferidas`],
-    ['Teses livres sem resultado', String(T.filter(t => t.ativo === 'livre' && !t.resultado && t.dia < hoje).length), '<a href="#op-teses">marcar</a>']
+    ['Teses para a equipe marcar', String(T.filter(t => ['livre','win'].includes(t.ativo) && !t.resultado && t.dia < hoje).length), '<a href="#op-teses">marcar</a>']
   ].map(s => `<div class="card st"><small>${s[0]}</small><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
   resumoMes().then(r => { $('ini-mes').innerHTML = r; });
   $('membros').innerHTML = PERFIS.map(p => { const n = T.filter(t => t.criado_por === p.id && t.dia.startsWith(mes)).length, eu = p.id === USER.id;
@@ -427,6 +428,7 @@ function formTese(){ const a = $('t-ativo').value, c = $('t-cond').value, livre 
   $('c-niveis').classList.toggle('hide', livre || c === 'alta' || c === 'queda'); $('c-n2').classList.toggle('hide', c !== 'entre');
   $('t-n1l').textContent = c === 'entre' ? 'De' : 'Nível';
   $('t-n1').placeholder = {usd:'ex.: 5,65', brent:'ex.: 63,50', btc:'ex.: 92.000'}[a] || 'ex.: 168.000';
+  $('t-manual').classList.toggle('hide', !['livre','win'].includes(a));
   $('t-confv').textContent = $('t-conf').value + '%'; const t = textoTese(); $('t-prev').textContent = t ? `“${t}”` : ''; }
 for (const id of ['t-ativo','t-cond','t-n1','t-n2','t-livre','t-conf']) $(id).addEventListener('input', formTese);
 async function carregarTeses(){
@@ -435,18 +437,18 @@ async function carregarTeses(){
   $('t-trava').textContent = trav ? 'travado' : 'aberto até 10h'; $('t-trava').className = 'trava ' + (trav ? 'fechada' : 'aberta');
   for (const el of $('f-tese').elements) el.disabled = trav; $('f-tese').classList.toggle('hide', trav); formTese();
   const [{data, error}, man] = await Promise.all([sb.from('teses').select('*').eq('dia', dia).order('criado_em'),
-    sb.from('teses').select('*').eq('ativo', 'livre').is('resultado', null).lt('dia', brt().dia).order('dia')]);
+    sb.from('teses').select('*').in('ativo', ['livre','win']).is('resultado', null).lt('dia', brt().dia).order('dia')]);
   if (error) return $('t-lista').innerHTML = `<div class="msg err">Não deu para carregar: ${esc(error.message)}</div>`;
   $('t-lista').innerHTML = (data || []).map(t => cartao(t, trav)).join('') || `<div class="vazio">Nenhuma tese para este pregão${trav ? '.' : ' ainda.'}</div>`;
   const pend = (man.data || []).filter(t => t.dia !== dia);
-  $('t-manuais').innerHTML = pend.length ? `<div class="card" style="margin-bottom:16px;border-color:#5C4313"><b>Teses livres esperando o resultado</b><div class="lista">${pend.map(t => cartao(t, true)).join('')}</div></div>` : '';
+  $('t-manuais').innerHTML = pend.length ? `<div class="card" style="margin-bottom:16px;border-color:#5C4313"><b>Teses esperando o resultado da equipe</b><div class="lista">${pend.map(t => cartao(t, true)).join('')}</div></div>` : '';
 }
 function cartao(t, trav){
   const st = t.resultado || (t.conferido_em ? 'semp' : 'pendente'), quem = perfil(t.criado_por);
-  const selo = t.resultado ? `<span class="selo ${t.resultado}">${t.resultado === 'acertou' ? 'Acertou' : 'Errou'}</span>` : t.conferido_em ? '<span class="selo manual">Sem pregão</span>' : t.ativo === 'livre' && trav ? '<span class="selo manual">Marcar resultado</span>' : `<span class="selo pendente">${trav ? 'Aguardando o robô' : 'Aberta'}</span>`;
+  const selo = t.resultado ? `<span class="selo ${t.resultado}">${t.resultado === 'acertou' ? 'Acertou' : 'Errou'}</span>` : t.conferido_em ? '<span class="selo manual">Sem pregão</span>' : ['livre','win'].includes(t.ativo) && trav ? '<span class="selo manual">Marcar resultado</span>' : `<span class="selo pendente">${trav ? 'Aguardando o robô' : 'Aberta'}</span>`;
   let acoes = '';
   if (!trav) acoes = `<div class="acoes"><button type="button" data-apagar="${t.id}">Apagar</button></div>`;
-  else if (t.ativo === 'livre' && !t.resultado) acoes = `<div class="acoes"><input placeholder="O que aconteceu (opcional)" id="ex-${t.id}" maxlength="400" aria-label="O que aconteceu"><button type="button" data-res="acertou" data-id="${t.id}">Acertou</button><button type="button" data-res="errou" data-id="${t.id}">Errou</button></div>`;
+  else if (['livre','win'].includes(t.ativo) && !t.resultado) acoes = `<div class="acoes"><input placeholder="O que aconteceu (opcional)" id="ex-${t.id}" maxlength="400" aria-label="O que aconteceu"><button type="button" data-res="acertou" data-id="${t.id}">Acertou</button><button type="button" data-res="errou" data-id="${t.id}">Errou</button></div>`;
   return `<div class="ts ${st}">${av(quem, 30)}<div><h3>${esc(t.texto)}</h3><div class="meta">${esc(quem?.nome || 'equipe')} · ${dTxt(t.dia)} · confiança ${+t.confianca}%${t.porque ? ' · ' + esc(t.porque) : ''}</div></div>${selo}${t.explicacao ? `<p class="ex">${esc(t.explicacao)}</p>` : ''}${acoes}</div>`;
 }
 $('t-dia').addEventListener('change', carregarTeses);

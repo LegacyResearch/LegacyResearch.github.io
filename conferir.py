@@ -5,7 +5,8 @@ Roda no GitHub Actions depois do fechamento. Lê no Supabase as teses de
 formato fixo que ainda não foram conferidas, busca o fechamento do dia no
 Yahoo Finance e grava "acertou" ou "errou", com o fechamento e a variação.
 
-Teses livres não passam por aqui: a equipe marca o resultado no team.
+Teses livres e do mini índice (sem fonte gratuita de fechamento) não passam por
+aqui: a equipe marca o resultado no team.
 
 O endereço do projeto (SUPABASE_URL) fica no workflow. A chave secreta
 (SUPABASE_SECRET_KEY, sb_secret_...) fica nos segredos do GitHub
@@ -125,7 +126,7 @@ def main() -> None:
         print("Sem SUPABASE_URL ou SUPABASE_SECRET_KEY: nada a conferir (confira os segredos do GitHub).")
         return
     agora = datetime.now(BRT).replace(tzinfo=None)
-    filtro = f"select=*&conferido_em=is.null&ativo=neq.livre&dia=lte.{agora.date().isoformat()}&order=dia"
+    filtro = f"select=*&conferido_em=is.null&ativo=not.in.(livre,win)&dia=lte.{agora.date().isoformat()}&order=dia"
     teses = api(f"{url}/rest/v1/teses?{filtro}", chave) or []
     print(f"{len(teses)} tese(s) aguardando conferência.")
     erros = 0
