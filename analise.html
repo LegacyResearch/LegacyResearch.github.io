@@ -72,6 +72,7 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 .mesa{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:stretch}
 .grafico{padding:16px 16px 12px;display:flex;flex-direction:column}
 .g-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.g-esq{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;color:var(--mut);font:500 13.5px Inter,sans-serif;padding:0 11px;min-height:36px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--az);color:#fff}
@@ -117,7 +118,7 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 </style>
 <div class="mesa">
 <section class="card grafico" aria-label="Gráfico do Ibovespa em velas">
-<div class="g-top"><div class="seg" id="periodos" role="group" aria-label="Período"></div><div class="seg hide" id="ativos" role="group" aria-label="Ativo do gráfico ao vivo"><button data-s="win" class="on">Mini índice (WIN)</button><button data-s="ibov">Ibovespa</button></div><div class="seg" id="intervalos" role="group" aria-label="Tamanho da vela"></div></div>
+<div class="g-top"><div class="g-esq"><div class="seg" id="ativos" role="group" aria-label="Ativo do gráfico"><button data-s="win" class="on">Mini índice (WIN)</button><button data-s="ibov">Ibovespa</button></div><div class="seg" id="periodos" role="group" aria-label="Período"></div></div><div class="seg" id="intervalos" role="group" aria-label="Tamanho da vela"></div></div>
 <div class="fig"><div class="leg" id="leg"></div><div id="chart"></div><div id="tv" class="hide" aria-label="Gráfico ao vivo do Ibovespa, da TradingView"></div></div>
 <div class="g-foot" id="foot-vivo" style="display:none"><span id="foot-vivo-txt"></span></div>
 <div class="g-foot" id="foot-nosso"><span>Arraste e dê zoom para ver qualquer período. Clique numa vela para abrir a análise do dia.</span><span><i style="background:var(--ok)"></i>maioria certa<i style="background:var(--warn)"></i>metade<i style="background:var(--bad)"></i>maioria errada</span></div>
@@ -236,7 +237,7 @@ const ANALISES_EXEMPLO = [
 ];
 
 /* ---------- estado ---------- */
-let D = null, chart = null, serie = null, marc = null, intervalo = 'v', periodo = innerWidth > 600 ? '3M' : '1M', sel = null;
+let D = null, chart = null, serie = null, marc = null, intervalo = 'd', periodo = innerWidth > 600 ? '3M' : '1M', sel = null;
 const PER = [['5D',5],['1M',22],['3M',66],['6M',130],['1A',252],['Tudo',0]];
 
 const SB_URL = 'https://dggwdkssypuamjyshkmg.supabase.co', SB_KEY = 'sb_publishable_hoCFkymJ7dZGhBarLBmDpw_CgXGxl8i';
@@ -275,6 +276,7 @@ function montarGrafico(){
 function velasAtuais(){ return intervalo === 'h' ? D.horas.map(v => ({time:v.t + OFF, open:v.o, high:v.h, low:v.l, close:v.c})) : D.diarias.map(v => ({time:v.t, open:v.o, high:v.h, low:v.l, close:v.c})); }
 
 function desenhar(){
+  if (usaTV()) return;
   const velas = velasAtuais(); serie.setData(velas);
   const ultimaDoDia = {}; for (const v of velas) ultimaDoDia[typeof v.time === 'number' ? diaDeTs(v.time - OFF) : v.time] = v.time;
   const m = [], comTexto = ['5D','1M'].includes(periodo) && innerWidth > 600 || periodo === '5D';
@@ -300,36 +302,41 @@ function legenda(v){
 }
 const TV = {win:{sym:'BMFBOVESPA:WIN1!', nome:'mini índice', nota:'O mini índice (WIN) é o contrato futuro do Ibovespa: abre às 9h com leilão e reage ao que aconteceu fora do horário, por isso aparecem os gaps entre o fechamento e a abertura.'},
   ibov:{sym:'BMFBOVESPA:IBOV', nome:'Ibovespa', nota:'O Ibovespa à vista parte do fechamento anterior das ações, por isso a abertura costuma sair colada no fechamento do dia anterior.'}};
-let tvAtivo = 'win', tvCarregado = '';
-function aoVivo(on){
-  const tv = document.getElementById('tv');
-  for (const id of ['chart', 'leg']) document.getElementById(id).classList.toggle('hide', on);
-  tv.classList.toggle('hide', !on); document.getElementById('periodos').classList.toggle('hide', on); document.getElementById('ativos').classList.toggle('hide', !on);
-  document.getElementById('foot-vivo').style.display = on ? '' : 'none'; document.getElementById('foot-nosso').style.display = on ? 'none' : '';
-  for (const bt of document.querySelectorAll('#ativos button')) bt.classList.toggle('on', bt.dataset.s === tvAtivo);
-  document.getElementById('foot-vivo-txt').textContent = `Gráfico da TradingView, com atraso de 15 minutos. ${TV[tvAtivo].nota} As bolinhas do placar ficam em Diário e 1 hora.`;
-  if (!on || tvCarregado === tvAtivo) return; tvCarregado = tvAtivo;
+let ativo = 'win', tvCarregado = '';
+const TV_INT = {d:'D', h:'60', v:'15'}, TV_NOME = {d:'velas diárias', h:'velas de 1 hora', v:'velas de 15 minutos'};
+const usaTV = () => ativo === 'win' || intervalo === 'v';
+function carregarTV(){
+  const tv = document.getElementById('tv'), sym = TV[ativo].sym, itv = TV_INT[intervalo], chave = sym + '|' + itv;
+  if (tvCarregado === chave) return; tvCarregado = chave;
   tv.innerHTML = '<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
   const sc = document.createElement('script');
   sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'; sc.async = true;
-  sc.text = JSON.stringify({autosize:true, symbol:TV[tvAtivo].sym, interval:'D', timezone:'America/Sao_Paulo', theme:'dark', style:'1', locale:'br',
+  sc.text = JSON.stringify({autosize:true, symbol:sym, interval:itv, timezone:'America/Sao_Paulo', theme:'dark', style:'1', locale:'br',
     backgroundColor:'#151920', gridColor:'rgba(38,44,54,0.55)', hide_side_toolbar:true, allow_symbol_change:false, calendar:false, save_image:false, support_host:'https://www.tradingview.com'});
   tv.firstChild.appendChild(sc);
-  const pedido = tvAtivo;
-  setTimeout(() => { if (tvCarregado === pedido && !tv.querySelector('iframe')) tv.innerHTML = `<div class="vazio">O gráfico ao vivo não carregou agora. <a href="https://br.tradingview.com/chart/?symbol=${encodeURIComponent(TV[pedido].sym)}" target="_blank" rel="noopener" style="color:var(--az)">Abrir o ${TV[pedido].nome} na TradingView</a></div>`; }, 10000);
+  const nome = TV[ativo].nome;
+  setTimeout(() => { if (tvCarregado === chave && !tv.querySelector('iframe')) tv.innerHTML = `<div class="vazio">O gráfico não carregou agora. <a href="https://br.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener" style="color:var(--az)">Abrir o ${nome} na TradingView</a></div>`; }, 10000);
 }
-document.getElementById('ativos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tvAtivo = b.dataset.s; aoVivo(true); });
+function vista(){
+  const tv = usaTV();
+  for (const id of ['chart', 'leg']) document.getElementById(id).classList.toggle('hide', tv);
+  document.getElementById('tv').classList.toggle('hide', !tv); document.getElementById('periodos').classList.toggle('hide', tv);
+  document.getElementById('foot-vivo').style.display = tv ? '' : 'none'; document.getElementById('foot-nosso').style.display = tv ? 'none' : '';
+  for (const bt of document.querySelectorAll('#ativos button')) bt.classList.toggle('on', bt.dataset.s === ativo);
+  botoes();
+  if (tv) { document.getElementById('foot-vivo-txt').textContent = `${TV[ativo].nome[0].toUpperCase() + TV[ativo].nome.slice(1)} em ${TV_NOME[intervalo]}, pela TradingView, com atraso de 15 minutos. ${TV[ativo].nota} As bolinhas do placar aparecem no Ibovespa, em Diário e 1 hora.`; carregarTV(); }
+  else desenhar();
+}
+document.getElementById('ativos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ativo = b.dataset.s; vista(); });
 function botoes(){
   const per = document.getElementById('periodos'), itv = document.getElementById('intervalos');
   per.innerHTML = PER.map(p => `<button data-p="${p[0]}" class="${p[0] === periodo ? 'on' : ''}">${p[0]}</button>`).join('');
-  itv.innerHTML = [['d','Diário'],['h','1 hora'],['v','<i class="pt"></i>Ao vivo']].map(x => `<button data-i="${x[0]}" class="${x[0] === intervalo ? 'on' : ''}" ${x[0] === 'h' && !D.horas.length ? 'disabled' : ''}>${x[1]}</button>`).join('');
+  itv.innerHTML = [['d','Diário'],['h','1 hora'],['v','<i class="pt"></i>Ao vivo']].map(x => `<button data-i="${x[0]}" class="${x[0] === intervalo ? 'on' : ''}" ${x[0] === 'h' && ativo === 'ibov' && !D.horas.length ? 'disabled' : ''}>${x[1]}</button>`).join('');
 }
-document.getElementById('periodos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; periodo = b.dataset.p; if (intervalo === 'v') { intervalo = 'd'; aoVivo(false); }
-  if (periodo === '5D' && D.horas.length) intervalo = 'h'; if (['6M','1A','Tudo'].includes(periodo)) intervalo = 'd'; botoes(); desenhar(); });
-document.getElementById('intervalos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
-  if (b.dataset.i === 'v') { intervalo = 'v'; botoes(); aoVivo(true); return; }
-  const vinhaDoVivo = intervalo === 'v'; intervalo = b.dataset.i; aoVivo(false); if (vinhaDoVivo) { botoes(); desenhar(); return; }
-  if (intervalo === 'h' && ['6M','1A','Tudo'].includes(periodo)) periodo = '1M'; if (intervalo === 'd' && periodo === '5D') periodo = '1M'; botoes(); desenhar(); });
+document.getElementById('periodos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; periodo = b.dataset.p;
+  if (periodo === '5D' && D.horas.length) intervalo = 'h'; if (['6M','1A','Tudo'].includes(periodo)) intervalo = 'd'; vista(); });
+document.getElementById('intervalos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; intervalo = b.dataset.i;
+  if (intervalo === 'h' && ['6M','1A','Tudo'].includes(periodo)) periodo = '1M'; if (intervalo === 'd' && periodo === '5D') periodo = '1M'; vista(); });
 
 /* ---------- textos do dia ---------- */
 const SELO = {acertou:'Acertou', errou:'Errou', pendente:'Aguardando'};
@@ -416,7 +423,7 @@ document.getElementById('prox').addEventListener('click', () => { const i = D.di
   montarGrafico(); botoes();
   const ultimo = [...dias].reverse().find(d => temAnalise(idx[d])) || ultVela || dias[dias.length-1];
   escolher(ultimo, false);
-  if (intervalo === 'v') aoVivo(true);
+  vista();
 })();
 }
 </script>
