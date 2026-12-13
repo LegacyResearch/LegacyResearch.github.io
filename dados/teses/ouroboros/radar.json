@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-10",
-  "proxima": "2026-12-13",
-  "nota": "Notícias desde 07/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-13",
+  "proxima": "2026-12-16",
+  "nota": "Notícias desde 10/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-09",
-      "fonte": "Fortune",
-      "url": "https://fortune.com/2026/12/09/apollo-marc-rowan-nvidia-ai-financing-risk/",
-      "titulo": "Chefe da Apollo vê risco no ecossistema que financia a IA",
-      "porque": "Marc Rowan, de uma das maiores gestoras de crédito do mundo, alertou para o risco das garantias que bancam a IA, lidas como recado à Nvidia (que tem US$ 105 bi em garantias ligadas a um projeto da OpenAI). <b>Quando o credor fica com medo, o ouroboros perde fôlego.</b>"
+      "data": "2026-12-10",
+      "fonte": "Reuters, via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-slip-nvidia-121628923.html",
+      "titulo": "Nasdaq cai 3% com medo do financiamento da IA",
+      "porque": "A própria Nvidia admitiu em documentos que parceiros de data center estão com dificuldade de conseguir dinheiro, terreno e energia, e as ações dela caíram 5,5%. <b>É o ouroboros mostrando o rabo:</b> quem compra os chips depende de crédito que está ficando escasso."
     },
     {
-      "data": "2026-12-07",
-      "fonte": "BIS (Relatório Trimestral)",
-      "url": "https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets",
-      "titulo": "BIS vê crédito encarecendo e Nasdaq 100 caindo 10% no trimestre",
-      "porque": "O banco central dos bancos centrais mostra que as big techs emitiram quase 8 vezes mais dívida longa que em 2023 e que o mercado começou a <b>reprecificar o risco de crédito</b>. É o alerta oficial de que a conta do círculo está chegando."
+      "data": "2026-12-11",
+      "fonte": "The Inference",
+      "url": "https://theinference.org/article/wells-fargo-says-ai-cloud-credit-risk-is-turning-into-construction-delays-coreweave-s-debt-hit-66-2-billion",
+      "titulo": "Wells Fargo vê crédito apertado já atrasando obras de IA",
+      "porque": "A Nscale parou a construção de um campus nos EUA enquanto busca financiamento, e a CoreWeave carrega US$ 66,2 bi de dívida contra só US$ 5,5 bi em caixa. <b>O risco de crédito saiu da planilha e virou obra parada.</b>"
     },
     {
-      "data": "2026-12-09",
-      "fonte": "Agência Estado, via A Crítica",
-      "url": "https://acritica.net/economia/dolar-cai-0-66-fecha-abaixo-5-70-quarta-9-dezembro/",
-      "titulo": "Dólar cai 0,66% e volta abaixo de R$ 5,70 com alívio fiscal",
-      "porque": "A ideia de apertar o limite de gastos e a aprovação na Câmara de parte do pacote fizeram o dólar fechar em R$ 5,6867. <b>Abaixo dos R$ 5,7084 do marco zero</b>, que é a metade cambial da aposta."
+      "data": "2026-12-11",
+      "fonte": "Estadão Conteúdo, via O Liberal",
+      "url": "https://www.oliberal.com/economia/por-361-a-121-camara-aprova-pec-do-ajuste-fiscal-em-2-turno-ha-tres-destaques-1.1203512",
+      "titulo": "Câmara aprova PEC do ajuste fiscal por 361 a 121",
+      "porque": "Depois do Senado aprovar na quinta, a Câmara passou a PEC em segundo turno na sexta, ainda com três destaques pendentes. <b>Menos ruído fiscal é exatamente o que o dólar precisa</b> para voltar abaixo de R$ 5,7084."
     }
   ],
   "contra": [
     {
-      "data": "2026-12-09",
-      "fonte": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/",
-      "titulo": "Fed sobe juros para 4%-4,25% e promete mais duas altas",
-      "porque": "Juro americano mais alto por mais tempo fortalece o dólar e puxa dinheiro de emergentes. E mesmo assim a Nasdaq subiu, com a Micron disparando 11%: <b>a bolha não está murchando tão rápido</b>."
-    },
-    {
       "data": "2026-12-10",
-      "fonte": "TV Sim Brasil",
-      "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/10/dolar-sobe-fed-juros-eua-senado-trava-pacote-fiscal",
-      "titulo": "Senado adia PEC do pacote fiscal e dólar abre em alta",
-      "porque": "Sem acordo entre os partidos, a votação da PEC ficou para depois e o dólar abriu a R$ 5,72 nesta quinta. <b>O pedágio fiscal continua cobrando</b> a cada tropeço em Brasília."
+      "fonte": "Broadcast, via InvesTalk (BB)",
+      "url": "https://investalk.bb.com.br/noticias/mercado/mercado-agora-10-12-26",
+      "titulo": "Ibovespa cai 1,51% junto com Wall Street e dólar sobe",
+      "porque": "No dia em que a Nasdaq levou o tombo, a bolsa daqui não se descolou: caiu 1,51% e o dólar subiu 1,68%, a R$ 5,7820. <b>É o pedágio do contágio:</b> na hora do susto, emergente apanha junto."
     },
     {
-      "data": "2026-12-09",
-      "fonte": "Reuters, via KFGO",
-      "url": "https://kfgo.com/2026/12/09/three-portfolio-plays-for-investors-looking-beyond-the-ai-whiplash/",
-      "titulo": "Quem foge da IA está indo para Índia e saúde, não Brasil",
-      "porque": "Estrangeiros tiraram US$ 22,8 bi de ações e títulos de emergentes em novembro (dados do IIF), enquanto a Índia recebeu entrada recorde. <b>A fuga da IA existe, mas o Brasil não é o destino preferido</b> por enquanto."
+      "data": "2026-12-11",
+      "fonte": "AktienCheck",
+      "url": "https://aktiencheck.de/artikel/broadcom-aktie-nasdaq100-gewinner-am-abend-2026-12-11",
+      "titulo": "Broadcom dispara 8,7% e eleva meta de receita com IA",
+      "porque": "A Broadcom subiu a meta de receita com IA para 2027 de US$ 115 bi para US$ 125 bi, e a ação puxou a Nasdaq de volta no dia seguinte ao tombo. <b>A demanda por chips ainda segura a bolha</b>, que não está murchando tão rápido."
+    },
+    {
+      "data": "2026-12-11",
+      "fonte": "Times Brasil (CNBC)",
+      "url": "https://timesbrasil.com.br/investimentos/bolsa/ibovespa-cai-com-pressao-das-petroleiras-e-perde-3-na-semana-dolar-recua-a-r-575/",
+      "titulo": "Ibovespa perde 3% na semana com petroleiras e saída estrangeira",
+      "porque": "O petróleo caiu cerca de 6% e derrubou Petrobras e Prio, com capital estrangeiro saindo da bolsa. <b>A fuga da IA ainda não está vindo para cá</b>, e o dólar fechou a semana em alta, acima do marco zero."
     }
   ]
 }
