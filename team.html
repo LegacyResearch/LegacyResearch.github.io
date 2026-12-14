@@ -288,6 +288,7 @@ button:disabled{opacity:.45;cursor:default}
 .es-prova{background:var(--card2);border-radius:12px;padding:14px;margin:10px 0;border-left:3px solid var(--warn)}.es-prova.f{border-left-color:var(--ok)}
 .es-prova b{display:block;margin-bottom:4px}.es-prova p{margin:6px 0 0;font-size:14px;color:#C9D0D8;line-height:1.55}
 .es-st{font-size:12px;font-weight:600;color:var(--warn)}.es-prova.f .es-st{color:var(--ok)}
+.es-lista{margin:4px 0 0;padding-left:20px;font-size:14px;color:#C9D0D8}.es-lista li{margin:6px 0;line-height:1.5}.es-p{margin:0 0 8px;font-size:14px;color:#C9D0D8;line-height:1.5}
 .es-tab{width:100%;border-collapse:collapse;font-size:13.5px}.es-tab th,.es-tab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .es-tab th{color:var(--mut);font-weight:500;font-size:12.5px}.es-wrap{overflow-x:auto}
 .es-qa{background:var(--card2);border-radius:10px;padding:12px 14px;margin:8px 0}.es-qa b{display:block;margin-bottom:4px}.es-qa p{margin:0;font-size:14px;color:#C9D0D8;line-height:1.55}
@@ -596,6 +597,13 @@ function esDuas(L, R){ R = R || {}; const W = 640, x0 = 44, x1 = 628, st = (x1 -
 function esBarras(m){ const u = esc(m.unidade || ''); const mx = Math.max(+m.producao, +m.exportacao) * 1.15, w = v => (+v / mx * 100).toFixed(1);
   const lin = (nome, v, cor) => `<div class="rw" style="grid-template-columns:150px minmax(0,1fr) 90px"><b style="font-weight:500">${nome}</b><div class="bar" style="height:14px;background:var(--card)"><div style="width:${w(v)}%;background:${cor}"></div></div><span>${esNum(v)} ${u}</span></div>`;
   return `<div class="rows">${lin(esc(m.rot_a || ''), m.producao, '#5E6875')}${lin(esc(m.rot_b || ''), m.exportacao, '#3D7BFF')}</div>`; }
+function esSecao(s){
+  const tab = s.tabela ? `<div class="es-wrap"><table class="es-tab"><tr>${(s.tabela.cols || []).map(h => `<th>${esc(h)}</th>`).join('')}</tr>${(s.tabela.linhas || []).map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
+  return `<details><summary>${esc(s.titulo)}${s.q ? `<span class="q">${esc(s.q)}</span>` : ''}</summary><div class="es-box">
+    ${s.intro ? `<p class="es-p">${esc(s.intro)}</p>` : ''}${s.itens ? `<ul class="es-lista">${s.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${tab}
+    ${s.nota ? `<p class="muted small" style="margin:10px 0 0">${esc(s.nota)}</p>` : ''}
+    ${s.fontes ? `<p class="small" style="margin:10px 0 0"><span class="muted">Fontes: </span>${s.fontes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener" style="color:var(--az)">${esc(f.t)}</a>`).join(' · ')}</p>` : ''}
+  </div></details>`; }
 function estudoHtml(e){ const c = e.conteudo || {};
   const prova = p => `<div class="es-prova ${p.forca === 'forte' ? 'f' : ''}"><span class="es-st">Prova ${+p.n} · ${esc(p.status)}</span><b>${esc(p.titulo)}</b><p>${esc(p.texto)}</p></div>`;
   const nots = [...(c.noticias || [])].sort((a, b) => a.data < b.data ? 1 : -1);
@@ -611,6 +619,7 @@ function estudoHtml(e){ const c = e.conteudo || {};
     </details>
     <details open><summary>Provas<span class="q">${(c.provas || []).length} provas</span></summary>${(c.provas || []).map(prova).join('')}</details>
     ${c.mundo ? `<details><summary>${esc(c.mundo_titulo || 'Comparação')}</summary><div class="es-box es-wrap"><table class="es-tab"><tr>${(c.mundo_cols || []).map(h => `<th>${esc(h)}</th>`).join('')}</tr>${c.mundo.map(r => `<tr><td><b style="font-weight:600">${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table><p class="muted small" style="margin:10px 0 0">${esc(c.mundo_nuance || '')}</p></div></details>` : ''}
+    ${(c.secoes || []).length ? `<div class="muted small" style="margin:14px 0 4px">Aprofundamento</div>${c.secoes.map(esSecao).join('')}` : ''}
     <details><summary>Notícias<span class="q">${nots.filter(n => n.lado === 'a favor').length} a favor · ${nots.filter(n => n.lado !== 'a favor').length} ressalvas</span></summary><div class="radar" style="margin:10px 0">${nots.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="lado ${n.lado === 'a favor' ? '' : 'c'}">${esc(n.lado)}</span><b>${esc(n.titulo)}</b><small>${esc(n.fonte)} · ${esDia(n.data)}</small></a>`).join('')}</div></details>
     <details><summary>Perguntas respondidas<span class="q">${(c.respondidas || []).length}</span></summary>${(c.respondidas || []).map(q => `<div class="es-qa"><b>${esc(q.p)}</b><p>${esc(q.r)}</p></div>`).join('')}</details>
     <details open><summary>Perguntas em aberto<span class="q">${(c.abertas || []).length} para resolver</span></summary><ul class="es-ab">${(c.abertas || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
