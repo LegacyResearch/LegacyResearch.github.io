@@ -288,6 +288,7 @@ button:disabled{opacity:.45;cursor:default}
 .es-prova{background:var(--card2);border-radius:12px;padding:14px;margin:10px 0;border-left:3px solid var(--warn)}.es-prova.f{border-left-color:var(--ok)}
 .es-prova b{display:block;margin-bottom:4px}.es-prova p{margin:6px 0 0;font-size:14px;color:#C9D0D8;line-height:1.55}
 .es-st{font-size:12px;font-weight:600;color:var(--warn)}.es-prova.f .es-st{color:var(--ok)}
+.es-conc{border:1px solid #3D7BFF;background:rgba(61,123,255,.08);border-radius:12px;padding:14px 16px;margin:12px 0 16px}.es-conc-t{font-family:'Space Grotesk';font-weight:600;font-size:16px;margin-bottom:6px}.es-conc ol{margin:0;padding-left:20px;font-size:14px;color:#D6DCE3}.es-conc li{margin:7px 0;line-height:1.5}
 .es-lista{margin:4px 0 0;padding-left:20px;font-size:14px;color:#C9D0D8}.es-lista li{margin:6px 0;line-height:1.5}.es-p{margin:0 0 8px;font-size:14px;color:#C9D0D8;line-height:1.5}
 .es-tab{width:100%;border-collapse:collapse;font-size:13.5px}.es-tab th,.es-tab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .es-tab th{color:var(--mut);font-weight:500;font-size:12.5px}.es-wrap{overflow-x:auto}
@@ -609,6 +610,7 @@ function estudoHtml(e){ const c = e.conteudo || {};
   const nots = [...(c.noticias || [])].sort((a, b) => a.data < b.data ? 1 : -1);
   return `<article class="card tmes est">
     <div class="es-top"><div><div class="muted small">Tese do Mês Nº ${+e.numero} · atualizado em ${esDia(c.atualizado || (e.atualizado_em || '').slice(0, 10))}</div><h2>${esc(c.titulo || 'Em estudo')}</h2></div><span class="es-tag">${esc(c.status || 'Em estudo')}</span></div>
+    ${(c.conclusoes || []).length ? `<div class="es-conc"><div class="es-conc-t">A conclusão que chegamos até agora</div><ol>${c.conclusoes.map(t => `<li>${esc(t)}</li>`).join('')}</ol>${c.conclusoes_nota ? `<p class="muted small" style="margin:8px 0 0">${esc(c.conclusoes_nota)}</p>` : ''}</div>` : ''}
     ${c.frase ? `<p class="es-frase">${esc(c.frase)}</p>` : ''}
     ${c.trinta ? `<div class="muted small" style="margin-bottom:4px">Em 30 segundos</div><ol class="es-30">${c.trinta.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
     ${c.simbolo ? `<p class="muted small" style="margin:8px 0 10px">Símbolo pensado: ${esc(c.simbolo)}.</p>` : ''}
