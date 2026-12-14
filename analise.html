@@ -345,8 +345,11 @@ function linhaTese(t){
   return `<div class="ts ${st}"><div><h3>${esc(t.tese)}</h3><div class="meta">Confiança ${+t.conf || 0}% · ${esc(t.porque)}</div></div><span class="selo ${st}">${SELO[st]}</span>${t.ex ? `<p class="ex">${esc(t.ex)}</p>` : ''}</div>`;
 }
 const temAnalise = a => !!(a?.pregao || a?.paginas?.length);
+const temConteudo = a => temAnalise(a) || !!a?.teses?.length;
 function paginasDoDia(a, seg, nome, prox){
-  if (!temAnalise(a)) return [{tipo:'texto', kick:`O pregão de ${nome}`, titulo:'Análise ainda não publicada', texto:['A análise deste pregão sai depois do fechamento.']}];
+  if (!temAnalise(a)) { const l = [{tipo:'texto', kick:`O pregão de ${nome}`, titulo:'Análise ainda não publicada', texto:[a?.teses?.length ? 'As teses da equipe para este pregão já estão abaixo. A análise sai depois do fechamento.' : 'A análise deste pregão sai depois do fechamento.']}];
+    if (seg?.teses?.length) l.push({tipo:'texto', aba:'Próximo pregão', proximo:true, kick:`O próximo pregão · ${prox}`, titulo:'O que a equipe espera', texto:[], teses:seg.teses});
+    return l; }
   const base = a.paginas?.length ? a.paginas : [{tipo:'texto', aba:'O pregão', ...a.pregao}, {tipo:'texto', aba:'Próximo pregão', ...a.proximo, proximo:true}];
   return base.map((p, i) => ({...p, kick:p.kick || (p.proximo ? `O próximo pregão · ${prox}` : i === 0 ? `O pregão de ${nome}` : p.aba || ''), teses:p.proximo ? seg?.teses || [] : []}));
 }
@@ -377,7 +380,7 @@ function escolher(dia, rolar){
   const L = dLong(dia), varD = vela && ant ? vela.c / ant.c - 1 : null;
   document.getElementById('dia-nome').textContent = `${L.sem[0].toUpperCase() + L.sem.slice(1)}, ${L.nome}`;
   document.getElementById('dia-sub').textContent = vela ? 'pregão fechado' : 'pregão ainda não fechou';
-  document.getElementById('ant').disabled = i <= 0; document.getElementById('prox').disabled = i >= D.dias.length - 1 || !temAnalise(D.idx[D.dias[i+1]]);
+  document.getElementById('ant').disabled = i <= 0; document.getElementById('prox').disabled = i >= D.dias.length - 1 || !temConteudo(D.idx[D.dias[i+1]]);
   document.getElementById('cot-k').textContent = `Ibovespa · fechamento de ${L.curto.slice(0,5)}`;
   document.getElementById('cot-v').textContent = vela ? fmt(vela.c) : '–';
   const cx = document.getElementById('cot-x'); cx.textContent = varD === null ? '' : pct(varD); cx.className = 'v ' + (varD === null ? '' : varD >= 0 ? 'up' : 'dn');
@@ -402,9 +405,9 @@ function placarBloco(dia){
   document.getElementById('pl-cal').innerHTML = r.alta.n ? `<b>Calibração:</b> quando a confiança foi de 60% ou mais, acertamos ${Math.round(r.alta.ok/r.alta.n*100)}% das vezes (${r.alta.ok} de ${r.alta.n}). Bem abaixo disso, é sinal de confiança demais.` : '';
 }
 function historico(){
-  document.getElementById('hist').innerHTML = D.analises.filter(temAnalise).slice().reverse().map(a => {
+  document.getElementById('hist').innerHTML = D.analises.filter(temConteudo).slice().reverse().map(a => {
     const v = D.vIdx[a.data], ant = D.vIdx[D.prevDia[a.data]], x = v && ant ? v.c / ant.c - 1 : null, p = placarDia(a);
-    return `<button data-d="${esc(a.data)}" class="${a.data === sel ? 'on' : ''}"><span class="dt">${dLong(a.data).curto.slice(0,5)}</span><span class="tt">${esc(a.paginas?.[0]?.titulo || a.pregao?.titulo || 'Análise do dia')}</span><span class="vv ${x === null ? '' : x >= 0 ? 'up' : 'dn'}">${x === null ? '' : pct(x)}</span><span class="pp">${p ? `${p.ok}/${p.n}` : ''}</span></button>`; }).join('');
+    return `<button data-d="${esc(a.data)}" class="${a.data === sel ? 'on' : ''}"><span class="dt">${dLong(a.data).curto.slice(0,5)}</span><span class="tt">${esc(a.paginas?.[0]?.titulo || a.pregao?.titulo || (temAnalise(a) ? 'Análise do dia' : 'Teses da equipe'))}</span><span class="vv ${x === null ? '' : x >= 0 ? 'up' : 'dn'}">${x === null ? '' : pct(x)}</span><span class="pp">${p ? `${p.ok}/${p.n}` : ''}</span></button>`; }).join('');
 }
 document.getElementById('hist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) escolher(b.dataset.d, true); });
 document.getElementById('ant').addEventListener('click', () => { const i = D.dias.indexOf(sel); if (i > 0) escolher(D.dias[i-1], false); });
@@ -421,7 +424,7 @@ document.getElementById('prox').addEventListener('click', () => { const i = D.di
   D = {...x, dias, idx, vIdx, prevDia};
   if (!window.LightweightCharts) { document.getElementById('chart').innerHTML = '<div class="vazio" style="margin:60px 20px">Não foi possível carregar o gráfico agora.</div>'; return; }
   montarGrafico(); botoes();
-  const ultimo = [...dias].reverse().find(d => temAnalise(idx[d])) || ultVela || dias[dias.length-1];
+  const ultimo = [...dias].reverse().find(d => temConteudo(idx[d])) || ultVela || dias[dias.length-1];
   escolher(ultimo, false);
   vista();
 })();
