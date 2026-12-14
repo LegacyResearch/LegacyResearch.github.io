@@ -289,7 +289,7 @@ button:disabled{opacity:.45;cursor:default}
 .es-prova b{display:block;margin-bottom:4px}.es-prova p{margin:6px 0 0;font-size:14px;color:#C9D0D8;line-height:1.55}
 .es-st{font-size:12px;font-weight:600;color:var(--warn)}.es-prova.f .es-st{color:var(--ok)}
 .es-conc{border:1px solid #3D7BFF;background:rgba(61,123,255,.08);border-radius:12px;padding:14px 16px;margin:12px 0 16px}.es-conc-t{font-family:'Space Grotesk';font-weight:600;font-size:16px;margin-bottom:6px}.es-conc ol{margin:0;padding-left:20px;font-size:14px;color:#D6DCE3}.es-conc li{margin:7px 0;line-height:1.5}
-.es-conc .es-g{background:#11151B;margin:10px 0 4px}.es-rumo{border-top:1px solid #262C36;margin-top:14px;padding-top:12px}
+.es-conc .es-g{background:#11151B;margin:10px 0 4px}.es-g{overflow-x:auto}.es-g svg{min-width:500px}@media(max-width:600px){.es-conc{padding:12px}.es-conc ol{padding-left:16px}.es-conc .es-g{margin-left:-16px;padding:10px}}.es-rumo{border-top:1px solid #262C36;margin-top:14px;padding-top:12px}
 .es-lista{margin:4px 0 0;padding-left:20px;font-size:14px;color:#C9D0D8}.es-lista li{margin:6px 0;line-height:1.5}.es-p{margin:0 0 8px;font-size:14px;color:#C9D0D8;line-height:1.5}
 .es-tab{width:100%;border-collapse:collapse;font-size:13.5px}.es-tab th,.es-tab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .es-tab th{color:var(--mut);font-weight:500;font-size:12.5px}.es-wrap{overflow-x:auto}
@@ -618,7 +618,7 @@ function esGraf(g, c){ if (!g) return '';
   const Y = v => T + (hi - v) / (hi - lo) * ph;
   const passo = (() => { const r = (hi - lo) / 4, m = Math.pow(10, Math.floor(Math.log10(r))), n = r / m; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * m; })();
   let grade = '';
-  for (let v = Math.ceil(lo / passo) * passo; v <= hi; v += passo) grade += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262C36"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" fill="#8C96A3" font-size="11">${nf(v, passo < 1 ? 1 : 0)}</text>`;
+  for (let v = Math.ceil(lo / passo) * passo; v <= hi; v += passo) grade += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262C36"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" fill="#8C96A3" font-size="11">${nf(Math.abs(v) < 1e-9 ? 0 : v, passo < 1 ? 1 : 0)}</text>`;
   let marcas = '';
   if (g.tipo === 'barras') {
     const n = g.cats.length, slot = pw / n, bw = Math.min(56, slot * (g.empilhado || S.length === 1 ? .56 : .8 / S.length));
@@ -640,7 +640,7 @@ function esGraf(g, c){ if (!g) return '';
     const n = g.x.length, X = i => L + (n > 1 ? i / (n - 1) * pw : pw / 2);
     if (g.ref != null) {
       if (g.ref.acima) marcas += `<rect x="${L}" y="${T}" width="${pw}" height="${Y(g.ref.v) - T}" fill="rgba(61,123,255,.07)"/><text x="${L + 8}" y="${T + 14}" fill="#8C96A3" font-size="11">${esc(g.ref.acima)}</text>`;
-      marcas += `<line x1="${L}" x2="${W - R}" y1="${Y(g.ref.v)}" y2="${Y(g.ref.v)}" stroke="#8C96A3" stroke-dasharray="5 4"/><text x="${W - R + 6}" y="${Y(g.ref.v) + 4}" fill="#C9D0D8" font-size="11">${esc(g.ref.rot)}</text>`;
+      marcas += `<line x1="${L}" x2="${W - R}" y1="${Y(g.ref.v)}" y2="${Y(g.ref.v)}" stroke="#8C96A3" stroke-dasharray="5 4"/><text x="${L + 6}" y="${Y(g.ref.v) + 15}" fill="#8C96A3" font-size="11">${esc(g.ref.rot)}</text>`;
     }
     const passoX = Math.ceil(n / 7);
     g.x.forEach((x, i) => { if (i % passoX === 0 || i === n - 1) marcas += `<text x="${X(i)}" y="${H - 10}" text-anchor="middle" fill="#8C96A3" font-size="11">${esc(x)}</text>`; });
@@ -648,7 +648,7 @@ function esGraf(g, c){ if (!g) return '';
     S.forEach(s => { const pts = s.v.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
       marcas += `<polyline fill="none" stroke="${s.cor}" stroke-width="2" ${s.trac ? 'stroke-dasharray="6 4"' : ''} stroke-linejoin="round" points="${pts.map(p => p.map(z => z.toFixed(1)).join(',')).join(' ')}"/>`;
       s.v.forEach((v, i) => { if (v == null) return; marcas += `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${s.cor}" stroke="#151920" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(v)}" r="11" fill="transparent"><title>${esc(g.x[i])} · ${esc(s.nome)}: ${nf(v)}${un}</title></circle>`; });
-      const k = s.v.length - 1 - [...s.v].reverse().findIndex(v => v != null); fins.push({y:Y(s.v[k]), t:`${s.nome} ${nf(s.v[k])}`, x:X(k)}); });
+      const k = s.v.length - 1 - [...s.v].reverse().findIndex(v => v != null); fins.push({y:Y(s.v[k]), t:S.length > 1 ? `${s.nome} ${nf(s.v[k])}` : nf(s.v[k]), x:X(k)}); });
     fins.sort((a, b) => a.y - b.y); for (let i = 1; i < fins.length; i++) if (fins[i].y - fins[i - 1].y < 14) fins[i].y = fins[i - 1].y + 14;
     if (g.rotular_fim !== false) fins.forEach(f => { marcas += `<text x="${f.x + 8}" y="${f.y + 4}" fill="#C9D0D8" font-size="11">${esc(f.t)}</text>`; });
   }
