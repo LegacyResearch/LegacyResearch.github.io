@@ -265,6 +265,16 @@ button:disabled{opacity:.45;cursor:default}
 .radar small{color:var(--mut2);font-size:12.5px}
 .lado{font-size:11.5px;font-weight:600;color:var(--ok);text-transform:uppercase;letter-spacing:.8px}.lado.c{color:var(--warn)}
 .estudo{border-style:dashed;opacity:.85}
+.tm-lista{display:flex;flex-direction:column;gap:12px}
+.tm-item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tm-item.estudo{opacity:1;border-style:dashed}
+.tm-item:hover,.tm-item:focus-visible{border-color:var(--az);outline:none}
+.tm-item img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.tm-num{width:72px;height:72px;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:28px;color:var(--mut)}
+.tm-txt{display:flex;flex-direction:column;gap:2px}.tm-txt b{font-family:'Space Grotesk';font-size:18px;line-height:1.25}
+.tm-dir{display:flex;flex-direction:column;align-items:end;gap:8px}.tm-abrir{font-size:13px;color:var(--az);font-weight:600}
+.tm-volta{margin-bottom:14px}
+@media (max-width:600px){.tm-item{grid-template-columns:56px minmax(0,1fr)}.tm-item img,.tm-num{width:56px;height:56px}.tm-dir{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
 .es-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
 .es-tag{font-size:12px;font-weight:600;color:var(--warn);background:#2A1F0B;border:1px solid #5C4313;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .es-frase{font-size:15.5px;line-height:1.6;color:#DDE2E8;margin:6px 0 12px}
@@ -609,8 +619,8 @@ function estudoHtml(e){ const c = e.conteudo || {};
   </article>`; }
 async function estudosHtml(){
   const {data, error} = await sb.from('estudos').select('*').order('numero');
-  if (error || !data || !data.length) return EM_ESTUDO.map(e => `<article class="card tmes estudo"><div class="muted small">Tese do Mês Nº ${e.numero}</div><h2>Em estudo</h2>${error ? '<p class="muted small" style="margin:6px 0 0">O material de estudo ainda não está no banco: rode o SQL do estudo no SQL Editor do Supabase.</p>' : ''}</article>`).join('');
-  return data.map(estudoHtml).join(''); }
+  if (error || !data || !data.length) return EM_ESTUDO.map(e => ({id:'estudo-' + e.numero, numero:e.numero, titulo:'Em estudo', tag:'Em estudo', cls:'v-mid', sub:error ? 'O material de estudo ainda não está no banco.' : 'Ainda sem material.', completo:`<article class="card tmes estudo"><div class="muted small">Tese do Mês Nº ${e.numero}</div><h2>Em estudo</h2></article>`}));
+  return data.map(e => { const c = e.conteudo || {}; return {id:e.id, numero:e.numero, titulo:c.titulo || 'Em estudo', tag:'Em estudo', cls:'v-mid', sub:`${(c.provas || []).length} provas · ${(c.noticias || []).length} notícias · ${(c.abertas || []).length} perguntas em aberto`, completo:estudoHtml(e)}; }); }
 function veredito(x){ const fim = x.encerrada, c = x.cond;
   const rot = c === 2 ? (fim ? 'Acertou' : 'Acertando') : c === 1 ? 'Parcial' : (fim ? 'Errou' : 'Errando'), cls = c === 2 ? 'v-ok' : c === 1 ? 'v-mid' : 'v-bad';
   const ib = x.ul.ibUsd > x.ul.nas, us = x.ul.usd < x.cfg.regras.usd_alvo;
@@ -638,14 +648,14 @@ function linhaTM(serie){ const W = 600, H = 120, v = serie.map(s => s.ibUsd - s.
   const X = i => serie.length > 1 ? i / (serie.length - 1) * W : W / 2, Y = y => H / 2 - y / mx * (H / 2 - 8);
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:120px;display:block" role="img" aria-label="Diferença entre Ibovespa em dólar e Nasdaq desde o marco zero"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#262C36" stroke-dasharray="4 4"/><polyline fill="none" stroke="#3D7BFF" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/>${v.length ? `<circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="4" fill="${v[v.length - 1] >= 0 ? '#2FBF71' : '#E5484D'}"/>` : ''}</svg>`; }
 async function verTesesMes(){
-  $('mes-lista').innerHTML = '<div class="muted">Carregando…</div>';
-  const [res, estudoHTML] = await Promise.all([Promise.all(TESES_MES.map(t => dadosTese(t).catch(() => null))), estudosHtml().catch(() => '')]);
-  $('mes-lista').innerHTML = res.map((x, i) => { if (!x) return `<div class="vazio">Não deu para ler a tese ${esc(TESES_MES[i].id)} agora.</div>`;
+  TM_ABERTA = null; $('mes-lista').innerHTML = '<div class="muted">Carregando…</div>';
+  const [res, estudos] = await Promise.all([Promise.all(TESES_MES.map(t => dadosTese(t).catch(() => null))), estudosHtml().catch(() => [])]);
+  const publicadas = res.map((x, i) => { if (!x) return {id:TESES_MES[i].id, numero:'', titulo:TESES_MES[i].id, tag:'Sem dados', cls:'v-mid', sub:'Não deu para ler esta tese agora.', completo:`<div class="vazio">Não deu para ler a tese ${esc(TESES_MES[i].id)} agora.</div>`};
     const {cfg, ul, radar, serie} = x, r = cfg.regras, ganha = ul.ibUsd > ul.nas;
     const saidaUsd = Math.max(0, Math.min(1, (ul.usd - cfg.marco_zero.usd) / (r.usd_gatilho_saida - cfg.marco_zero.usd)));
     const novas = radar ? [...(radar.a_favor || []).map(n => ({...n, lado:'a favor'})), ...(radar.contra || []).map(n => ({...n, lado:'contra'}))].sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 4) : [];
     const v = veredito(x);
-    return `<article class="card tmes">
+    const completo = `<article class="card tmes">
       <div class="tm-top"><img src="${esc(x.t.capa)}" alt=""><div><div class="muted small">Tese do Mês Nº ${+cfg.numero} · ${x.encerrada ? 'encerrada' : 'em andamento'}</div><h2>${esc(cfg.titulo)}</h2>
       <div class="vered-l"><span class="vered ${v.cls}">${v.rot}</span><span>${esc(v.pq)}</span></div>
       <div class="tm-datas"><span>Estudo desde ${brData(cfg.estudo_iniciado)}</span><span>Publicada em ${brData(cfg.publicada)}</span><span>Marco zero ${brData(cfg.marco_zero.data)}</span><span>Prazo ${brData(cfg.fim)}</span></div>
@@ -666,8 +676,19 @@ async function verTesesMes(){
       ${radar ? `<h3 class="h3" style="margin-top:18px">Radar de notícias · ${radar.a_favor?.length || 0} a favor e ${radar.contra?.length || 0} contra</h3><div class="muted small" style="margin-bottom:8px">Atualizado em ${brData(radar.atualizado)}; o próximo sai em ${brData(radar.proxima)}.</div>
       <div class="radar">${novas.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="lado ${n.lado === 'contra' ? 'c' : ''}">${n.lado}</span><b>${esc(n.titulo)}</b><small>${esc(n.fonte)} · ${brData(n.data)}</small></a>`).join('')}</div>` : ''}
       <div class="barra"><a class="small" style="color:var(--az)" href="teses.html">Abrir a tese no site</a></div>
-    </article>`; }).join('') + estudoHTML;
+    </article>`;
+    return {id:x.t.id, numero:+cfg.numero, capa:x.t.capa, titulo:cfg.titulo, tag:v.rot, cls:v.cls, sub:x.encerrada ? 'Prazo encerrado' : `Faltam ${x.faltam} dias · ${Math.round(x.prog * 100)}% do prazo`, completo}; });
+  TM_ITENS = [...publicadas, ...estudos]; mostrarTM();
 }
+let TM_ITENS = [], TM_ABERTA = null;
+function mostrarTM(){ const it = TM_ITENS.find(t => t.id === TM_ABERTA);
+  if (it) { $('mes-lista').innerHTML = `<button type="button" class="tm-volta" data-tm-volta>← Todas as teses</button>${it.completo}`; window.scrollTo(0, 0); return; }
+  $('mes-lista').innerHTML = `<div class="tm-lista">${TM_ITENS.map(t => `<button type="button" class="card tm-item ${t.tag === 'Em estudo' ? 'estudo' : ''}" data-tm="${esc(t.id)}">
+    ${t.capa ? `<img src="${esc(t.capa)}" alt="">` : `<span class="tm-num">${esc(String(t.numero || '?'))}</span>`}
+    <span class="tm-txt"><span class="muted small">Tese do Mês Nº ${esc(String(t.numero || ''))}</span><b>${esc(t.titulo)}</b><span class="muted small">${esc(t.sub)}</span></span>
+    <span class="tm-dir"><span class="vered ${t.cls}" style="font-size:15px;padding:4px 12px">${esc(t.tag)}</span><span class="tm-abrir">Abrir →</span></span></button>`).join('')}</div>`; }
+$('mes-lista').addEventListener('click', e => { const a = e.target.closest('[data-tm]'), b = e.target.closest('[data-tm-volta]');
+  if (a) { TM_ABERTA = a.dataset.tm; mostrarTM(); } else if (b) { TM_ABERTA = null; mostrarTM(); } });
 
 // ---------- Meu perfil ----------
 function verPerfil(){ $('pf-av').innerHTML = av(ME, 120); $('pf-nome').value = ME.nome || ''; $('pf-fn').value = ME.funcao || ''; $('pf-em').value = USER.email; msg('m-perfil', ''); }
