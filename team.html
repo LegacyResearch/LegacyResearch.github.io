@@ -265,6 +265,25 @@ button:disabled{opacity:.45;cursor:default}
 .radar small{color:var(--mut2);font-size:12.5px}
 .lado{font-size:11.5px;font-weight:600;color:var(--ok);text-transform:uppercase;letter-spacing:.8px}.lado.c{color:var(--warn)}
 .estudo{border-style:dashed;opacity:.85}
+.es-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.es-tag{font-size:12px;font-weight:600;color:var(--warn);background:#2A1F0B;border:1px solid #5C4313;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.es-frase{font-size:15.5px;line-height:1.6;color:#DDE2E8;margin:6px 0 12px}
+.es-30{margin:0 0 4px;padding-left:20px;color:#C9D0D8;font-size:14px}.es-30 li{margin:3px 0}
+.est details{border-top:1px solid var(--line);padding:12px 0 2px}
+.est summary{cursor:pointer;font-family:'Space Grotesk';font-weight:700;font-size:16px;list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
+.est summary::-webkit-details-marker{display:none}
+.est summary::before{content:'▸';color:var(--mut2);transition:transform .15s}.est details[open]>summary::before{transform:rotate(90deg)}
+.est summary .q{margin-left:auto;font-family:Inter;font-weight:500;font-size:12.5px;color:var(--mut2)}
+.es-box{background:var(--card2);border-radius:12px;padding:14px;margin:10px 0}
+.es-prova{background:var(--card2);border-radius:12px;padding:14px;margin:10px 0;border-left:3px solid var(--warn)}.es-prova.f{border-left-color:var(--ok)}
+.es-prova b{display:block;margin-bottom:4px}.es-prova p{margin:6px 0 0;font-size:14px;color:#C9D0D8;line-height:1.55}
+.es-st{font-size:12px;font-weight:600;color:var(--warn)}.es-prova.f .es-st{color:var(--ok)}
+.es-tab{width:100%;border-collapse:collapse;font-size:13.5px}.es-tab th,.es-tab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.es-tab th{color:var(--mut);font-weight:500;font-size:12.5px}.es-wrap{overflow-x:auto}
+.es-qa{background:var(--card2);border-radius:10px;padding:12px 14px;margin:8px 0}.es-qa b{display:block;margin-bottom:4px}.es-qa p{margin:0;font-size:14px;color:#C9D0D8;line-height:1.55}
+.es-ab{list-style:none;padding:0;margin:8px 0}.es-ab li{display:flex;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.es-ab li::before{content:'';flex:none;width:14px;height:14px;margin-top:3px;border:1.5px solid var(--warn);border-radius:4px}
+.es-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:4px 0 0}.es-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .vered{display:inline-block;font-family:'Space Grotesk';font-weight:700;font-size:20px;padding:6px 16px;border-radius:10px;white-space:nowrap}
 .v-ok{background:#0F2419;color:var(--ok);border:1px solid #1F5A3A}.v-mid{background:#2A1F0B;color:var(--warn);border:1px solid #5C4313}.v-bad{background:#2A1214;color:var(--bad);border:1px solid #5C2427}
 .vered-l{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 12px;font-size:14px;color:#C9D0D8}
@@ -547,6 +566,51 @@ $('an-per').addEventListener('change', verAndamento);
 // ---------- Teses do Mês ----------
 const TESES_MES = [{id:'ouroboros', capa:'teses/ouroboros/capa.jpg'}];   // nova tese: acrescente aqui e em teses.html
 const EM_ESTUDO = [{numero:2}];   // tese seguinte, ainda sem tema publicado
+// Estudo da próxima tese: o conteúdo vem do banco (tabela estudos, só para quem tem login), nunca do site.
+const esDia = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? brData(iso) : esc(iso || '');
+const esNum = (v, d = 1) => (+v).toFixed(d).replace('.', ',');
+function esDuas(L, R){ R = R || {}; const W = 640, x0 = 44, x1 = 628, st = (x1 - x0) / Math.max(1, L.length - 1), X = i => x0 + i * st;
+  const A0 = 30, A1 = 120, B0 = 172, B1 = 262;
+  const bMin = 60, bMax = Math.max(130, ...L.map(r => +r.brent)), iMin = 6, iMax = Math.max(13, ...L.map(r => +r.imp));
+  const YA = v => A1 - (v - bMin) / (bMax - bMin) * (A1 - A0), YB = v => B1 - (v - iMin) / (iMax - iMin) * (B1 - B0);
+  const faixa = L.map((r, i) => +r.brent > 100 ? `<rect x="${X(i) - st / 2}" y="${A0 - 8}" width="${st}" height="${B1 - A0 + 8}" fill="#FFFFFF" fill-opacity=".05"/>` : '').join('');
+  const lin = (f, cor, w) => `<polyline fill="none" stroke="${cor}" stroke-width="${w}" points="${L.map((r, i) => `${X(i).toFixed(1)},${f(r).toFixed(1)}`).join(' ')}"/>`;
+  const pts = (f, cor, tt) => L.map((r, i) => `<circle cx="${X(i).toFixed(1)}" cy="${f(r).toFixed(1)}" r="3.5" fill="${cor}"><title>${tt(r)}</title></circle>`).join('');
+  const grade = (vals, Y) => vals.map(v => `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262C36"/><text x="${x0 - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#5E6875" font-size="11">${v}</text>`).join('');
+  const minI = L.reduce((m, r) => +r.imp < +m.imp ? r : m, L[0]), idx = r => L.indexOf(r);
+  const rot = [L[0], minI, L[L.length - 1]].map(r => `<text x="${X(idx(r))}" y="${YB(+r.imp) - 9}" text-anchor="middle" fill="#F4F6F8" font-size="12" font-weight="600">${esNum(r.imp)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} 290" style="width:100%;height:auto;display:block" role="img" aria-label="${esc(R.titulo || '')}">
+    ${faixa}<text x="${x0}" y="16" fill="#8C96A3" font-size="12" font-weight="600">${esc(R.a || '')}</text>${grade([60, 80, 100, 120], YA)}${lin(r => YA(+r.brent), '#8C96A3', 2)}${pts(r => YA(+r.brent), '#8C96A3', r => `${r.mes}: ${esNum(r.brent, 2)}`)}
+    <text x="${x0}" y="${B0 - 14}" fill="#8C96A3" font-size="12" font-weight="600">${esc(R.b || '')}</text>${grade([6, 8, 10, 12], YB)}${lin(r => YB(+r.imp), '#3D7BFF', 2.5)}${pts(r => YB(+r.imp), '#3D7BFF', r => `${r.mes}: ${esNum(r.imp, 2)}`)}${rot}
+    ${L.map((r, i) => `<text x="${X(i)}" y="282" text-anchor="middle" fill="#5E6875" font-size="11">${esc(r.mes)}</text>`).join('')}</svg>`; }
+function esBarras(m){ const u = esc(m.unidade || ''); const mx = Math.max(+m.producao, +m.exportacao) * 1.15, w = v => (+v / mx * 100).toFixed(1);
+  const lin = (nome, v, cor) => `<div class="rw" style="grid-template-columns:150px minmax(0,1fr) 90px"><b style="font-weight:500">${nome}</b><div class="bar" style="height:14px;background:var(--card)"><div style="width:${w(v)}%;background:${cor}"></div></div><span>${esNum(v)} ${u}</span></div>`;
+  return `<div class="rows">${lin(esc(m.rot_a || ''), m.producao, '#5E6875')}${lin(esc(m.rot_b || ''), m.exportacao, '#3D7BFF')}</div>`; }
+function estudoHtml(e){ const c = e.conteudo || {};
+  const prova = p => `<div class="es-prova ${p.forca === 'forte' ? 'f' : ''}"><span class="es-st">Prova ${+p.n} · ${esc(p.status)}</span><b>${esc(p.titulo)}</b><p>${esc(p.texto)}</p></div>`;
+  const nots = [...(c.noticias || [])].sort((a, b) => a.data < b.data ? 1 : -1);
+  return `<article class="card tmes est">
+    <div class="es-top"><div><div class="muted small">Tese do Mês Nº ${+e.numero} · atualizado em ${esDia(c.atualizado || (e.atualizado_em || '').slice(0, 10))}</div><h2>${esc(c.titulo || 'Em estudo')}</h2></div><span class="es-tag">${esc(c.status || 'Em estudo')}</span></div>
+    ${c.frase ? `<p class="es-frase">${esc(c.frase)}</p>` : ''}
+    ${c.trinta ? `<div class="muted small" style="margin-bottom:4px">Em 30 segundos</div><ol class="es-30">${c.trinta.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+    ${c.simbolo ? `<p class="muted small" style="margin:8px 0 10px">Símbolo pensado: ${esc(c.simbolo)}.</p>` : ''}
+    <details open><summary>Gráficos<span class="q">os dados por trás das provas</span></summary>
+      ${c.serie ? `<div class="es-box"><h3 class="h3">${esc((c.serie_rotulos || {}).titulo || '')}</h3>${esDuas(c.serie, c.serie_rotulos)}<div class="es-leg"><span><i style="background:#3D7BFF"></i>${esc((c.serie_rotulos || {}).b || '')}</span><span><i style="background:#8C96A3"></i>${esc((c.serie_rotulos || {}).a || '')}</span><span><i style="background:#2A2F38"></i>${esc((c.serie_rotulos || {}).faixa || '')}</span></div><p class="muted small" style="margin:8px 0 0">${esc(c.serie_fonte || '')}</p></div>` : ''}
+      ${c.malasia ? `<div class="es-box"><h3 class="h3">${esc(c.malasia.titulo || '')}</h3>${esBarras(c.malasia)}<p class="muted small" style="margin:8px 0 0">${esc(c.malasia.nota || '')} Fonte: <a href="${esc(c.malasia.url)}" target="_blank" rel="noopener" style="color:var(--az)">${esc(c.malasia.fonte)}</a>.</p></div>` : ''}
+      ${c.compradores ? `<div class="es-box es-wrap"><h3 class="h3">${esc(c.compradores_titulo || '')}</h3><table class="es-tab"><tr>${(c.compradores_cols || []).map(h => `<th>${esc(h)}</th>`).join('')}</tr>${c.compradores.map(r => `<tr><td>${esc(r[0])}</td><td>${esNum(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table><p class="muted small" style="margin:8px 0 0">${esc(c.compradores_fonte || '')}</p></div>` : ''}
+    </details>
+    <details open><summary>Provas<span class="q">${(c.provas || []).length} provas</span></summary>${(c.provas || []).map(prova).join('')}</details>
+    ${c.mundo ? `<details><summary>${esc(c.mundo_titulo || 'Comparação')}</summary><div class="es-box es-wrap"><table class="es-tab"><tr>${(c.mundo_cols || []).map(h => `<th>${esc(h)}</th>`).join('')}</tr>${c.mundo.map(r => `<tr><td><b style="font-weight:600">${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table><p class="muted small" style="margin:10px 0 0">${esc(c.mundo_nuance || '')}</p></div></details>` : ''}
+    <details><summary>Notícias<span class="q">${nots.filter(n => n.lado === 'a favor').length} a favor · ${nots.filter(n => n.lado !== 'a favor').length} ressalvas</span></summary><div class="radar" style="margin:10px 0">${nots.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="lado ${n.lado === 'a favor' ? '' : 'c'}">${esc(n.lado)}</span><b>${esc(n.titulo)}</b><small>${esc(n.fonte)} · ${esDia(n.data)}</small></a>`).join('')}</div></details>
+    <details><summary>Perguntas respondidas<span class="q">${(c.respondidas || []).length}</span></summary>${(c.respondidas || []).map(q => `<div class="es-qa"><b>${esc(q.p)}</b><p>${esc(q.r)}</p></div>`).join('')}</details>
+    <details open><summary>Perguntas em aberto<span class="q">${(c.abertas || []).length} para resolver</span></summary><ul class="es-ab">${(c.abertas || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
+    ${c.aposta ? `<details><summary>A aposta (rascunho)</summary><ul style="margin:8px 0;padding-left:20px;font-size:14px;color:#C9D0D8">${c.aposta.map(a => `<li style="margin:5px 0">${esc(a)}</li>`).join('')}</ul></details>` : ''}
+    ${c.documento ? `<div class="barra"><span class="small muted">${esc(c.documento.split(':')[0])}: </span><a class="small" style="color:var(--az)" href="${esc(c.documento.slice(c.documento.indexOf('http')))}" target="_blank" rel="noopener">abrir</a></div>` : ''}
+  </article>`; }
+async function estudosHtml(){
+  const {data, error} = await sb.from('estudos').select('*').order('numero');
+  if (error || !data || !data.length) return EM_ESTUDO.map(e => `<article class="card tmes estudo"><div class="muted small">Tese do Mês Nº ${e.numero}</div><h2>Em estudo</h2>${error ? '<p class="muted small" style="margin:6px 0 0">O material de estudo ainda não está no banco: rode o SQL do estudo no SQL Editor do Supabase.</p>' : ''}</article>`).join('');
+  return data.map(estudoHtml).join(''); }
 function veredito(x){ const fim = x.encerrada, c = x.cond;
   const rot = c === 2 ? (fim ? 'Acertou' : 'Acertando') : c === 1 ? 'Parcial' : (fim ? 'Errou' : 'Errando'), cls = c === 2 ? 'v-ok' : c === 1 ? 'v-mid' : 'v-bad';
   const ib = x.ul.ibUsd > x.ul.nas, us = x.ul.usd < x.cfg.regras.usd_alvo;
@@ -575,7 +639,7 @@ function linhaTM(serie){ const W = 600, H = 120, v = serie.map(s => s.ibUsd - s.
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:120px;display:block" role="img" aria-label="Diferença entre Ibovespa em dólar e Nasdaq desde o marco zero"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#262C36" stroke-dasharray="4 4"/><polyline fill="none" stroke="#3D7BFF" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/>${v.length ? `<circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="4" fill="${v[v.length - 1] >= 0 ? '#2FBF71' : '#E5484D'}"/>` : ''}</svg>`; }
 async function verTesesMes(){
   $('mes-lista').innerHTML = '<div class="muted">Carregando…</div>';
-  const res = await Promise.all(TESES_MES.map(t => dadosTese(t).catch(() => null)));
+  const [res, estudoHTML] = await Promise.all([Promise.all(TESES_MES.map(t => dadosTese(t).catch(() => null))), estudosHtml().catch(() => '')]);
   $('mes-lista').innerHTML = res.map((x, i) => { if (!x) return `<div class="vazio">Não deu para ler a tese ${esc(TESES_MES[i].id)} agora.</div>`;
     const {cfg, ul, radar, serie} = x, r = cfg.regras, ganha = ul.ibUsd > ul.nas;
     const saidaUsd = Math.max(0, Math.min(1, (ul.usd - cfg.marco_zero.usd) / (r.usd_gatilho_saida - cfg.marco_zero.usd)));
@@ -602,7 +666,7 @@ async function verTesesMes(){
       ${radar ? `<h3 class="h3" style="margin-top:18px">Radar de notícias · ${radar.a_favor?.length || 0} a favor e ${radar.contra?.length || 0} contra</h3><div class="muted small" style="margin-bottom:8px">Atualizado em ${brData(radar.atualizado)}; o próximo sai em ${brData(radar.proxima)}.</div>
       <div class="radar">${novas.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="lado ${n.lado === 'contra' ? 'c' : ''}">${n.lado}</span><b>${esc(n.titulo)}</b><small>${esc(n.fonte)} · ${brData(n.data)}</small></a>`).join('')}</div>` : ''}
       <div class="barra"><a class="small" style="color:var(--az)" href="teses.html">Abrir a tese no site</a></div>
-    </article>`; }).join('') + EM_ESTUDO.map(e => `<article class="card tmes estudo"><div class="muted small">Tese do Mês Nº ${e.numero}</div><h2>Em estudo</h2></article>`).join('');
+    </article>`; }).join('') + estudoHTML;
 }
 
 // ---------- Meu perfil ----------
