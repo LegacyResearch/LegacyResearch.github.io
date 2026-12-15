@@ -40,17 +40,19 @@ def campo(d, *nomes):
 try:
     dados = baixar(f"https://servicodados.ibge.gov.br/api/v3/calendario/?de={SEG:%m-%d-%Y}&ate={SEX:%m-%d-%Y}&qtd=200")
     itens = dados.get("items", dados) if isinstance(dados, dict) else dados
-    print("IBGE:", len(itens or []), "itens na semana:", " | ".join(f'{campo(i, "data_divulgacao")} {campo(i, "titulo")} [{campo(i, "nome_produto")}]' for i in itens or []))
+    print("IBGE:", len(itens or []), "divulgações na semana")
     for it in itens or []:
         nome = campo(it, "titulo", "nome_produto", "produto", "nome")
         quando = campo(it, "data_divulgacao", "data", "dataDivulgacao")
         m = re.search(r"(\d{2})/(\d{2})/(\d{4})\s+(\d{2}):(\d{2})", quando)
         if not m: continue
-        dia = dt.date(int(m[3]), int(m[2]), int(m[1]))
+        # a API do IBGE dá o horário em UTC (as divulgações das 9h de Brasília aparecem como 12:00)
+        quando = dt.datetime(int(m[3]), int(m[2]), int(m[1]), int(m[4]), int(m[5]), tzinfo=dt.timezone.utc).astimezone(BRT)
+        dia = quando.date()
         if not SEG <= dia <= SEX: continue
         for trecho, (curto, imp, ch) in IBGE_IMPORTANTES:
             if trecho.lower() in nome.lower():
-                eventos.append({"dia": dia.isoformat(), "hora": f"{m[4]}:{m[5]}", "pais": "BR", "nome": curto, "detalhe": nome, "chave": ch, "imp": imp, "fonte": "IBGE"}); break
+                eventos.append({"dia": dia.isoformat(), "hora": quando.strftime("%H:%M"), "pais": "BR", "nome": curto, "detalhe": nome, "chave": ch, "imp": imp, "fonte": "IBGE"}); break
 except Exception as e:
     avisos.append(f"IBGE fora do ar: {e}")
 
