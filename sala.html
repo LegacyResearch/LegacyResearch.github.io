@@ -246,6 +246,7 @@ button.toast{cursor:pointer}
 /* editor do boneco */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:40}
 .modal.on{display:grid}
+#m-conf{z-index:60}.conf-c{background:var(--card,#141A24);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(360px,90vw);display:flex;flex-direction:column;gap:10px}.conf-c h3{margin:0;font-size:16px}.conf-c p{margin:0;color:var(--mut2);font-size:13px}.conf-c .conf-b{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.conf-c .apagar{background:#E5484D;color:#fff;border-color:#E5484D}
 .ed{background:var(--side);border:1px solid var(--line);border-radius:16px;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;display:grid;grid-template-columns:280px minmax(0,1fr)}
 .ed .pv{background:radial-gradient(ellipse at 50% 60%,#13213D,#07090D 75%);min-height:360px;border-radius:16px 0 0 16px;position:relative}
 .ed .pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -352,6 +353,10 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
     <div class="aj-corpo"><nav class="pastas" id="pastas" aria-label="Pastas"></nav><div style="display:flex;flex-direction:column;min-height:0"><div class="lista-arq" id="lista-arq"></div></div></div>
     <div class="enviar" id="enviar" hidden></div>
   </div>
+</div>
+<div class="modal" id="m-conf" role="alertdialog" aria-modal="true" aria-labelledby="conf-t">
+  <div class="conf-c"><h3 id="conf-t">Tem certeza que quer apagar o post-it?</h3><p id="conf-p"></p>
+    <div class="conf-b"><button type="button" class="btn sec" id="conf-nao">Cancelar</button><button type="button" class="btn apagar" id="conf-sim">Apagar</button></div></div>
 </div>
 <div class="modal" id="m-est" role="dialog" aria-modal="true" aria-label="Estúdio de posts">
   <div class="arq-jan est-jan">
@@ -1081,26 +1086,34 @@ function mural(){
   if (muralAba === 'meus') { $('postits').innerHTML = (novoAviso ? `<div class="pi novo"><small>${ic('cadeado')} Nota só sua</small><textarea id="na-txt" aria-label="Texto da nota" placeholder="Escreva o lembrete"></textarea>
       <div class="cores">${Object.entries(COR_NOME).map(([k, c]) => `<button type="button" data-cor="${k}" style="background:${c}" aria-pressed="${novoAviso.cor === k}" aria-label="cor"></button>`).join('')}</div>
       <div class="pe"><button type="button" id="na-ok">Colar no monitor</button><button type="button" id="na-x">Cancelar</button></div></div>` : '')
-      + MEUS.map(n => `<div class="pi ${n.cor}"><button type="button" class="tirar" data-tirar-meu="${n.id}" aria-label="Tirar o lembrete" title="Tirar do monitor">×</button><small>${ic('cadeado')} Só você vê</small><b>${esc(n.txt)}</b></div>`).join('')
+      + MEUS.map(n => `<div class="pi ${n.cor}"><button type="button" class="tirar" data-tirar-meu="${n.id}" aria-label="Tirar o lembrete" title="Apagar o lembrete">×</button><small>${ic('cadeado')} Só você vê</small><b>${esc(n.txt)}</b></div>`).join('')
       + `<p class="priv-nota">Ficam colados no seu monitor. O time vê só o papelzinho, nunca o que está escrito.</p>`;
     $('mural-n').textContent = vis.filter(a => a.cor === 'urg').length || ''; quadro3d(vis.filter(a => !a.pendente)); return; }
   $('postits').innerHTML = (novoAviso ? `<div class="pi novo"><small>Novo aviso</small><textarea id="na-txt" aria-label="Texto do aviso" placeholder="Escreva o aviso"></textarea>
       <div class="cores">${Object.entries(COR_NOME).map(([k, c]) => `<button type="button" data-cor="${k}" style="background:${c}" aria-pressed="${novoAviso.cor === k}" aria-label="cor"></button>`).join('')}</div>
       <div class="pe"><button type="button" id="na-ok">Colar</button><button type="button" id="na-x">Cancelar</button></div></div>` : '')
-    + vis.map(a => `<div class="pi ${a.cor}"><button type="button" class="tirar" data-tirar="${a.id}" aria-label="Tirar o post-it ${esc(a.tit)}" title="Tirar do mural">×</button><small>${a.cor === 'urg' ? ic('alerta') + ' ' : ''}${esc(a.tit)}</small><b>${esc(a.txt)}</b>
+    + vis.map(a => `<div class="pi ${a.cor}"><button type="button" class="tirar" data-tirar="${a.id}" aria-label="Tirar o post-it ${esc(a.tit)}" title="Apagar o post-it">×</button><small>${a.cor === 'urg' ? ic('alerta') + ' ' : ''}${esc(a.tit)}</small><b>${esc(a.txt)}</b>
       <div class="pe"><span>${esc(a.quem)} · ${a.pendente ? '<span class="cola">colando…</span>' : esc(a.quando)}</span><button type="button" data-feito="${a.id}" aria-label="Marcar como feito: ${esc(a.tit)}">${ic('check')} feito</button></div></div>`).join('');
   $('mural-n').textContent = vis.filter(a => a.cor === 'urg').length || '';
   quadro3d(vis.filter(a => !a.pendente)); }
+let confAcao = null, confVolta = null;
+function perguntaApagar(texto, acao, volta){ confAcao = acao; confVolta = volta; $('conf-p').textContent = texto; $('m-conf').classList.add('on'); $('conf-nao').focus(); }
+const fecharConf = () => { $('m-conf').classList.remove('on'); confAcao = null; if (confVolta && document.contains(confVolta)) confVolta.focus(); };
+$('conf-nao').onclick = fecharConf; $('m-conf').addEventListener('click', e => { if (e.target.id === 'm-conf') fecharConf(); });
+$('conf-sim').onclick = () => { const f = confAcao; fecharConf(); if (f) f(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('m-conf').classList.contains('on')) { e.stopImmediatePropagation(); fecharConf(); } }, true);
 $('postits').addEventListener('click', e => {
   const x = e.target.closest('[data-tirar]'); if (x) { const a = AVISOS.find(v => v.id === x.dataset.tirar);
     if (a.dbid && a.autor !== EUID) { toast('Só quem colou pode tirar', 'Se já resolveu, marque como feito.'); return; }
-    a.feito = true; mural(); if (a.dbid) sb.from('avisos').delete().eq('id', a.dbid).then(() => {}); toast('Post-it tirado', a.auto ? 'Os avisos automáticos voltam sozinhos se o problema continuar.' : 'Ele saiu do mural de todo mundo.'); return; }
+    return perguntaApagar(a.auto ? 'Os avisos automáticos voltam sozinhos se o problema continuar.' : 'Ele sai do mural de todo mundo e não dá para desfazer.', () => {
+    a.feito = true; mural(); if (a.dbid) sb.from('avisos').delete().eq('id', a.dbid).then(() => {}); toast('Post-it tirado', a.auto ? 'Os avisos automáticos voltam sozinhos se o problema continuar.' : 'Ele saiu do mural de todo mundo.'); }, x); }
   const f = e.target.closest('[data-feito]'); if (f) { const a = AVISOS.find(x => x.id === f.dataset.feito); a.feito = true;
     if (a.dbid) sb.from('avisos').update({feito:true, feito_por:EUID, feito_em:new Date().toISOString()}).eq('id', a.dbid).then(() => {});
     if (a.id === 'pregao') toast('Análise do pregão entregue', 'O post-it vermelho sai do mural de todo mundo.'); mural(); return; }
   const c = e.target.closest('[data-cor]'); if (c) { novoAviso.cor = c.dataset.cor; const t = $('na-txt').value; mural(); $('na-txt').value = t; return; }
-  const tm = e.target.closest('[data-tirar-meu]'); if (tm) { const id = +tm.dataset.tirarMeu; MEUS = MEUS.filter(n => n.id !== id); notasMonitor(EUID); mural();
-    sb.from('lembretes').delete().eq('id', id).then(() => anunciar('monitor-tira', {})); return; }
+  const tm = e.target.closest('[data-tirar-meu]'); if (tm) { const id = +tm.dataset.tirarMeu;
+    return perguntaApagar('Ele sai do seu monitor e não dá para desfazer.', () => { MEUS = MEUS.filter(n => n.id !== id); notasMonitor(EUID); mural();
+    sb.from('lembretes').delete().eq('id', id).then(() => anunciar('monitor-tira', {})); }, tm); }
   if (e.target.id === 'na-ok') { const t = $('na-txt').value.trim(); if (!t) return; const cor = novoAviso.cor; novoAviso = null;
     if (muralAba === 'meus') { mural(); sb.from('lembretes').insert({texto:t, cor}).select('id').single().then(({data, error}) => {
         if (error) return toast('Não deu para colar', 'Confira a internet e tente de novo.'); colarNoMonitor(EU, {id:data.id, cor, txt:t}); anunciar('monitor', {cor}); }); return; }
