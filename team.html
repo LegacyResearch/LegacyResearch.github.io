@@ -272,13 +272,20 @@ button:disabled{opacity:.45;cursor:default}
 <section id="p-analise" class="hide">
 <div class="cab"><div><h1 id="a-tit">–</h1><p>Cada página aparece no quadro ao lado do gráfico, na ordem abaixo. Cole o texto ou suba a imagem de um slide (PNG ou JPG, até 5 MB).</p></div>
 <div class="dia"><input type="date" id="a-dia" aria-label="Dia da análise"><span class="estado" id="a-estado">rascunho</span></div></div>
+<div class="a-feito hide" id="a-feito" role="status">
+  <div class="af-ic" aria-hidden="true">✓</div>
+  <h2 id="af-tit">Análise publicada</h2>
+  <p id="af-txt"></p>
+  <div class="af-b"><a class="btn-l" href="analise.html" target="_blank" rel="noopener">Ver no site</a><button type="button" id="af-editar">Editar essa análise</button></div>
+  <small id="af-sai"></small>
+</div>
 <div class="pags" id="a-pags"></div>
-<div class="barra">
+<div class="barra" id="a-barra1">
 <button type="button" id="a-txt">+ Página de texto</button>
 <input type="file" id="a-arq" accept="image/png,image/jpeg,image/webp,image/gif" class="hide" aria-label="Imagem da página">
 <button type="button" id="a-img">+ Página de imagem</button>
 </div>
-<div class="barra" style="border-top:1px solid var(--line);padding-top:16px;margin-top:20px">
+<div class="barra" id="a-barra2" style="border-top:1px solid var(--line);padding-top:16px;margin-top:20px">
 <button type="button" id="a-rasc">Salvar rascunho</button>
 <button type="button" class="pri" id="a-pub">Publicar no site</button>
 <button type="button" class="lnk hide" id="a-despub">tirar do site</button>
@@ -288,6 +295,11 @@ button:disabled{opacity:.45;cursor:default}
 </section>
 
 <style>
+.a-feito{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:44px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:320px;justify-content:center}
+.a-feito.hide{display:none}.af-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(47,191,113,.14);color:#2FBF71;font-size:24px;font-weight:700}
+.a-feito h2{margin:0;font-size:20px}.a-feito p{margin:0;color:var(--mut);max-width:460px}.a-feito small{color:var(--mut);font-size:12px;margin-top:8px}
+.af-b{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}.af-b .btn-l{display:inline-flex;align-items:center;padding:9px 16px;border-radius:10px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+#p-analise.feita #a-pags,#p-analise.feita #a-barra1,#p-analise.feita #a-barra2{display:none}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .rows{display:flex;flex-direction:column;gap:12px}
 .rw{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
@@ -464,7 +476,7 @@ function rota(){ if (!USER || recuperando) return; let v = location.hash.slice(1
   for (const x of VIEWS) $(SEC[x]).classList.toggle('hide', x !== v);
   for (const a of document.querySelectorAll('.side a.it')) a.classList.toggle('on', a.dataset.v === v);
   $('bar-tit').textContent = TIT[v]; $('v-app').classList.remove('aberto'); fecharDrop();
-  ({inicio:verInicio, teses:verTesesMes, 'op-teses':() => { if (!$('t-dia').value) $('t-dia').value = proximoAberto(); carregarTeses(); }, 'op-analise':() => { if (!$('a-dia').value) $('a-dia').value = ultimoPregao(); carregarAnalise(); }, 'op-placar':verAndamento, indicadores:() => window.INICIO && INICIO.indicadores(), calendario:() => window.INICIO && INICIO.calendario(), perfil:verPerfil})[v]();
+  ({inicio:verInicio, teses:verTesesMes, 'op-teses':() => { if (!$('t-dia').value) $('t-dia').value = proximoAberto(); carregarTeses(); }, 'op-analise':async () => { if (!$('a-dia').value) { let d = ultimoPregao(); const {data} = await sb.from('analises').select('publicada,atualizado_em').eq('dia', d).maybeSingle(); if (data && data.publicada && Date.now() >= fimAviso(d, data.atualizado_em)) d = proxUtil(d); $('a-dia').value = d; } carregarAnalise(); }, 'op-placar':verAndamento, indicadores:() => window.INICIO && INICIO.indicadores(), calendario:() => window.INICIO && INICIO.calendario(), perfil:verPerfil})[v]();
   window.__abaTeam = TIT[v].replace('Análise operacional · ', ''); if (window.INICIO) INICIO.aba(window.__abaTeam);
   if (!window.INICIO && (v === 'indicadores' || v === 'calendario')) window.__abrirDepois = v;
   window.scrollTo(0, 0); }
@@ -573,13 +585,23 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- Análise operacional ----------
-let PAGS = [], PUB = false;
+let PAGS = [], PUB = false, PUB_EM = null, EDITANDO_PUB = false;
+// a análise publicada some do editor: fica só o aviso até as 10h do próximo pregão ou 24h depois de publicar (o que vier antes)
+const proxUtil = d => { do d = somaDia(d, 1); while (!util(d)); return d; };
+const fimAviso = (dia, em) => Math.min(+new Date(em) + 864e5, +new Date(proxUtil(dia) + 'T10:00:00-03:00'));
+function modoAnalise(dia){ const feita = PUB && PUB_EM && !EDITANDO_PUB && Date.now() < fimAviso(dia, PUB_EM);
+  $('p-analise').classList.toggle('feita', !!feita); $('a-feito').classList.toggle('hide', !feita); if (!feita) return;
+  const em = new Date(PUB_EM), h = em.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'}), fim = new Date(fimAviso(dia, PUB_EM));
+  $('af-tit').textContent = 'Análise de ' + dTxt(dia) + ' publicada';
+  $('af-txt').textContent = `Já está no site desde as ${h}. A página fica limpa até a próxima análise.`;
+  $('af-sai').textContent = `Este aviso sai ${fim.toLocaleDateString('pt-BR', {weekday:'long', timeZone:'America/Sao_Paulo'})} às ${fim.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'})}.`; }
+$('af-editar').addEventListener('click', () => { EDITANDO_PUB = true; modoAnalise($('a-dia').value); });
 async function carregarAnalise(){
   const dia = $('a-dia').value; $('a-tit').textContent = 'Análise de ' + dTxt(dia); msg('m-analise', '');
   const {data, error} = await sb.from('analises').select('*').eq('dia', dia).maybeSingle();
   if (error) return msg('m-analise', 'Não deu para carregar: ' + error.message, 'err');
   PAGS = data?.paginas?.length ? data.paginas : [{tipo:'texto', aba:'O pregão', titulo:'', texto:[]}, {tipo:'texto', aba:'Próximo pregão', titulo:'', texto:[], agenda:[], proximo:true}];
-  PUB = !!data?.publicada; estado(); desenharPags(); }
+  PUB = !!data?.publicada; PUB_EM = data?.atualizado_em || null; EDITANDO_PUB = false; estado(); desenharPags(); modoAnalise(dia); }
 function estado(){ $('a-estado').textContent = PUB ? 'publicada no site' : 'rascunho'; $('a-estado').className = 'estado' + (PUB ? ' pub' : '');
   $('a-despub').classList.toggle('hide', !PUB); $('a-rasc').classList.toggle('hide', PUB); $('a-pub').textContent = PUB ? 'Atualizar no site' : 'Publicar no site'; }
 function desenharPags(){
@@ -619,7 +641,7 @@ async function salvar(publicar){ lerPags();
   const paginas = publicar ? PAGS.filter(p => !vazias.includes(p)) : PAGS;
   const {error} = await sb.from('analises').upsert({dia:$('a-dia').value, paginas, publicada:publicar});
   if (error) return msg('m-analise', 'Não deu para salvar: ' + error.message, 'err');
-  PUB = publicar; PAGS = paginas; estado(); desenharPags(); msg('m-analise', publicar ? 'Publicada. Já aparece na Análise diária do site.' : 'Rascunho salvo. Não aparece no site.', 'ok'); }
+  PUB = publicar; PUB_EM = publicar ? new Date().toISOString() : null; EDITANDO_PUB = false; PAGS = paginas; estado(); desenharPags(); modoAnalise($('a-dia').value); msg('m-analise', publicar ? 'Publicada. Já aparece na Análise diária do site.' : 'Rascunho salvo. Não aparece no site.', 'ok'); }
 $('a-rasc').addEventListener('click', () => salvar(false));
 $('a-pub').addEventListener('click', () => salvar(true));
 $('a-despub').addEventListener('click', () => salvar(false));
