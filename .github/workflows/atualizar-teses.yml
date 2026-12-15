@@ -24,4 +24,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dados/teses
           git diff --staged --quiet || git commit -m "Atualiza placar das teses de $(date +'%d/%m/%Y')"
+          git pull --rebase
           git push

@@ -37,7 +37,9 @@ function widgetSala(){ const el = $('w-sala-l'); if (!el) return; const a = new 
 
 /* ================= sala: abrir como app ================= */
 function abrirSala(e){ if (e) e.preventDefault(); if (document.body.classList.contains('org')) return;
-  const j = window.open('sala.html', 'legacy-sala'); if (j) j.focus(); else location.href = 'sala.html'; }
+  // janela própria, sem abas nem barra de endereço, como um app; se já estiver aberta, só vai para ela
+  const w = Math.min(1480, screen.availWidth - 60), h = Math.min(920, screen.availHeight - 60), l = Math.max(0, (screen.availWidth - w) / 2 + (screen.availLeft || 0)), t = Math.max(0, (screen.availHeight - h) / 2 + (screen.availTop || 0));
+  const j = window.open('sala.html', 'legacy-sala-app', `popup=yes,width=${w},height=${h},left=${l},top=${t}`); if (j) j.focus(); else location.href = 'sala.html'; }
 
 /* ================= câmera: liga como TV e espera você chegar ================= */
 const lePres = () => { try { const p = JSON.parse(localStorage.getItem('legacy-presenca')); return p && Date.now() - p.visto < 90000 ? p : null; } catch (_) { return null; } };
@@ -108,7 +110,7 @@ function widgetOp(d){ const el = $('w-op-l'); if (!el) return;
   el.innerHTML = linha(`Análise de ${ddmm(d.ult)}`, anTxt[0], anTxt[1]) + linha(`Teses de ${curta(d.prox)}`, `${d.nProx} ${d.nProx === 1 ? 'registrada' : 'registradas'} · até 10h`, d.nProx ? '' : 'est')
     + linha(`Placar de ${MES_NOME[+d.hoje.slice(5, 7) - 1]}`, d.doMes.length ? `${d.okMes} de ${d.doMes.length} · ${T.pct(d.okMes, d.doMes.length)}%` : 'sem teses conferidas'); }
 function widgetPlacar(d){ const el = $('w-placar'); if (!el) return; const m = MES_NOME[+d.hoje.slice(5, 7) - 1];
-  el.querySelector('.w-tit').innerHTML = `${ic('placar')} PLACAR DE ${m.toUpperCase()}`;
+  el.querySelector('.w-tit').textContent = `PLACAR DE ${m.toUpperCase()}`;
   el.querySelector('.w-num').textContent = d.doMes.length ? T.pct(d.okMes, d.doMes.length) + '%' : '–';
   el.querySelector('.w-sub').textContent = d.doMes.length ? `${d.okMes} de ${d.doMes.length} teses do pregão certas` : 'Nenhuma tese conferida neste mês ainda.';
   el.querySelector('.w-barras').innerHTML = d.doMes.slice(-12).map(t => `<i class="${t.resultado === 'acertou' ? 'c' : 'e'}" title="${ddmm(t.dia)} · ${t.resultado}"></i>`).join(''); }

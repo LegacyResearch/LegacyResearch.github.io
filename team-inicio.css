@@ -160,3 +160,6 @@ body.org .wg-ed{visibility:hidden}
 .wg-acoes button{all:unset;cursor:pointer;font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#DCE3EE}
 .wg-acoes button.azul{background:#3B82F6;color:#fff;font-weight:600}.wg-acoes button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .cal-f label{margin:0}
+/* Início, Indicadores e Calendário usam a tela toda */
+.cont:has(#p-inicio:not(.hide)),.cont:has(#p-ind:not(.hide)),.cont:has(#p-cal:not(.hide)){max-width:none}
+@media (min-width:1500px){.atalhos{grid-template-columns:repeat(4,minmax(0,1fr))}}
