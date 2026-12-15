@@ -1,0 +1,110 @@
+[
+ {
+  "dia": "2026-12-09",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2026-12-15",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-01-27",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-02-02",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-03-17",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-03-23",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-04-28",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-05-04",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-06-16",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-06-22",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-08-04",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-08-10",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-09-22",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-09-28",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-10-27",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-11-02",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ },
+ {
+  "dia": "2027-12-08",
+  "hora": "18:30",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "chave": "copom"
+ },
+ {
+  "dia": "2027-12-14",
+  "hora": "08:00",
+  "nome": "Ata do Copom",
+  "chave": "atacopom"
+ }
+]

@@ -1,0 +1,258 @@
+{
+ "focus": {
+  "sigla": "Focus",
+  "nome": "Boletim Focus (Banco Central)",
+  "oque": "Pesquisa semanal em que o Banco Central reúne as projeções de cerca de 100 instituições para inflação, PIB, Selic e câmbio.",
+  "importa": "Mostra para onde o mercado acha que a economia vai. Mudanças fortes nas projeções de inflação mexem com os juros futuros.",
+  "quem": "Banco Central do Brasil",
+  "freq": "Toda segunda, 8h25"
+ },
+ "balanca": {
+  "sigla": "Balança",
+  "nome": "Balança comercial",
+  "oque": "Diferença entre o que o país exporta e o que importa no período.",
+  "importa": "Superávit grande traz dólares para o país e tende a ajudar a moeda local.",
+  "quem": "Brasil: Secex (MDIC). Outros países: órgão de estatística ou alfândega",
+  "freq": "Semanal (Brasil) e mensal"
+ },
+ "prodind": {
+  "sigla": "PI",
+  "nome": "Produção industrial",
+  "oque": "Mede quanto as fábricas, minas e usinas produziram em relação ao período anterior.",
+  "importa": "É um termômetro rápido da atividade. Na China, mexe com o preço do minério e das commodities.",
+  "quem": "Órgão de estatística de cada país (na China, o NBS)",
+  "freq": "Mensal"
+ },
+ "varejo": {
+  "sigla": "Varejo",
+  "nome": "Vendas no varejo",
+  "oque": "Quanto as lojas venderam no mês, comparado ao mês anterior ou ao mesmo mês do ano passado.",
+  "importa": "Consumo é a maior parte do PIB. Varejo forte pode atrasar cortes de juros.",
+  "quem": "EUA: Census Bureau. China: NBS. Brasil: IBGE (PMC)",
+  "freq": "Mensal"
+ },
+ "desemprego": {
+  "sigla": "Desemprego",
+  "nome": "Taxa de desemprego",
+  "oque": "Parcela das pessoas que procuram trabalho e não encontram.",
+  "importa": "Mercado de trabalho apertado pressiona salários e inflação, e o banco central tende a segurar os juros.",
+  "quem": "Órgão de estatística de cada país",
+  "freq": "Mensal"
+ },
+ "zew": {
+  "sigla": "ZEW",
+  "nome": "Índice de sentimento econômico ZEW (Alemanha)",
+  "oque": "Pesquisa com analistas financeiros sobre como eles veem a economia alemã nos próximos 6 meses.",
+  "importa": "Sai antes dos dados oficiais e antecipa a direção da maior economia da Europa.",
+  "quem": "Instituto ZEW",
+  "freq": "Mensal"
+ },
+ "atacopom": {
+  "sigla": "Copom",
+  "nome": "Ata do Copom",
+  "oque": "Texto que explica por que o Comitê de Política Monetária decidiu a Selic e como ele vê os próximos passos.",
+  "importa": "O mercado lê cada palavra para descobrir se vem corte, pausa ou alta. Mexe com juros futuros e com o real.",
+  "quem": "Banco Central do Brasil",
+  "freq": "Na terça seguinte a cada reunião (8 por ano)"
+ },
+ "pms": {
+  "sigla": "PMS",
+  "nome": "Pesquisa Mensal de Serviços",
+  "oque": "Mede o volume de serviços prestados no Brasil: transporte, informação, serviços às famílias e outros.",
+  "importa": "Serviços são cerca de 70% do PIB. Dado forte sinaliza economia aquecida e inflação de serviços mais teimosa.",
+  "quem": "IBGE",
+  "freq": "Mensal"
+ },
+ "cpi": {
+  "sigla": "CPI",
+  "nome": "Inflação ao consumidor (CPI / IPC)",
+  "oque": "Variação dos preços de uma cesta de produtos e serviços que as famílias compram. É o equivalente ao nosso IPCA.",
+  "importa": "É o principal dado que os bancos centrais olham para decidir os juros. Surpresas mexem com tudo: juros, moedas e bolsas.",
+  "quem": "Órgão de estatística de cada país",
+  "freq": "Mensal"
+ },
+ "pmi": {
+  "sigla": "PMI",
+  "nome": "Índice de Gerentes de Compras",
+  "oque": "Pesquisa com gerentes de compras das empresas. Acima de 50 a atividade cresce; abaixo de 50, encolhe.",
+  "importa": "Sai no começo do mês e antecipa a direção da indústria e dos serviços.",
+  "quem": "S&P Global e ISM (EUA); S&P Global e Caixin (outros)",
+  "freq": "Mensal"
+ },
+ "fedspeech": {
+  "sigla": "Fed",
+  "nome": "Discurso de dirigente do Federal Reserve",
+  "oque": "Fala pública de um membro do banco central americano.",
+  "importa": "Pode dar pistas sobre os próximos passos dos juros americanos, que mexem com o dólar no mundo todo.",
+  "quem": "Federal Reserve",
+  "freq": "Sem data fixa"
+ },
+ "ibcbr": {
+  "sigla": "IBC-Br",
+  "nome": "Índice de Atividade Econômica do Banco Central",
+  "oque": "Indicador mensal que tenta antecipar o PIB, juntando dados de indústria, comércio, serviços e agro.",
+  "importa": "É a prévia do PIB. Ajuda a calibrar as apostas para a Selic.",
+  "quem": "Banco Central do Brasil",
+  "freq": "Mensal"
+ },
+ "housing": {
+  "sigla": "Housing Starts",
+  "nome": "Construção de casas iniciadas (EUA)",
+  "oque": "Quantas obras de moradia começaram no mês, em ritmo anual.",
+  "importa": "Mostra o efeito dos juros altos no setor imobiliário americano.",
+  "quem": "Census Bureau",
+  "freq": "Mensal"
+ },
+ "petroleo": {
+  "sigla": "EIA",
+  "nome": "Estoques de petróleo bruto (EIA)",
+  "oque": "Variação semanal dos estoques de petróleo nos EUA.",
+  "importa": "Estoque caindo indica demanda forte e tende a subir o preço do petróleo. Mexe com a Petrobras.",
+  "quem": "Energy Information Administration",
+  "freq": "Toda quarta"
+ },
+ "fomc": {
+  "sigla": "FOMC",
+  "nome": "Decisão de juros do Federal Reserve",
+  "oque": "O comitê do banco central americano define a faixa dos juros básicos dos EUA.",
+  "importa": "É o evento mais importante do mundo para os mercados. Mexe com dólar, juros, bolsas e emergentes como o Brasil.",
+  "quem": "Federal Reserve",
+  "freq": "8 reuniões por ano"
+ },
+ "coletiva": {
+  "sigla": "FOMC",
+  "nome": "Entrevista do presidente do Fed",
+  "oque": "Depois da decisão, o presidente do Fed explica o que foi decidido e responde a jornalistas.",
+  "importa": "O tom da fala muitas vezes mexe mais no mercado do que a própria decisão.",
+  "quem": "Federal Reserve",
+  "freq": "Depois de cada reunião"
+ },
+ "juros": {
+  "sigla": "Juros",
+  "nome": "Decisão de juros do banco central",
+  "oque": "O banco central define a taxa básica de juros do país.",
+  "importa": "Juros mais altos esfriam a economia e fortalecem a moeda. Surpresas mexem com câmbio e bolsa.",
+  "quem": "Banco central de cada país",
+  "freq": "Em geral 8 reuniões por ano"
+ },
+ "pnad": {
+  "sigla": "PNAD",
+  "nome": "PNAD Contínua: taxa de desemprego",
+  "oque": "Pesquisa do IBGE nos domicílios que mede emprego, desemprego e renda no Brasil.",
+  "importa": "Desemprego baixo e renda subindo pressionam a inflação de serviços.",
+  "quem": "IBGE",
+  "freq": "Mensal (trimestre móvel)"
+ },
+ "jobless": {
+  "sigla": "Jobless Claims",
+  "nome": "Pedidos de seguro-desemprego (EUA)",
+  "oque": "Quantas pessoas pediram seguro-desemprego pela primeira vez na semana.",
+  "importa": "É o dado mais rápido do mercado de trabalho americano. Alta forte acende alerta de desaceleração.",
+  "quem": "Departamento do Trabalho dos EUA",
+  "freq": "Toda quinta"
+ },
+ "phillyfed": {
+  "sigla": "Philly Fed",
+  "nome": "Índice de atividade do Fed da Filadélfia",
+  "oque": "Pesquisa com indústrias da região da Filadélfia sobre o ritmo dos negócios.",
+  "importa": "Antecipa a direção da indústria americana.",
+  "quem": "Federal Reserve da Filadélfia",
+  "freq": "Mensal"
+ },
+ "ifo": {
+  "sigla": "Ifo",
+  "nome": "Clima de negócios Ifo (Alemanha)",
+  "oque": "Pesquisa com cerca de 9 mil empresas alemãs sobre a situação atual e as expectativas.",
+  "importa": "Um dos melhores termômetros da economia alemã e da zona do euro.",
+  "quem": "Instituto Ifo",
+  "freq": "Mensal"
+ },
+ "receita": {
+  "sigla": "Arrecadação",
+  "nome": "Arrecadação federal",
+  "oque": "Quanto o governo federal arrecadou em impostos no mês.",
+  "importa": "Ajuda a entender se as contas públicas vão fechar, o que pesa nos juros longos.",
+  "quem": "Receita Federal",
+  "freq": "Mensal"
+ },
+ "pce": {
+  "sigla": "PCE",
+  "nome": "Inflação PCE (EUA)",
+  "oque": "Índice de preços dos gastos de consumo. O núcleo tira alimentos e energia.",
+  "importa": "É a medida de inflação preferida do Fed para decidir os juros.",
+  "quem": "Bureau of Economic Analysis",
+  "freq": "Mensal"
+ },
+ "michigan": {
+  "sigla": "Michigan",
+  "nome": "Confiança do consumidor da Universidade de Michigan",
+  "oque": "Pesquisa com consumidores sobre a situação financeira e as expectativas, incluindo inflação esperada.",
+  "importa": "A expectativa de inflação dentro dessa pesquisa é muito acompanhada pelo Fed.",
+  "quem": "Universidade de Michigan",
+  "freq": "Mensal (prévia e final)"
+ },
+ "ipca15": {
+  "sigla": "IPCA-15",
+  "nome": "IPCA-15",
+  "oque": "Prévia da inflação oficial do Brasil, com preços coletados entre a metade de um mês e a metade do seguinte.",
+  "importa": "Antecipa o IPCA do mês. Surpresa para cima reforça juros altos por mais tempo.",
+  "quem": "IBGE",
+  "freq": "Mensal"
+ },
+ "copom": {
+  "sigla": "Copom",
+  "nome": "Decisão de juros do Copom (Selic)",
+  "oque": "O Comitê de Política Monetária do Banco Central define a taxa Selic, os juros básicos do Brasil.",
+  "importa": "Mexe com todos os juros do país, com o real e com a bolsa. O comunicado sai às 18h30 do segundo dia de reunião.",
+  "quem": "Banco Central do Brasil",
+  "freq": "8 reuniões por ano"
+ },
+ "ipca": {
+  "sigla": "IPCA",
+  "nome": "IPCA, a inflação oficial do Brasil",
+  "oque": "Índice de preços ao consumidor que mede a inflação oficial, usada na meta do Banco Central.",
+  "importa": "É o dado que mais pesa nas decisões do Copom. Surpresa para cima reforça juros altos por mais tempo.",
+  "quem": "IBGE",
+  "freq": "Mensal"
+ },
+ "pib": {
+  "sigla": "PIB",
+  "nome": "Produto Interno Bruto",
+  "oque": "Soma de tudo o que a economia produziu no trimestre.",
+  "importa": "Mostra se a economia está crescendo ou encolhendo. Mexe com bolsa, juros e projeções do Focus.",
+  "quem": "IBGE (no Brasil); órgão de estatística de cada país",
+  "freq": "Trimestral"
+ },
+ "inpc": {
+  "sigla": "INPC",
+  "nome": "Índice Nacional de Preços ao Consumidor",
+  "oque": "Inflação das famílias com renda de 1 a 5 salários mínimos.",
+  "importa": "Corrige o salário mínimo e benefícios do INSS, o que pesa nas contas do governo.",
+  "quem": "IBGE",
+  "freq": "Mensal"
+ },
+ "pmc": {
+  "sigla": "PMC",
+  "nome": "Pesquisa Mensal de Comércio",
+  "oque": "Mede o volume de vendas do varejo brasileiro.",
+  "importa": "Mostra a força do consumo das famílias, que puxa o PIB e a inflação.",
+  "quem": "IBGE",
+  "freq": "Mensal"
+ },
+ "pim": {
+  "sigla": "PIM",
+  "nome": "Pesquisa Industrial Mensal",
+  "oque": "Mede a produção da indústria brasileira.",
+  "importa": "Termômetro rápido da atividade e do efeito dos juros na economia.",
+  "quem": "IBGE",
+  "freq": "Mensal"
+ },
+ "payroll": {
+  "sigla": "Payroll",
+  "nome": "Payroll: vagas criadas nos EUA",
+  "oque": "Quantos empregos foram criados fora do setor agrícola no mês, nos Estados Unidos.",
+  "importa": "É um dos dados que mais mexem com o mercado no mundo. Emprego forte afasta corte de juros do Fed e fortalece o dólar.",
+  "quem": "Departamento do Trabalho dos EUA (BLS)",
+  "freq": "Mensal, na primeira sexta do mês"
+ }
+}
