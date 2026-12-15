@@ -246,6 +246,7 @@ button.toast{cursor:pointer}
 /* editor do boneco */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:40}
 .modal.on{display:grid}
+.est-ac .est-apagar{margin-left:auto;color:#F2777A!important;background:transparent!important;border:1px solid rgba(229,72,77,.4)!important}.est-ac .est-apagar:hover{background:rgba(229,72,77,.14)!important}
 #m-conf{z-index:60}.conf-c{background:var(--card,#141A24);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(360px,90vw);display:flex;flex-direction:column;gap:10px}.conf-c h3{margin:0;font-size:16px}.conf-c p{margin:0;color:var(--mut2);font-size:13px}.conf-c .conf-b{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.conf-c .apagar{background:#E5484D;color:#fff;border-color:#E5484D}
 .ed{background:var(--side);border:1px solid var(--line);border-radius:16px;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;display:grid;grid-template-columns:280px minmax(0,1fr)}
 .ed .pv{background:radial-gradient(ellipse at 50% 60%,#13213D,#07090D 75%);min-height:360px;border-radius:16px 0 0 16px;position:relative}
@@ -1097,7 +1098,7 @@ function mural(){
   $('mural-n').textContent = vis.filter(a => a.cor === 'urg').length || '';
   quadro3d(vis.filter(a => !a.pendente)); }
 let confAcao = null, confVolta = null;
-function perguntaApagar(texto, acao, volta){ confAcao = acao; confVolta = volta; $('conf-p').textContent = texto; $('m-conf').classList.add('on'); $('conf-nao').focus(); }
+function perguntaApagar(texto, acao, volta, titulo){ confAcao = acao; confVolta = volta; $('conf-t').textContent = titulo || 'Tem certeza que quer apagar o post-it?'; $('conf-p').textContent = texto; $('m-conf').classList.add('on'); $('conf-nao').focus(); }
 const fecharConf = () => { $('m-conf').classList.remove('on'); confAcao = null; if (confVolta && document.contains(confVolta)) confVolta.focus(); };
 $('conf-nao').onclick = fecharConf; $('m-conf').addEventListener('click', e => { if (e.target.id === 'm-conf') fecharConf(); });
 $('conf-sim').onclick = () => { const f = confAcao; fecharConf(); if (f) f(); };
@@ -1351,7 +1352,7 @@ function estudio(){ if (!$('est-quadro')) return;
         <b>${esc(p.tit)}</b><small>${esc(p.tipo)}</small>
         <div class="est-meta"><span class="av-m" style="background:${M[p.quem] ? M[p.quem].v.camisa : '#555'}">${M[p.quem] ? M[p.quem].ini : '?'}</span>${M[p.quem] ? esc(M[p.quem].nome.split(' ')[0]) : 'Sem responsável'} · mexido ${haQuanto(p.edit)}</div>
         <div class="est-meta">Sai ${ddmmE(p.sai)}${p.hora ? ' · ' + p.hora.slice(0, 5) : ''}</div>
-        <div class="est-ac"><button type="button" data-canva="${p.id}">${p.link ? 'Abrir no Canva' : 'Colar link do Canva'}</button>${st === 'producao' ? `<button type="button" data-mover="${p.id}" data-para="pronto">Pronto</button>` : `<button type="button" data-mover="${p.id}" data-para="publicado">Publicado</button><button type="button" data-mover="${p.id}" data-para="producao">Voltar</button>`}</div>
+        <div class="est-ac"><button type="button" data-canva="${p.id}">${p.link ? 'Abrir no Canva' : 'Colar link do Canva'}</button>${st === 'producao' ? `<button type="button" data-mover="${p.id}" data-para="pronto">Pronto</button>` : `<button type="button" data-mover="${p.id}" data-para="publicado">Publicado</button><button type="button" data-mover="${p.id}" data-para="producao">Voltar</button>`}<button type="button" class="est-apagar" data-apagar-post="${p.id}" aria-label="Apagar o post ${esc(p.tit)}">Apagar</button></div>
       </article>`).join('') || '<p class="est-vazio">Nada aqui.</p>'}</section>`; }).join('');
   $('n-est').textContent = ESTUDIO.filter(p => p.st === 'producao').length || ''; }
 const embedDe = u => { try { const x = new URL(u); if (!/canva\.com$/.test(x.hostname)) return null; const m = x.pathname.match(/^\/design\/([^/]+)\/([^/]+)/); return m ? `https://www.canva.com/design/${m[1]}/${m[2]}/view?embed` : null; } catch (_) { return null; } };
@@ -1375,6 +1376,10 @@ $('el-post').onchange = novoPost;
 $('abrir-est').onclick = abrirEstudio; $('est-x').onclick = fecharEstudio;
 $('est-filtro').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; estFiltro = b.dataset.f; $('est-filtro').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); estudio(); });
 $('est-quadro').addEventListener('click', async e => { const v = e.target.closest('[data-ver]'); if (v) return verPost(+v.dataset.ver);
+  const ap = e.target.closest('[data-apagar-post]'); if (ap) { const p = ESTUDIO.find(x => x.id === +ap.dataset.apagarPost); if (!p) return;
+    return perguntaApagar(`"${p.tit}" sai do estúdio e do Calendário de posts. O design no Canva não é apagado.`, async () => {
+      const {error} = await sb.from('posts').delete().eq('id', p.id); if (error) return toast('Não deu para apagar', 'Confira a internet e tente de novo.');
+      ESTUDIO = ESTUDIO.filter(x => x !== p); estudio(); telaEstudio(); atualizar(); toast('Post apagado', 'Ele saiu do estúdio e do Calendário.'); }, ap, 'Tem certeza que quer apagar este post?'); }
   const c = e.target.closest('[data-canva]'); if (c) return abrirNoCanva(ESTUDIO.find(x => x.id === +c.dataset.canva));
   const m = e.target.closest('[data-mover]'); if (!m) return; const p = ESTUDIO.find(x => x.id === +m.dataset.mover), para = m.dataset.para;
   const mud = para === 'publicado' ? {situacao:'publicado', editando_por:null} : {etapa:para};
