@@ -71,7 +71,7 @@ if not any(c["dia"] > HOJE.isoformat() for c in (json.loads((PASTA / "copom.json
 # ---------- Forex Factory (mundo) ----------
 CHAVES = [(r"Non-Farm", "payroll"), (r"PPI", "ppi"), (r"CPI|Inflation", "cpi"), (r"PCE", "pce"), (r"Retail Sales", "varejo"), (r"PMI", "pmi"), (r"Unemployment Rate", "desemprego"), (r"Unemployment Claims|Jobless", "jobless"),
           (r"Federal Funds|FOMC Statement", "fomc"), (r"FOMC Press", "coletiva"), (r"Rate Decision|Cash Rate|Bank Rate|Policy Rate|Main Refinancing", "juros"), (r"Industrial Production", "prodind"),
-          (r"Trade Balance", "balanca"), (r"Housing Starts", "housing"), (r"Crude Oil", "petroleo"), (r"ZEW", "zew"), (r"Ifo", "ifo"), (r"Philly Fed", "phillyfed"), (r"UoM|Michigan", "michigan"), (r"Speaks", "fedspeech")]
+          (r"Trade Balance", "balanca"), (r"Housing Starts", "housing"), (r"Crude Oil", "petroleo"), (r"ZEW", "zew"), (r"Ifo", "ifo"), (r"Philly Fed", "phillyfed"), (r"UoM", "michigan"), (r"Speaks", "fedspeech")]
 def chave(t): return next((k for padrao, k in CHAVES if re.search(padrao, t)), "outro")
 TRAD = [("Median CPI", "Inflação ao consumidor, mediana"), ("Trimmed CPI", "Inflação ao consumidor, aparada"), ("Core PPI", "Inflação ao produtor, núcleo"),
         ("Average Earnings Index", "Salário médio"), ("Claimant Count Change", "Novos pedidos de auxílio-desemprego"), ("Non-Farm Employment Change", "Payroll (vagas criadas fora do campo)"), ("Unemployment Claims", "Pedidos de seguro-desemprego"), ("Unemployment Rate", "Taxa de desemprego"),
@@ -82,14 +82,14 @@ TRAD = [("Median CPI", "Inflação ao consumidor, mediana"), ("Trimmed CPI", "In
         ("Trade Balance", "Balança comercial"), ("Industrial Production", "Produção industrial"), ("Manufacturing PMI", "PMI industrial"), ("Services PMI", "PMI de serviços"),
         ("ISM Manufacturing PMI", "PMI industrial ISM"), ("ISM Services PMI", "PMI de serviços ISM"), ("German ZEW Economic Sentiment", "Sentimento econômico ZEW (Alemanha)"),
         ("German Ifo Business Climate", "Clima de negócios Ifo (Alemanha)"), ("Crude Oil Inventories", "Estoques de petróleo (EIA)"), ("Building Permits", "Licenças de construção"),
-        ("Housing Starts", "Casas iniciadas"), ("Consumer Sentiment", "Confiança do consumidor Michigan"), ("Philly Fed Manufacturing Index", "Atividade do Fed da Filadélfia"),
+        ("Housing Starts", "Casas iniciadas"), ("UoM Consumer Sentiment", "Confiança do consumidor Michigan"), ("Consumer Sentiment", "Confiança do consumidor"), ("Consumer Confidence", "Confiança do consumidor"), ("WPI", "Inflação no atacado"), ("HMRC Payrolls Change", "Vagas com carteira (HMRC)"), ("Philly Fed Manufacturing Index", "Atividade do Fed da Filadélfia"),
         ("Bank Holiday", "Feriado bancário"), ("Speaks", "discursa")]
 def traduz(t):
     for en, pt in TRAD:
         if en in t: return t.replace(en, pt).replace(" m/m", " (m/m)").replace(" y/y", " (a/a)").replace(" q/q", " (t/t)").replace("Prelim ", "").replace("Final ", "").replace("Flash ", "").replace("German ", "")
     return t
 PAISES = {"USD": "EUA", "EUR": "EUR", "GBP": "RU", "JPY": "JAP", "CNY": "CHN", "CAD": "CAN", "AUD": "AUS", "CHF": "SUI", "NZD": "NZ"}
-ALEMANHA = ("German", "Ifo", "ZEW")   # o feed põe a Alemanha dentro do euro
+ALEMANHA = ("German",)   # o feed põe a Alemanha dentro do euro
 try:
     for it in baixar("https://nfs.faireconomy.media/ff_calendar_thisweek.json"):
         if it.get("country") not in PAISES or it.get("impact") not in ("High", "Medium", "Low"): continue

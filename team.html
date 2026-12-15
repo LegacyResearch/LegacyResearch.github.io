@@ -8,6 +8,8 @@
 <meta name="claude:search" content="Área interna com login de uma equipe de research, no estilo de um painel com menu lateral: início com os integrantes e suas funções, registro das teses do pregão, montagem da análise operacional em páginas, andamento das teses com placar e calibração, e perfil com foto. Visual escuro e discreto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="team-inicio.css">
+<script src="icones.js"></script>
 <style>
 /* VOICE: ferramenta interna, discreta e direta. IDEA: o painel de um serviço, com menu lateral e conta no topo, como o do Supabase.
    PICTURE: os próprios quadros de trabalho (integrantes, teses, páginas da análise, placar). COLOUR and TYPE: as do site (preto, azul Legacy;
@@ -82,7 +84,7 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;background:rgba(11,13,16,.94);backdrop-filter:blur(8px);z-index:20}
 .bar h2{font-size:17px;font-family:Inter;font-weight:600;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .menu{display:none;min-height:40px;padding:0 10px}
-.conta{margin-left:auto;position:relative}
+.conta{position:relative}
 .conta>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:999px;padding:3px}
 .conta>button:focus-visible{outline:2px solid var(--az)}
 .conta .nm{font-size:13.5px;color:var(--mut)}
@@ -117,6 +119,10 @@ button:disabled{opacity:.45;cursor:default}
 <a class="it" href="#op-teses" data-v="op-teses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Teses do pregão<span class="n hide" id="n-teses"></span></a>
 <a class="it" href="#op-analise" data-v="op-analise"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Análise do pregão</a>
 <a class="it" href="#op-placar" data-v="op-placar"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg>Placar diário</a>
+<div class="grupo">Mercado</div>
+<a class="it" href="#indicadores" data-v="indicadores"><svg viewBox="0 0 24 24"><path d="M3 7l5 5 4-3 4 5 5-3"/><path d="M3 20h18"/></svg>Indicadores econômicos</a>
+<div class="grupo">Organização</div>
+<a class="it" href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M4 10h16M8 4v4M16 4v4"/></svg>Calendário de posts</a>
 <div class="grupo">Conta</div>
 <a class="it" href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Meu perfil</a>
 <div class="pe">Ver o site: <a href="analise.html">Análise diária</a> · <a href="teses.html">Teses do Mês</a></div>
@@ -126,6 +132,7 @@ button:disabled{opacity:.45;cursor:default}
 <header class="bar">
 <button class="menu" id="abrir-menu" aria-label="Abrir menu">☰</button>
 <h2 id="bar-tit">Início</h2>
+<button class="sala-b" type="button" id="sala-pilula" aria-label="Abrir a Sala da Legacy"><span class="ao"></span>Sala<span class="rost"></span></button>
 <div class="conta"><button id="conta-bt" aria-haspopup="true" aria-expanded="false"><span class="nm" id="conta-nm"></span><span id="conta-av"></span></button>
 <div class="drop hide" id="drop" role="menu"><div class="who"><b id="drop-nm"></b><span class="muted" id="drop-em"></span></div>
 <button role="menuitem" data-ir="perfil">Meu perfil e foto</button><button role="menuitem" data-ir="senha">Trocar senha</button><button role="menuitem" id="sair">Sair</button></div></div>
@@ -148,12 +155,67 @@ button:disabled{opacity:.45;cursor:default}
 @media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="p-inicio" class="hide">
-<div class="cab"><div><h1 id="ola">Olá</h1><p id="hoje-txt"></p></div></div>
-<div class="stats" id="ini-stats"></div>
-<a href="#teses" class="card" id="ini-mes" style="display:block;text-decoration:none;color:inherit;margin:-14px 0 28px"></a>
+<div class="cab"><div><h1 id="ola">Olá</h1><p id="hoje-txt"></p></div>
+  <div class="ed-ini"><button type="button" class="b-ini" id="ini-editar">Organizar Início</button>
+    <span class="ini-on"><button type="button" class="b-ini" id="ini-add">+ Widget</button><button type="button" class="b-ini" id="ini-padrao">Voltar ao padrão</button><button type="button" class="b-ini azul" id="ini-pronto">Pronto</button></span></div></div>
+<div class="stats hide" id="ini-stats"></div>
+<a href="#teses" class="card hide" id="ini-mes"></a>
+<div class="atalhos" style="margin-bottom:34px">
+  <a class="at cam-c" href="sala.html" id="cam-link" data-w="cam" aria-label="Abrir a Sala da Legacy">
+    <iframe src="about:blank" title="Sua câmera na Sala da Legacy: o seu boneco na mesa" tabindex="-1"></iframe>
+    <span class="tv" aria-hidden="true"></span>
+    <span class="aovivo"><i></i>SUA CÂMERA</span>
+    <span class="rod"><b>Você na Sala da Legacy</b><span id="cam-rod">Câmera do seu monitor · abrir ↗</span></span>
+  </a>
+  <a class="at" href="#teses" id="at-teses" data-w="teses"><b>Teses do Mês</b><span id="w-teses-l"><span class="lin"><span>Carregando…</span><em></em></span></span><span class="ir">Abrir as teses →</span></a>
+  <a class="at" href="#op-teses" id="at-op" data-w="op"><b>Análise operacional diária</b><span id="w-op-l"></span><span class="ir">Abrir a análise operacional →</span></a>
+  <section class="at w-agenda" data-w="agenda" aria-label="Widget indicadores de hoje">
+    <span class="w-tit">INDICADORES DE HOJE<em id="ag-dia"></em><button type="button" class="ag-f" id="ag-filtro" aria-label="Escolher quais indicadores aparecem" title="Escolher o que aparece"><i data-ico="ajuste"></i></button></span>
+    <ul class="ag-l" id="ag-l"><li class="ag-vazio">Carregando a agenda…</li></ul>
+    <span class="ag-pe" id="ag-pe"></span>
+  </section>
+  <a class="at" href="#calendario" id="at-posts" data-w="posts"><b>Posts</b><span id="at-posts-l"></span><span class="ir">Abrir o calendário →</span></a>
+  <section class="at w-sala" data-w="sala" aria-label="Widget quem está no site"><span class="w-tit">NA SALA AGORA</span><span class="w-lista" id="w-sala-l"></span></section>
+  <section class="at w-placar" id="w-placar" data-w="placar" aria-label="Widget placar do mês"><span class="w-tit">PLACAR</span><span class="w-num">–</span><span class="w-sub"></span><span class="w-barras"></span></section>
+  <section class="at w-ibov" id="w-ibov" data-w="ibov" aria-label="Widget Ibovespa"><span class="w-tit">IBOVESPA · ÚLTIMO FECHAMENTO</span><span class="w-num">–</span><span class="w-sub"></span>
+    <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="" fill="none" stroke="#3D7BFF" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></section>
+  <section class="at w-mural" data-w="mural" aria-label="Widget mural"><span class="w-tit">MURAL</span><span class="w-lista" id="w-mural-l"></span></section>
+</div>
+<div class="galeria" id="galeria" hidden role="dialog" aria-label="Adicionar widget"><div class="gal-c"><header><b>Adicionar widget</b><button type="button" class="b-ini" id="gal-x">Fechar</button></header><div class="gal-l" id="gal-l"></div></div></div>
 <div class="cab"><div><h1 style="font-size:21px">Integrantes</h1><p>Quem tem acesso ao team e a função de cada um. Para mudar a sua, vá em Meu perfil.</p></div></div>
 <div class="membros" id="membros"></div>
 <p class="muted small" style="margin-top:18px">Para dar acesso a alguém: no Supabase, Authentication › Users › Add user › Send invitation. A pessoa aparece aqui como "convite pendente" até entrar pela primeira vez.</p>
+</section>
+
+<section id="p-ind" class="hide">
+<div class="cab"><div><h1>Indicadores econômicos</h1><p>Agenda de todos os países com a expectativa do mercado. Clique na sigla para ver o que o indicador significa.</p></div>
+  <div class="ind-ab" role="tablist" aria-label="Período"><button type="button" role="tab" data-p="ontem">Ontem</button><button type="button" role="tab" data-p="hoje" aria-selected="true">Hoje</button><button type="button" role="tab" data-p="amanha">Amanhã</button><button type="button" role="tab" data-p="semana">Esta semana</button></div></div>
+<div class="ind-fil">
+  <div class="ind-pa chp" id="ind-pa" role="group" aria-label="Países"></div>
+  <div class="ind-imp" role="group" aria-label="Importância"><span>Importância</span><button type="button" data-imp="1">Todas</button><button type="button" data-imp="2">Média e alta</button><button type="button" data-imp="3">Só alta</button></div>
+  <label class="ind-ck"><input type="checkbox" id="ind-saiu" style="width:auto;min-height:0"> Esconder os que já saíram</label>
+</div>
+<div class="ind-corpo">
+  <div class="ind-tab-w"><table class="ind-tab"><thead><tr><th>Hora</th><th>País</th><th>Indicador</th><th>Imp.</th><th class="num">Atual</th><th class="num">Projeção</th><th class="num">Anterior</th></tr></thead><tbody id="ind-l"></tbody></table></div>
+  <aside class="ind-det" id="ind-det" aria-live="polite"></aside>
+</div>
+<p class="ind-pe" id="ind-pe"></p>
+</section>
+
+<section id="p-cal" class="hide">
+<div class="cab"><div><h1>Calendário de posts</h1><p>O que vai sair, quem faz e em que pé está. O quadrado Posts do Início puxa daqui.</p></div>
+  <div class="cal-nav"><button type="button" class="b-ini" id="cal-ant" aria-label="Mês anterior">◀</button><b id="cal-mes"></b><button type="button" class="b-ini" id="cal-prox" aria-label="Próximo mês">▶</button><button type="button" class="b-ini azul" id="cal-novo">+ Novo post</button></div></div>
+<div class="cal-leg"><span><i class="st-agendado"></i>Agendado</span><span><i class="st-producao"></i>Em produção</span><span><i class="st-publicado"></i>Publicado</span></div>
+<div class="cal" id="cal" role="grid" aria-label="Dias do mês"></div>
+<div class="galeria" id="cal-form" hidden role="dialog" aria-label="Post do calendário"><form class="gal-c cal-f" id="cal-f">
+  <header><b id="cal-f-tit">Novo post</b><button type="button" class="b-ini" id="cal-f-x">Fechar</button></header>
+  <label>Título<input name="t" required maxlength="100" placeholder="Ex.: Leitura da semana (Focus)"></label>
+  <div class="cal-f2"><label>Dia<input name="d" type="date" required></label><label>Hora<input name="h" type="time"></label></div>
+  <div class="cal-f2"><label>Tipo<select name="tipo"><option>Leitura da semana</option><option>Tese do Mês</option><option>Análise do pregão</option><option>Placar</option><option>Outro</option></select></label>
+    <label>Situação<select name="st"><option value="producao">Em produção</option><option value="agendado">Agendado</option><option value="publicado">Publicado</option></select></label></div>
+  <div class="cal-f2"><label>Quem faz<select name="quem"></select></label><label>Onde sai<select name="rede"><option>Instagram</option><option>LinkedIn</option><option>Instagram e LinkedIn</option><option>Site</option></select></label></div>
+  <div class="wg-acoes"><button type="button" id="cal-f-apagar" class="apagar">Apagar</button><span></span><button type="submit" class="azul">Salvar</button></div>
+</form></div>
 </section>
 
 <style>
@@ -333,6 +395,9 @@ button:disabled{opacity:.45;cursor:default}
 
 </main></div></div>
 
+<div class="glos" id="glos" hidden role="dialog" aria-label="O que significa"></div>
+<div class="fpop" id="fpop" hidden role="dialog" aria-label="Escolher indicadores"></div>
+<div class="boas" id="boas-vindas" hidden role="dialog" aria-modal="true" aria-label="Monte o seu personagem"><iframe title="Monte o seu personagem"></iframe></div>
 <script src="vendor/supabase-js-2.120.0.js"></script>
 <script>
 {
@@ -368,8 +433,8 @@ const hashIni = new URLSearchParams(location.hash.slice(1));
 const tipoLink = hashIni.get('type'), erroLink = hashIni.get('error_description');
 const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'implicit'}});
 let USER = null, ME = null, PERFIS = [], recuperando = tipoLink === 'invite' || tipoLink === 'recovery';
-const SEC = {inicio:'p-inicio', teses:'p-mes', 'op-teses':'p-teses', 'op-analise':'p-analise', 'op-placar':'p-andamento', perfil:'p-perfil'}, VIEWS = Object.keys(SEC);
-const TIT = {inicio:'Início', teses:'Teses do Mês', 'op-teses':'Análise operacional · Teses do pregão', 'op-analise':'Análise operacional · Análise do pregão', 'op-placar':'Análise operacional · Placar diário', perfil:'Meu perfil'};
+const SEC = {inicio:'p-inicio', teses:'p-mes', 'op-teses':'p-teses', 'op-analise':'p-analise', 'op-placar':'p-andamento', indicadores:'p-ind', calendario:'p-cal', perfil:'p-perfil'}, VIEWS = Object.keys(SEC);
+const TIT = {inicio:'Início', teses:'Teses do Mês', 'op-teses':'Análise operacional · Teses do pregão', 'op-analise':'Análise operacional · Análise do pregão', 'op-placar':'Análise operacional · Placar diário', indicadores:'Indicadores econômicos', calendario:'Calendário de posts', perfil:'Meu perfil'};
 
 function tela(v){ for (const x of ['v-load','v-login','v-senha','v-app']) $(x).classList.toggle('hide', x !== v); }
 async function iniciar(){
@@ -398,7 +463,9 @@ function rota(){ if (!USER || recuperando) return; let v = location.hash.slice(1
   for (const x of VIEWS) $(SEC[x]).classList.toggle('hide', x !== v);
   for (const a of document.querySelectorAll('.side a.it')) a.classList.toggle('on', a.dataset.v === v);
   $('bar-tit').textContent = TIT[v]; $('v-app').classList.remove('aberto'); fecharDrop();
-  ({inicio:verInicio, teses:verTesesMes, 'op-teses':() => { if (!$('t-dia').value) $('t-dia').value = proximoAberto(); carregarTeses(); }, 'op-analise':() => { if (!$('a-dia').value) $('a-dia').value = ultimoPregao(); carregarAnalise(); }, 'op-placar':verAndamento, perfil:verPerfil})[v]();
+  ({inicio:verInicio, teses:verTesesMes, 'op-teses':() => { if (!$('t-dia').value) $('t-dia').value = proximoAberto(); carregarTeses(); }, 'op-analise':() => { if (!$('a-dia').value) $('a-dia').value = ultimoPregao(); carregarAnalise(); }, 'op-placar':verAndamento, indicadores:() => window.INICIO && INICIO.indicadores(), calendario:() => window.INICIO && INICIO.calendario(), perfil:verPerfil})[v]();
+  window.__abaTeam = TIT[v].replace('Análise operacional · ', ''); if (window.INICIO) INICIO.aba(window.__abaTeam);
+  if (!window.INICIO && (v === 'indicadores' || v === 'calendario')) window.__abrirDepois = v;
   window.scrollTo(0, 0); }
 addEventListener('hashchange', rota);
 $('abrir-menu').addEventListener('click', () => $('v-app').classList.add('aberto'));
@@ -446,6 +513,8 @@ async function verInicio(){
   $('membros').innerHTML = PERFIS.map(p => { const n = T.filter(t => t.criado_por === p.id && t.dia.startsWith(mes)).length, eu = p.id === USER.id;
     const st = p.ultimo_acesso ? '<span class="tag v">ativo</span>' : '<span class="tag p">convite pendente</span>';
     return `<div class="mb ${eu ? 'eu' : ''}">${av(p, 52)}<div><b>${esc(p.nome || p.email)}${eu ? ' <span class="muted small">(você)</span>' : ''}</b><div class="fn">${esc(p.funcao || 'Função não definida')}</div><div class="sub">${n} ${n === 1 ? 'tese' : 'teses'} no mês</div>${st}</div></div>`; }).join('') || '<div class="vazio">Ninguém ainda.</div>';
+  window.__inicioDados = {T, an, ult, prox, hoje, nProx, okMes, doMes:doMes.slice().sort((a, b) => a.dia < b.dia ? -1 : 1)};
+  if (window.INICIO) INICIO.montar(window.__inicioDados);   // se o arquivo dos widgets ainda não carregou, ele mesmo chama quando chegar
 }
 
 // ---------- Teses do dia ----------
@@ -777,8 +846,12 @@ $('pf-arq').addEventListener('change', async e => { const f = e.target.files[0];
   const r = await sb.from('perfis').update({foto_url:url}).eq('id', USER.id); if (r.error) return msg('m-perfil', 'Não deu para salvar: ' + r.error.message, 'err');
   await carregarPerfis(); verPerfil(); msg('m-perfil', 'Foto atualizada.', 'ok'); });
 
+// o Início com widgets (team-inicio.js) usa estas peças do team
+window.TEAM = {sb, esc, brt, util, dTxt, pct, cor, av, perfil, carregarPerfis, proximoAberto, ultimoPregao, TESES_MES, EM_ESTUDO, dadosTese, veredito,
+  get ME(){ return ME; }, get PERFIS(){ return PERFIS; }, get USER(){ return USER; }};
 iniciar();
 }
 </script>
+<script src="team-inicio.js"></script>
 </body>
 </html>
