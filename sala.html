@@ -1210,7 +1210,8 @@ const sentarJa = desde => { EU.desde = desde || Date.now(); EU.online = true; EU
 const entrarPelaPorta = () => { entrar(EU); const fim = EU.aoChegar; EU.aoChegar = () => { fim && fim(); marcaChegada(); }; };
 function decidirChegada(st){ if (typeof decidindo === 'undefined' || !decidindo) return; decidindo = false;
   const noTeam = ((st && st[EUID]) || []).filter(m => m.aba !== 'Sala da Legacy');   // o team aberto em outra aba já te pôs na mesa
-  if (noTeam.length) sentarJa(Math.min(...noTeam.map(m => m.desde || Date.now()))); else entrarPelaPorta(); retrack(); }
+  // ainda chegando pela câmera do Início: aqui também anda até a mesa (a cadeira fica vazia até ele sentar)
+  if (noTeam.length && !noTeam.some(m => m.chegando)) sentarJa(Math.min(...noTeam.map(m => m.desde || Date.now()))); else entrarPelaPorta(); retrack(); }
 if (typeof decidindo !== 'undefined') setTimeout(() => decidirChegada(null), 2500);   // sem resposta do canal: entra pela porta
 for (const id in M) notasMonitor(id);
 if ($('wc-nome')) $('wc-nome').textContent = EU.nome.split(' ')[0];
