@@ -101,6 +101,37 @@ select:focus,input:focus{outline:2px solid var(--az);border-color:transparent}
 .aj-topo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .aj-topo h2{font-size:18px;white-space:nowrap}.aj-topo input{max-width:260px;margin-left:auto}
 .x{all:unset;cursor:pointer;font-size:24px;line-height:1;color:var(--mut);padding:0 6px}.x:focus-visible{outline:2px solid #fff}
+ .est-jan{width:min(1180px,calc(100% - 24px));height:min(760px,calc(100% - 24px))}
+.est-sub{color:var(--mut);font-size:13px;white-space:nowrap}
+.est-f{display:flex;gap:4px;margin-left:auto}.est-f button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.est-f button[aria-pressed="true"]{background:#13213D;border-color:#3D7BFF;color:var(--tx)}.est-f button:focus-visible{outline:2px solid #fff}
+.est-quadro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 16px;overflow:auto}
+.est-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));align-content:start;gap:10px;min-width:0}.est-col>h3,.est-col>.est-vazio{grid-column:1/-1}
+.est-col h3{display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:0}
+.est-col h3 i{width:9px;height:9px;border-radius:50%}.est-col h3 span{margin-left:auto;font-size:11.5px;color:var(--mut2)}
+.est-card{background:var(--card,#141A24);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.est-card.vivo{border-color:rgba(229,72,77,.55)}
+.est-card b{font-size:13.5px;line-height:1.3}.est-card small{color:var(--mut);font-size:12px}
+.est-capa{all:unset;cursor:zoom-in;position:relative;border-radius:8px;overflow:hidden;display:block}.est-capa:focus-visible{outline:2px solid #fff}
+.est-capa img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.est-capa span{position:absolute;right:6px;top:6px;font-size:10.5px;font-weight:700;background:rgba(7,9,13,.8);padding:2px 7px;border-radius:999px}
+.est-capa em{position:absolute;left:6px;top:6px;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#E5484D;padding:2px 7px;border-radius:999px}
+.est-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.av-m{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:700;color:#fff;flex:none}
+.est-ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.est-ac button{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--tx)}
+.est-ac button:first-child{background:#13213D;color:#9DBBFF}.est-ac button:hover{filter:brightness(1.25)}.est-ac button:focus-visible{outline:2px solid #fff}
+.est-vazio{color:var(--mut2);font-size:12.5px;margin:4px 2px}
+.est-ver{position:absolute;inset:0;background:rgba(7,9,13,.82);display:grid;place-items:center;z-index:3}.est-ver[hidden]{display:none}
+.ev-c{position:relative;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:18px;max-width:calc(100% - 32px);max-height:calc(100% - 32px)}
+.ev-c img{height:min(560px,70vh);aspect-ratio:4/5;border-radius:10px}
+.ev-lado{display:flex;flex-direction:column;gap:10px;width:240px}.ev-lado h3{margin:0;font-size:17px;line-height:1.3}.ev-lado p{margin:0;color:var(--mut);font-size:13px}
+.ev-nav{display:flex;gap:6px}.ev-x{position:absolute;right:10px;top:10px}
+.el-c{flex-direction:column;gap:10px;width:min(460px,100%)}.el-c h3{margin:0}.el-c p{margin:0;color:var(--mut);font-size:13px}
+.el-c label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mut)}.el-2{display:flex;gap:10px}.el-2 label{flex:1}
+.el-c input,.el-c select{background:var(--card,#141A24);border:1px solid var(--line);border-radius:8px;color:var(--tx);font:inherit;font-size:14px;padding:8px 10px;color-scheme:dark}
+.el-erro{color:#F2A1A1!important;min-height:1em}
+@media (max-width:700px){.est-quadro{grid-template-columns:1fr}.est-sub{display:none}}
+.ev-c iframe{height:min(560px,70vh);aspect-ratio:4/5;border:0;border-radius:10px;background:#0B0D10}.ev-dica{font-size:12px!important;color:var(--mut2)!important}
 .aj-corpo{display:grid;grid-template-columns:200px minmax(0,1fr);flex:1;min-height:0}
 .aj-corpo .pastas{display:flex;flex-direction:column;gap:2px;padding:10px;border-right:1px solid var(--line);flex-wrap:nowrap}
 .aj-corpo .pastas button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--mut)}
@@ -259,6 +290,7 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
     <a id="voltar-team" href="index.html" hidden style="color:#9DBBFF;font-size:13px;text-decoration:none;margin-right:4px">← team</a><h1><i></i>Sala da Legacy</h1><span class="n" id="contagem"></span>
     <div class="dir">
       <div class="vj"><button class="btn sec" type="button" id="volto" aria-expanded="false"><i data-ico="cafe"></i> Volto já</button><div class="vj-menu" id="vj-menu" hidden></div></div>
+      <button class="btn arqb" type="button" id="abrir-est"><i data-ico="pincel"></i> Estúdio <span id="n-est"></span></button>
       <button class="btn arqb" type="button" id="abrir-arq"><i data-ico="pasta"></i> Arquivos <span id="n-arq"></span></button>
       <button class="btn sec" type="button" id="som" aria-pressed="true" title="Som das notificações"><i data-ico="sino"></i> Som</button>
       <button class="btn" type="button" id="instalar" style="display:none" title="Instala a sala como um aplicativo, com janela e ícone próprios">Instalar como app</button><button class="btn sec" type="button" id="personalizar">Meu boneco</button>
@@ -319,6 +351,27 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
     <div class="aj-topo"><h2><i data-ico="pastas"></i> Arquivos do time</h2><input id="busca" placeholder="Buscar arquivo" aria-label="Buscar arquivo"><label class="btn" for="up">⬆ Enviar arquivo</label><input id="up" type="file" multiple hidden><button type="button" class="x" id="arq-x" aria-label="Fechar">×</button></div>
     <div class="aj-corpo"><nav class="pastas" id="pastas" aria-label="Pastas"></nav><div style="display:flex;flex-direction:column;min-height:0"><div class="lista-arq" id="lista-arq"></div></div></div>
     <div class="enviar" id="enviar" hidden></div>
+  </div>
+</div>
+<div class="modal" id="m-est" role="dialog" aria-modal="true" aria-label="Estúdio de posts">
+  <div class="arq-jan est-jan">
+    <div class="aj-topo"><h2><i data-ico="pincel"></i> Estúdio de posts</h2><span class="est-sub">Os posts do Calendário, com o design do Canva</span>
+      <div class="est-f" id="est-filtro" role="group" aria-label="Filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="meus" aria-pressed="false">Os meus</button></div>
+      <button class="btn pri" type="button" id="est-novo">+ Ligar design do Canva</button><button class="btn sec" type="button" id="est-x" aria-label="Fechar o estúdio">×</button></div>
+    <div class="est-quadro" id="est-quadro"></div>
+    <p class="arq-nota">Cada post do Calendário pode ter o link do Canva. "Editando agora" aparece por 30 minutos quando alguém abre o design pela sala.</p>
+    <div class="est-ver" id="est-ver" hidden role="dialog" aria-label="Ver post">
+      <div class="ev-c"><button type="button" class="btn sec ev-x" id="ev-x" aria-label="Fechar">×</button><img id="ev-img" alt=""><iframe id="ev-frame" hidden title="Design no Canva" allow="fullscreen" src="about:blank"></iframe>
+        <div class="ev-lado"><h3 id="ev-tit"></h3><p id="ev-info"></p><p class="ev-dica" id="ev-dica"></p>
+        <button type="button" class="btn pri" id="ev-canva">Abrir no Canva</button></div></div></div>
+    <div class="est-ver" id="est-ligar" hidden role="dialog" aria-label="Ligar design do Canva">
+      <div class="ev-c el-c"><button type="button" class="btn sec ev-x" id="el-x" aria-label="Fechar">×</button><h3>Ligar um design do Canva</h3>
+        <p>No Canva, clique em Compartilhar › Copiar link e cole aqui. Para ver o design dentro da sala, deixe "Qualquer pessoa com o link pode ver".</p>
+        <label>Link do Canva<input id="el-link" placeholder="https://www.canva.com/design/…"></label>
+        <label>Post do Calendário<select id="el-post"></select></label>
+        <div id="el-novo" style="display:none;flex-direction:column;gap:10px"><label>Nome do post<input id="el-tit" maxlength="100" placeholder="Ex.: Leitura da semana · Focus de 28/12"></label>
+          <div class="el-2"><label>Tipo<select id="el-tipo"><option>Leitura da semana</option><option>Tese do Mês</option><option>Análise do pregão</option><option>Placar</option><option>Outro</option></select></label><label>Dia que sai<input id="el-dia" type="date"></label></div></div>
+        <p class="el-erro" id="el-erro" role="alert"></p><button type="button" class="btn pri" id="el-ok">Ligar ao estúdio</button></div></div>
   </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Personalizar meu boneco">
@@ -806,7 +859,7 @@ function anima(){
   for (const id in M) { const p = M[id]; if (!p.online) { p.el.style.display = 'none'; continue; }
     v3.set(p.x, p.sentado ? 2.05 : 2.35, p.z).project(cam);
     p.el.style.display = ''; p.el.style.left = ((v3.x + 1) / 2 * w) + 'px'; p.el.style.top = ((1 - v3.y) / 2 * h) + 'px';
-    if (p.online) { const min = Math.max(1, Math.round((Date.now() - p.desde) / 60000)); const at = p.el.querySelector('.at'), txt = p.volta ? `${ic('cafe')} volto em ${faltam(p.volta)} min` : p.lugar === 'reuniao' ? (CH.on && CH.dentro.has(p.id) ? `${ic('som')} em reunião com áudio` : `${ic('reuniao')} em reunião`) : p.lugar === 'mesa' ? `${ic(ICO_ABA(ONDE[p.id] || 'Sala'))} ${esc(ONDE[p.id] || 'Sala')} · ${min} min` : '';
+    if (p.online) { const min = Math.max(1, Math.round((Date.now() - p.desde) / 60000)); const at = p.el.querySelector('.at'), txt = p.volta ? `${ic('cafe')} volto em ${faltam(p.volta)} min` : p.lugar === 'reuniao' ? (CH.on && CH.dentro.has(p.id) ? `${ic('som')} em reunião com áudio` : `${ic('reuniao')} em reunião`) : editandoDe(p.id) ? `${ic('pincel')} Canva · ${esc(editandoDe(p.id).tit.slice(0, 26))}` : p.lugar === 'mesa' ? `${ic(ICO_ABA(ONDE[p.id] || 'Sala'))} ${esc(ONDE[p.id] || 'Sala')} · ${min} min` : '';
       if (at.dataset.t !== txt) { at.innerHTML = txt; at.dataset.t = txt; }
       p.anel.material.opacity = calmo ? .45 : .3 + .25 * Math.sin(relogio.elapsedTime * 2.4 + p.fase * .1); p.anel.material.color.set(p.status === 'reuniao' ? 0x3D7BFF : 0x2FBF71); }
     p.el.classList.toggle('dig', p.sentado && p.lugar === 'mesa' && performance.now() < (p.digAte || 0)); p.el.querySelector('.nm i').style.background = STATUS[p.status][1]; }
@@ -825,11 +878,12 @@ addEventListener('pointerup', e => { const a = arr; arr = null; if (!a || a.mov 
   const r = ren.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mouse, cam); const hits = ray.intersectObjects(S.children, true).filter(h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !(h.object.material && h.object.material.blending === T.AdditiveBlending); });
   const h0 = hits[0]; if (h0 && h0.object.userData.corpo != null) { const c = CORPOS[h0.object.userData.corpo]; chutar(c, c.x - cam.position.x + (Math.random() - .5) * 6, c.z - cam.position.z + (Math.random() - .5) * 6, c.tipo === 'bola' ? 5 : c.tipo === 'pufe' ? 6 : 4.5); $('pop').hidden = true; return; }
-  const hit = h0 && (h0.object.userData.pessoa || h0.object.userData.mural || h0.object.userData.cadeira || h0.object.userData.arquivos) ? h0 : h0 ? {object:{userData:{chao:true}}, point:h0.point} : null;
+  const hit = h0 && (h0.object.userData.pessoa || h0.object.userData.mural || h0.object.userData.cadeira || h0.object.userData.arquivos || h0.object.userData.estudio) ? h0 : h0 ? {object:{userData:{chao:true}}, point:h0.point} : null;
   $('pop').hidden = true;
   if (!hit) return;
   if (hit.object.userData.mural) { muralAba = 'time'; mural(); $('postits').hidden = false; $('mural-t').setAttribute('aria-expanded', 'true'); $('postits').querySelector('button')?.focus(); return; }
   if (hit.object.userData.pessoa) { if (hit.object.userData.pessoa !== EUID) popPessoa(hit.object.userData.pessoa, e.clientX, e.clientY); return; }
+  if (hit.object.userData.estudio) { abrirEstudio(); EU.faz = 'andando'; rotaAte(EU, 4.5, 1.92, () => { EU.rot = Math.PI; EU.faz = 'no estúdio'; atualizar(); }); atualizar(); return; }
   if (hit.object.userData.arquivos) { abrirArquivos(); EU.faz = 'andando'; rotaAte(EU, 7.9, 1.5, () => { EU.rot = Math.PI; EU.faz = 'em pé'; atualizar(); }); atualizar(); return; }
   if (hit.object.userData.cadeira === EUID) { irMesa(EU); return; }
   const alvo = {x:hit.point.x, z:hit.point.z}; soltar(alvo, .4); soltar(alvo, .4); const x = alvo.x, z = alvo.z;
@@ -1232,6 +1286,104 @@ if (typeof decidindo !== 'undefined') setTimeout(() => decidirChegada(null), 250
 for (const id in M) notasMonitor(id);
 if ($('wc-nome')) $('wc-nome').textContent = EU.nome.split(' ')[0];
 if (EU.volta) $('volto').innerHTML = `${ic('cafe')} Volto às ${hm(EU.volta)}`;
+/* ---------------- estúdio de posts: os posts do Calendário com o link do Canva ---------------- */
+const EST_ST = {producao:['Em produção', '#E9A23B'], pronto:['Pronto', '#2FBF71']};
+const COR_TIPO = {'Leitura da semana':'#3D7BFF', 'Tese do Mês':'#E76624', 'Análise do pregão':'#00A888', 'Placar':'#2FBF71', 'Outro':'#9D7BFF'};
+const EDITANDO_MIN = 30;   // "editando agora" vale por 30 min depois de abrir no Canva pela sala
+let ESTUDIO = [];
+const deEst = r => ({id:r.id, tit:r.titulo, tipo:r.tipo, st:r.etapa === 'pronto' ? 'pronto' : 'producao', quem:r.quem, sai:r.dia, hora:r.hora, link:r.canva_url,
+  editor:r.editando_por && r.editando_em && Date.now() - new Date(r.editando_em) < EDITANDO_MIN * 60000 ? r.editando_por : null,
+  edit:+new Date(r.editando_em || r.criado_em), cor:COR_TIPO[r.tipo] || '#3D7BFF', situacao:r.situacao});
+async function carregarEstudio(){ const de = new Date(Date.now() - 45 * 86400000).toISOString().slice(0, 10);
+  const {data} = await sb.from('posts').select('*').gte('dia', de).neq('situacao', 'publicado').order('dia'); ESTUDIO = (data || []).map(deEst); estudio(); telaEstudio(); atualizar(); }
+const haQuanto = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`; };
+const ddmmE = d => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+const editandoDe = id => ESTUDIO.find(p => p.editor === id);
+// capa no estilo da Legacy, feita a partir do título (o Canva só entrega a capa real com a integração paga de desenvolvedor)
+function capaPost(p, w = 320, h = 400){ const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), k = w / 320;
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#0E1524'); gr.addColorStop(1, '#070A10'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = p.cor; g.globalAlpha = .18; g.beginPath(); g.arc(w * .85, h * .12, 110 * k, 0, 7); g.fill(); g.globalAlpha = 1;
+  g.fillStyle = p.cor; g.fillRect(22 * k, 26 * k, 34 * k, 5 * k);
+  g.fillStyle = '#8FA3C0'; g.font = `700 ${11 * k}px Inter`; g.fillText('LEGACY RESEARCH · ' + String(p.tipo).toUpperCase(), 22 * k, 52 * k);
+  g.fillStyle = '#F4F6F8'; g.font = `700 ${25 * k}px Inter`; const ws = String(p.tit).split(' '); let l = '', y = 110 * k, n = 0;
+  for (const wd of ws) { if (g.measureText(l + wd).width > w - 44 * k) { g.fillText(l, 22 * k, y); y += 31 * k; l = ''; if (++n > 5) break; } l += wd + ' '; } if (n <= 5) g.fillText(l, 22 * k, y);
+  g.fillStyle = '#B9C6DD'; g.font = `${13 * k}px Inter`; g.fillText(p.link ? 'No Canva · clique para ver' : 'Sem link do Canva ainda', 22 * k, h - 30 * k);
+  return c; }
+const capaCache = new Map(); const capaUrl = p => { const k = p.id + '|' + p.tit + '|' + p.tipo + '|' + !!p.link; if (!capaCache.has(k)) capaCache.set(k, capaPost(p).toDataURL()); return capaCache.get(k); };
+// telão no lounge
+const estTex = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 600; const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return {c, t}; })();
+function telaEstudio(){ const g = estTex.c.getContext('2d'); g.fillStyle = '#080B12'; g.fillRect(0, 0, 1024, 600);
+  g.fillStyle = '#8FA3C0'; g.font = '700 26px Inter'; g.fillText('ESTÚDIO DE POSTS', 34, 54); g.fillStyle = '#5D6B82'; g.font = '600 20px Inter'; g.fillText('CANVA · EM ANDAMENTO', 300, 54);
+  const ativos = ESTUDIO.slice().sort((a, b) => (a.sai > b.sai ? 1 : -1)).slice(0, 4);
+  if (!ativos.length) { g.fillStyle = '#5D6B82'; g.font = '22px Inter'; g.fillText('Nenhum post em andamento. Ligue um design do Canva no Estúdio.', 34, 300); }
+  ativos.forEach((p, i) => { const x = 34 + i * 246, y = 86; g.drawImage(capaPost(p, 224, 280), x, y);
+    g.fillStyle = EST_ST[p.st][1]; g.fillRect(x, y + 292, 224, 6);
+    g.fillStyle = '#F4F6F8'; g.font = '700 19px Inter'; g.fillText(EST_ST[p.st][0], x, y + 326);
+    g.fillStyle = '#8FA3C0'; g.font = '17px Inter'; g.fillText(`${M[p.quem] ? M[p.quem].nome.split(' ')[0] : 'sem dono'} · sai ${ddmmE(p.sai)}`, x, y + 352);
+    if (p.editor) { g.fillStyle = '#E5484D'; g.beginPath(); g.arc(x + 14, y + 18, 7, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 14px Inter'; g.fillText('EDITANDO AGORA', x + 28, y + 23); } });
+  estTex.t.needsUpdate = true; mexeu(); }
+{ const g = new T.Group(); g.position.set(4.5, 0, 1.2); S.add(g); const escuroT = mat('#0A0D12', {roughness:.4, metalness:.5});
+  const moldura = new T.Mesh(new T.BoxGeometry(2.42, 1.48, .08), escuroT); moldura.position.y = 1.62; moldura.castShadow = true; moldura.userData.estudio = true; g.add(moldura);
+  const tl = new T.Mesh(new T.PlaneGeometry(2.3, 1.35), new T.MeshBasicMaterial({map:estTex.t})); tl.position.set(0, 1.62, .045); tl.userData.estudio = true; g.add(tl);
+  for (const x of [-.7, .7]) { const pe = new T.Mesh(new T.BoxGeometry(.07, .9, .07), aco); pe.position.set(x, .45, 0); g.add(pe); }
+  const base = new T.Mesh(new T.BoxGeometry(1.8, .05, .5), escuroT); base.position.y = .025; g.add(base);
+  const fita = new T.Mesh(new T.PlaneGeometry(2.3, .03), neon); fita.position.set(0, .86, .05); g.add(fita);
+  OBST.push({x:4.5, z:1.2, hx:1.25, hz:.28}); }
+// janela do estúdio
+let estFiltro = 'todos', estVer = null;
+function estudio(){ if (!$('est-quadro')) return;
+  $('est-quadro').innerHTML = Object.keys(EST_ST).map(st => { let ps = ESTUDIO.filter(p => p.st === st && (estFiltro === 'todos' || p.quem === EUID));
+    return `<section class="est-col" aria-label="${EST_ST[st][0]}"><h3><i style="background:${EST_ST[st][1]}"></i>${EST_ST[st][0]}<span>${ps.length}</span></h3>${ps.map(p => `
+      <article class="est-card${p.editor ? ' vivo' : ''}"><button type="button" class="est-capa" data-ver="${p.id}" aria-label="Ver ${esc(p.tit)}"><img src="${capaUrl(p)}" alt="">${p.editor ? `<em>● ${esc(M[p.editor] ? M[p.editor].nome.split(' ')[0] : 'alguém')} editando</em>` : ''}</button>
+        <b>${esc(p.tit)}</b><small>${esc(p.tipo)}</small>
+        <div class="est-meta"><span class="av-m" style="background:${M[p.quem] ? M[p.quem].v.camisa : '#555'}">${M[p.quem] ? M[p.quem].ini : '?'}</span>${M[p.quem] ? esc(M[p.quem].nome.split(' ')[0]) : 'Sem responsável'} · mexido ${haQuanto(p.edit)}</div>
+        <div class="est-meta">Sai ${ddmmE(p.sai)}${p.hora ? ' · ' + p.hora.slice(0, 5) : ''}</div>
+        <div class="est-ac"><button type="button" data-canva="${p.id}">${p.link ? 'Abrir no Canva' : 'Colar link do Canva'}</button>${st === 'producao' ? `<button type="button" data-mover="${p.id}" data-para="pronto">Pronto</button>` : `<button type="button" data-mover="${p.id}" data-para="publicado">Publicado</button><button type="button" data-mover="${p.id}" data-para="producao">Voltar</button>`}</div>
+      </article>`).join('') || '<p class="est-vazio">Nada aqui.</p>'}</section>`; }).join('');
+  $('n-est').textContent = ESTUDIO.filter(p => p.st === 'producao').length || ''; }
+const embedDe = u => { try { const x = new URL(u); if (!/canva\.com$/.test(x.hostname)) return null; const m = x.pathname.match(/^\/design\/([^/]+)\/([^/]+)/); return m ? `https://www.canva.com/design/${m[1]}/${m[2]}/view?embed` : null; } catch (_) { return null; } };
+function verPost(id){ const p = ESTUDIO.find(x => x.id === id); if (!p) return; estVer = p; $('est-ver').hidden = false;
+  const em = p.link && embedDe(p.link); $('ev-img').hidden = !!em; $('ev-frame').hidden = !em;
+  if (em) $('ev-frame').src = em; else $('ev-img').src = capaPost(p, 480, 600).toDataURL();
+  $('ev-tit').textContent = p.tit; $('ev-info').textContent = `${EST_ST[p.st][0]} · ${p.tipo} · sai ${ddmmE(p.sai)}`;
+  $('ev-dica').textContent = em ? 'Se o design aparecer bloqueado, no Canva deixe o link como "Qualquer pessoa com o link pode ver".' : p.link ? 'Esse link não é de um design do Canva que dê para mostrar aqui. Abra no Canva.' : 'Esse post ainda não tem link do Canva.';
+  $('ev-canva').textContent = p.link ? 'Abrir no Canva' : 'Colar link do Canva'; }
+function abrirEstudio(){ $('m-est').classList.add('on'); estudio(); $('est-x').focus(); }
+const fecharEstudio = () => { $('m-est').classList.remove('on'); $('est-ver').hidden = true; $('ev-frame').src = 'about:blank'; $('est-ligar').hidden = true; $('abrir-est').focus(); };
+function abrirNoCanva(p){ if (!p.link) return ligar(p);
+  window.open(p.link, '_blank', 'noopener'); p.editor = EUID; p.edit = Date.now(); estudio(); telaEstudio(); atualizar();
+  sb.from('posts').update({editando_por:EUID, editando_em:new Date().toISOString()}).eq('id', p.id).then(() => {}); }
+function ligar(p){ $('est-ligar').hidden = false; $('el-erro').textContent = '';
+  const sem = ESTUDIO;
+  $('el-post').innerHTML = sem.map(x => `<option value="${x.id}">${esc(x.tit)} · ${ddmmE(x.sai)}</option>`).join('') + '<option value="novo">Post novo…</option>';
+  $('el-post').value = p ? p.id : (sem.find(x => !x.link) || {id:'novo'}).id; $('el-link').value = p && p.link || ''; novoPost(); $('el-link').focus(); }
+const novoPost = () => { $('el-novo').style.display = $('el-post').value === 'novo' ? 'flex' : 'none'; };
+$('el-post').onchange = novoPost;
+$('abrir-est').onclick = abrirEstudio; $('est-x').onclick = fecharEstudio;
+$('est-filtro').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; estFiltro = b.dataset.f; $('est-filtro').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); estudio(); });
+$('est-quadro').addEventListener('click', async e => { const v = e.target.closest('[data-ver]'); if (v) return verPost(+v.dataset.ver);
+  const c = e.target.closest('[data-canva]'); if (c) return abrirNoCanva(ESTUDIO.find(x => x.id === +c.dataset.canva));
+  const m = e.target.closest('[data-mover]'); if (!m) return; const p = ESTUDIO.find(x => x.id === +m.dataset.mover), para = m.dataset.para;
+  const mud = para === 'publicado' ? {situacao:'publicado', editando_por:null} : {etapa:para};
+  const {error} = await sb.from('posts').update(mud).eq('id', p.id); if (error) return toast('Não deu para mudar', 'Confira a internet e tente de novo.');
+  if (para === 'publicado') ESTUDIO = ESTUDIO.filter(x => x !== p); else p.st = para; estudio(); telaEstudio(); atualizar();
+  enviarMsg('grupo', {texto:para === 'pronto' ? `deixou pronto o post "${p.tit}"` : para === 'publicado' ? `publicou: "${p.tit}"` : `voltou para produção: "${p.tit}"`}); });
+$('ev-x').onclick = () => { $('est-ver').hidden = true; $('ev-frame').src = 'about:blank'; };
+$('ev-canva').onclick = () => { if (estVer) abrirNoCanva(estVer); };
+$('est-novo').onclick = () => ligar(null);
+$('el-x').onclick = () => { $('est-ligar').hidden = true; };
+$('el-ok').onclick = async () => { const link = $('el-link').value.trim(), alvo = $('el-post').value;
+  if (!/^https:\/\/([a-z0-9-]+\.)?canva\.(com|link)\//.test(link)) { $('el-erro').textContent = 'Cole o link do Canva (no Canva: Compartilhar › Copiar link).'; return; }
+  let r;
+  if (alvo === 'novo') { const tit = $('el-tit').value.trim(); if (!tit) { $('el-erro').textContent = 'Dê um nome ao post.'; return; }
+    r = await sb.from('posts').insert({titulo:tit, tipo:$('el-tipo').value, dia:$('el-dia').value || new Date().toISOString().slice(0, 10), situacao:'producao', etapa:'producao', quem:EUID, canva_url:link}); }
+  else r = await sb.from('posts').update({canva_url:link}).eq('id', +alvo);
+  if (r.error) { $('el-erro').textContent = 'Não deu para salvar: ' + r.error.message; return; }
+  $('est-ligar').hidden = true; $('el-tit').value = ''; toast('Design ligado ao estúdio', 'Ele também aparece no Calendário de posts.'); carregarEstudio(); };
+addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('m-est').classList.contains('on')) return; if (!$('est-ver').hidden) $('ev-x').onclick(); else if (!$('est-ligar').hidden) $('est-ligar').hidden = true; else fecharEstudio(); });
+setInterval(() => { let mudou = false; for (const p of ESTUDIO) if (p.editor && Date.now() - p.edit > EDITANDO_MIN * 60000) { p.editor = null; mudou = true; } if (mudou) { estudio(); telaEstudio(); atualizar(); } }, 60000);
+carregarEstudio();
+
 /* ---------------- ao vivo: quem está no site, para onde anda, o que escreve e o que cola ---------------- */
 // Presença e movimentos passam pelo canal do Supabase (não ficam gravados). Mensagens, mural e arquivos vêm do banco.
 var canal = null;
@@ -1278,6 +1430,7 @@ if (!EDITOR) {
         if (p && p.online && !CAM) colarNoMural(p, a); else mural(); if (!CAM) toast(`${a.quem} colou um aviso no mural`, a.txt); }
       else if (t === 'UPDATE') { const a = AVISOS.find(x => x.dbid === r.id); if (a && a.feito !== r.feito) { a.feito = r.feito; mural(); } }
       else if (t === 'DELETE') { const a = AVISOS.find(x => x.dbid === (o && o.id)); if (a) { a.feito = true; mural(); } } })
+    .on('postgres_changes', {event:'*', schema:'public', table:'posts'}, () => { clearTimeout(window.__estT); window.__estT = setTimeout(carregarEstudio, 400); })
     .on('postgres_changes', {event:'*', schema:'public', table:'arquivos'}, ({eventType:t, new:r, old:o}) => {
       if (t === 'INSERT' && r.de !== EUID && !ARQ_POR_ID(r.id)) { ARQ.unshift(deArq(r)); arquivos(); }
       if (t === 'DELETE') { const i = ARQ.findIndex(a => a.id === (o && o.id)); if (i >= 0) { ARQ.splice(i, 1); arquivos(); } } })

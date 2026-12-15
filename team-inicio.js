@@ -144,13 +144,14 @@ function desenhaCal(){ const g = $('cal'), a = mesV.getFullYear(), m = mesV.getM
   g.innerHTML = h; }
 function abrePost(p, dia){ const ff = $('cal-f'); editando = p ? p.id : null; $('cal-f-tit').textContent = p ? 'Editar post' : 'Novo post'; $('cal-f-apagar').style.visibility = p ? 'visible' : 'hidden';
   ff.elements.quem.innerHTML = perfis().map(x => `<option value="${x.id}">${esc(nomeDe(x))}</option>`).join('');
-  const v = p ? {t:p.titulo, d:p.dia, h:(p.hora || '').slice(0, 5), tipo:p.tipo, st:p.situacao, quem:p.quem || eu().id, rede:p.rede} : {t:'', d:dia || T.brt().dia, h:'12:00', tipo:'Leitura da semana', st:'producao', quem:eu().id, rede:'Instagram e LinkedIn'};
-  for (const k of ['t', 'd', 'h', 'tipo', 'st', 'quem', 'rede']) ff.elements[k].value = v[k] || ''; $('cal-form').hidden = false; ff.elements.t.focus(); }
+  const v = p ? {t:p.titulo, d:p.dia, h:(p.hora || '').slice(0, 5), tipo:p.tipo, st:p.situacao, quem:p.quem || eu().id, rede:p.rede, canva:p.canva_url} : {t:'', d:dia || T.brt().dia, h:'12:00', tipo:'Leitura da semana', st:'producao', quem:eu().id, rede:'Instagram e LinkedIn'};
+  for (const k of ['t', 'd', 'h', 'tipo', 'st', 'quem', 'rede', 'canva']) ff.elements[k].value = v[k] || ''; $('cal-form').hidden = false; ff.elements.t.focus(); }
 function prepararCal(){ const fm = $('cal-form'), ff = $('cal-f');
   $('cal').addEventListener('click', e => { const pc = e.target.closest('[data-post]'); if (pc) return abrePost(POSTS.find(p => p.id == pc.dataset.post)); const d = e.target.closest('[data-dia]'); if (d) abrePost(null, d.dataset.dia); });
   $('cal').addEventListener('keydown', e => { const d = e.target.closest('.dia'); if (d && e.target === d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrePost(null, d.dataset.dia); } });
   ff.onsubmit = async e => { e.preventDefault(); const v = ff.elements;
-    const row = {titulo:v.t.value.trim(), dia:v.d.value, hora:v.h.value || null, tipo:v.tipo.value, situacao:v.st.value, quem:v.quem.value || null, rede:v.rede.value};
+    const row = {titulo:v.t.value.trim(), dia:v.d.value, hora:v.h.value || null, tipo:v.tipo.value, situacao:v.st.value, quem:v.quem.value || null, rede:v.rede.value, canva_url:v.canva.value.trim() || null};
+    if (row.canva_url && !/^https:\/\/([a-z0-9-]+\.)?canva\.(com|link)\//.test(row.canva_url)) { alert('Cole um link do Canva (Compartilhar › Copiar link).'); return; }
     const r = editando ? await sb.from('posts').update(row).eq('id', editando) : await sb.from('posts').insert(row);
     if (r.error) return alert('Não deu para salvar o post: ' + r.error.message); fm.hidden = true; await carregarPosts(); desenhaCal(); desenhaPosts(); };
   $('cal-f-apagar').onclick = async () => { if (!editando || !confirm('Apagar este post do calendário?')) return; await sb.from('posts').delete().eq('id', editando); fm.hidden = true; await carregarPosts(); desenhaCal(); desenhaPosts(); };
