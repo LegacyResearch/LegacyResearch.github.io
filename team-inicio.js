@@ -13,13 +13,16 @@ const ddmm = d => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 const MES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 /* ================= presença: quem está no site agora (e na sala) ================= */
-let canal = null, presentes = {}, abaAtual = 'Início', desde = Date.now(), chegando = false;
+const pedidos = new Set(); let canal = null, presentes = {}, abaAtual = 'Início', desde = Date.now(), chegando = false;
 function meuEstado(){ return {aba:abaAtual, desde, chegando}; }
 function track(){ if (canal) canal.track(meuEstado()); }
 function iniciarPresenca(){
   if (canal) return;
   canal = sb.channel('legacy-sala', {config:{presence:{key:eu().id}}});
-  canal.on('presence', {event:'sync'}, () => { presentes = canal.presenceState(); widgetSala(); pilulaSala(); })
+  canal.on('presence', {event:'sync'}, () => { presentes = canal.presenceState(); widgetSala(); pilulaSala();
+    // alguém que entrou depois que a página abriu (ex.: primeiro acesso): recarrega os perfis e redesenha
+    const novos = Object.keys(presentes).filter(id => presentes[id].length && !perfis().some(p => p.id === id) && !pedidos.has(id));
+    if (novos.length) { novos.forEach(id => pedidos.add(id)); T.carregarPerfis().then(() => { widgetSala(); pilulaSala(); }); } })
     .on('postgres_changes', {event:'*', schema:'public', table:'avisos'}, () => carregarAvisos().then(widgetMural))
     .on('postgres_changes', {event:'*', schema:'public', table:'posts'}, () => carregarPosts().then(() => { desenhaPosts(); if (!$('p-cal').classList.contains('hide')) desenhaCal(); }))
     .subscribe(st => { if (st === 'SUBSCRIBED') track(); });

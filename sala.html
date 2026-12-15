@@ -1411,7 +1411,19 @@ function meuEstado(){ return {aba:'Sala da Legacy', desde:EU.desde || Date.now()
 let ultimoEstado = '';
 function retrack(){ if (!canal || CAM || EDITOR || (typeof decidindo !== 'undefined' && decidindo)) return; const e = meuEstado(), j = JSON.stringify({...e, desde:0}); if (j === ultimoEstado) return; ultimoEstado = j; canal.track(e); }
 function semMesa(p){ p.x = 3.2 + Math.random() * 2.6; p.z = 3.2 + Math.random() * .6; p.rot = Math.PI; p.sentado = false; p.lugar = null; p.faz = 'em pé'; }
+// alguém que entrou depois que a sala abriu (ex.: primeiro acesso): busca o perfil e cria o boneco na hora
+const buscando = new Set();
+async function novaPessoa(id){ if (buscando.has(id) || M[id]) return; buscando.add(id);
+  const {data} = await sb.from('perfis').select('*').eq('id', id).maybeSingle(); if (!data || M[id]) return;
+  const nm = nomeDe(data), i = Object.keys(M).length;
+  M[id] = {nome:nm, ini:nm.split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || '?', eu:false, v:{...PADRAO_V[i % 4], ...(data.boneco || {})},
+    volta:data.volta_em && new Date(data.volta_em) > new Date() ? +new Date(data.volta_em) : null, motivo:data.volta_motivo,
+    id, desde:0, online:false, x:PORTA.x, z:PORTA.z, rot:-Math.PI / 2, rota:[], sentado:false, faz:'', status:'disp', fase:Math.random() * 6, lugar:null};
+  const livre = MESAS.find(m => String(m.id).startsWith('livre')); if (livre) livre.id = id;
+  if (!CONV[id]) { CONV[id] = []; NL[id] = 0; }
+  montar(M[id]); aplicarPresenca(); }
 function aplicarPresenca(){ const st = canal.presenceState(), vistos = new Set(); decidirChegada(st);
+  for (const id in st) if (id !== EUID && !M[id] && (st[id] || []).length) novaPessoa(id);
   for (const id in st) { if (id === EUID || !M[id]) continue; const p = M[id], metas = st[id] || []; if (!metas.length) continue; vistos.add(id);
     const naSala = metas.find(m => m.aba === 'Sala da Legacy'), e = naSala || metas[metas.length - 1];
     ONDE[id] = naSala ? 'Sala da Legacy' : e.aba || 'Início';
