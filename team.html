@@ -277,7 +277,6 @@ button:disabled{opacity:.45;cursor:default}
   <h2 id="af-tit">Análise publicada</h2>
   <p id="af-txt"></p>
   <div class="af-b"><a class="btn-l" href="analise.html" target="_blank" rel="noopener">Ver no site</a><button type="button" id="af-editar">Editar essa análise</button></div>
-  <small id="af-sai"></small>
 </div>
 <div class="pags" id="a-pags"></div>
 <div class="barra" id="a-barra1">
@@ -591,10 +590,9 @@ const proxUtil = d => { do d = somaDia(d, 1); while (!util(d)); return d; };
 const fimAviso = (dia, em) => Math.min(+new Date(em) + 864e5, +new Date(proxUtil(dia) + 'T10:00:00-03:00'));
 function modoAnalise(dia){ const feita = PUB && PUB_EM && !EDITANDO_PUB && Date.now() < fimAviso(dia, PUB_EM);
   $('p-analise').classList.toggle('feita', !!feita); $('a-feito').classList.toggle('hide', !feita); if (!feita) return;
-  const em = new Date(PUB_EM), h = em.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'}), fim = new Date(fimAviso(dia, PUB_EM));
+  const em = new Date(PUB_EM), h = em.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'});
   $('af-tit').textContent = 'Análise de ' + dTxt(dia) + ' publicada';
-  $('af-txt').textContent = `Já está no site desde as ${h}. A página fica limpa até a próxima análise.`;
-  $('af-sai').textContent = `Este aviso sai ${fim.toLocaleDateString('pt-BR', {weekday:'long', timeZone:'America/Sao_Paulo'})} às ${fim.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'})}.`; }
+  $('af-txt').textContent = `Já está no site desde as ${h}.`; }
 $('af-editar').addEventListener('click', () => { EDITANDO_PUB = true; modoAnalise($('a-dia').value); });
 async function carregarAnalise(){
   const dia = $('a-dia').value; $('a-tit').textContent = 'Análise de ' + dTxt(dia); msg('m-analise', '');
