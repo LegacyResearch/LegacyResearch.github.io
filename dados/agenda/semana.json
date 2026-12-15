@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-14",
- "gerado": "2026-12-15T13:07-03:00",
+ "gerado": "2026-12-15T13:26-03:00",
  "eventos": [
   {
    "dia": "2026-12-13",
@@ -260,7 +260,7 @@
    "dia": "2026-12-14",
    "hora": "20:30",
    "pais": "AUS",
-   "nome": "Westpac Confiança do consumidor Michigan",
+   "nome": "Westpac Confiança do consumidor",
    "detalhe": "Westpac Consumer Sentiment",
    "chave": "outro",
    "imp": 1,
@@ -395,7 +395,7 @@
    "dia": "2026-12-15",
    "hora": "04:00",
    "pais": "ALE",
-   "nome": "German WPI m/m",
+   "nome": "Inflação no atacado (m/m)",
    "detalhe": "German WPI m/m",
    "chave": "outro",
    "imp": 1,
@@ -404,7 +404,7 @@
    "ant": "0,4%",
    "fonte": "Forex Factory",
    "id": 27,
-   "sigla": "German"
+   "sigla": "Inflação"
   },
   {
    "dia": "2026-12-15",
@@ -425,7 +425,7 @@
    "dia": "2026-12-15",
    "hora": "04:00",
    "pais": "RU",
-   "nome": "HMRC Payrolls Change",
+   "nome": "Vagas com carteira (HMRC)",
    "detalhe": "HMRC Payrolls Change",
    "chave": "outro",
    "imp": 1,
@@ -434,7 +434,7 @@
    "ant": "-34K",
    "fonte": "Forex Factory",
    "id": 29,
-   "sigla": "HMRC"
+   "sigla": "Vagas"
   },
   {
    "dia": "2026-12-15",
@@ -484,7 +484,7 @@
   {
    "dia": "2026-12-15",
    "hora": "07:00",
-   "pais": "ALE",
+   "pais": "EUR",
    "nome": "ZEW Economic Sentiment",
    "detalhe": "ZEW Economic Sentiment",
    "chave": "zew",
@@ -679,7 +679,7 @@
    "dia": "2026-12-15",
    "hora": "17:00",
    "pais": "NZ",
-   "nome": "Westpac Confiança do consumidor Michigan",
+   "nome": "Westpac Confiança do consumidor",
    "detalhe": "Westpac Consumer Sentiment",
    "chave": "outro",
    "imp": 1,
@@ -1714,7 +1714,7 @@
    "dia": "2026-12-17",
    "hora": "21:01",
    "pais": "RU",
-   "nome": "GfK Consumer Confidence",
+   "nome": "GfK Confiança do consumidor",
    "detalhe": "GfK Consumer Confidence",
    "chave": "outro",
    "imp": 1,
@@ -1924,7 +1924,7 @@
    "dia": "2026-12-18",
    "hora": "12:00",
    "pais": "EUA",
-   "nome": "Revised UoM Confiança do consumidor Michigan",
+   "nome": "Revised Confiança do consumidor Michigan",
    "detalhe": "Revised UoM Consumer Sentiment",
    "chave": "michigan",
    "imp": 2,
