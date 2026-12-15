@@ -1205,7 +1205,13 @@ if (GOPRO) {   // entrada no team: a GoPro na cabeça mostra você chegando até
 else if (CAM && /vazia=1/.test(location.search)) {   // câmera do monitor já ligada, cadeira vazia até você chegar
   entrar(EU); const fim = EU.aoChegar; EU.aoChegar = () => { fim && fim(); setTimeout(() => { try { parent.postMessage({tipo:'chegou'}, '*'); } catch (_) {} }, 600); }; }
 else if (CAM || PRES) { EU.desde = PRES ? PRES.chegou : Date.now(); EU.online = true; EU.b.g.visible = true; sentarMesa(EU); }   // já tinha chegado: continua na mesa
-else { entrar(EU); const fim = EU.aoChegar; EU.aoChegar = () => { fim && fim(); marcaChegada(); }; }   // ainda não tinha chegado: entra pela porta, e o time vê
+else var decidindo = true;   // ainda não sabe: espera o canal ao vivo dizer se você já está no team (aí já está na mesa)
+const sentarJa = desde => { EU.desde = desde || Date.now(); EU.online = true; EU.b.g.visible = true; sentarMesa(EU); marcaChegada(); };
+const entrarPelaPorta = () => { entrar(EU); const fim = EU.aoChegar; EU.aoChegar = () => { fim && fim(); marcaChegada(); }; };
+function decidirChegada(st){ if (typeof decidindo === 'undefined' || !decidindo) return; decidindo = false;
+  const noTeam = ((st && st[EUID]) || []).filter(m => m.aba !== 'Sala da Legacy');   // o team aberto em outra aba já te pôs na mesa
+  if (noTeam.length) sentarJa(Math.min(...noTeam.map(m => m.desde || Date.now()))); else entrarPelaPorta(); retrack(); }
+if (typeof decidindo !== 'undefined') setTimeout(() => decidirChegada(null), 2500);   // sem resposta do canal: entra pela porta
 for (const id in M) notasMonitor(id);
 if ($('wc-nome')) $('wc-nome').textContent = EU.nome.split(' ')[0];
 if (EU.volta) $('volto').innerHTML = `${ic('cafe')} Volto às ${hm(EU.volta)}`;
@@ -1216,9 +1222,9 @@ function anunciar(ev, d){ if (!canal || CAM || EDITOR) return; canal.send({type:
 function meuEstado(){ return {aba:'Sala da Legacy', desde:EU.desde || Date.now(), x:+(+EU.x).toFixed(2), z:+(+EU.z).toFixed(2), sentado:!!EU.sentado, lugar:EU.lugar || null,
   volta:EU.volta || null, motivo:EU.motivo || null, chegando:EU.faz === 'chegando'}; }
 let ultimoEstado = '';
-function retrack(){ if (!canal || CAM || EDITOR) return; const e = meuEstado(), j = JSON.stringify({...e, desde:0}); if (j === ultimoEstado) return; ultimoEstado = j; canal.track(e); }
+function retrack(){ if (!canal || CAM || EDITOR || (typeof decidindo !== 'undefined' && decidindo)) return; const e = meuEstado(), j = JSON.stringify({...e, desde:0}); if (j === ultimoEstado) return; ultimoEstado = j; canal.track(e); }
 function semMesa(p){ p.x = 3.2 + Math.random() * 2.6; p.z = 3.2 + Math.random() * .6; p.rot = Math.PI; p.sentado = false; p.lugar = null; p.faz = 'em pé'; }
-function aplicarPresenca(){ const st = canal.presenceState(), vistos = new Set();
+function aplicarPresenca(){ const st = canal.presenceState(), vistos = new Set(); decidirChegada(st);
   for (const id in st) { if (id === EUID || !M[id]) continue; const p = M[id], metas = st[id] || []; if (!metas.length) continue; vistos.add(id);
     const naSala = metas.find(m => m.aba === 'Sala da Legacy'), e = naSala || metas[metas.length - 1];
     ONDE[id] = naSala ? 'Sala da Legacy' : e.aba || 'Início';
