@@ -254,5 +254,13 @@
   "importa": "É um dos dados que mais mexem com o mercado no mundo. Emprego forte afasta corte de juros do Fed e fortalece o dólar.",
   "quem": "Departamento do Trabalho dos EUA (BLS)",
   "freq": "Mensal, na primeira sexta do mês"
+ },
+ "ppi": {
+  "sigla": "PPI",
+  "nome": "Inflação ao produtor",
+  "oque": "Variação dos preços que as empresas recebem pelo que produzem, antes de chegar ao consumidor.",
+  "importa": "Costuma antecipar a inflação ao consumidor alguns meses depois.",
+  "quem": "Órgão de estatística de cada país (nos EUA, o BLS)",
+  "freq": "Mensal"
  }
 }

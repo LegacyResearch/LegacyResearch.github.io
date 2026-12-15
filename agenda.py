@@ -40,6 +40,7 @@ def campo(d, *nomes):
 try:
     dados = baixar(f"https://servicodados.ibge.gov.br/api/v3/calendario/?de={SEG:%m-%d-%Y}&ate={SEX:%m-%d-%Y}&qtd=200")
     itens = dados.get("items", dados) if isinstance(dados, dict) else dados
+    print("IBGE:", len(itens or []), "itens na semana;", "exemplo:", json.dumps((itens or [{}])[0], ensure_ascii=False)[:400])
     for it in itens or []:
         nome = campo(it, "titulo", "nome_produto", "produto", "nome")
         quando = campo(it, "data_divulgacao", "data", "dataDivulgacao")
@@ -66,11 +67,12 @@ if not any(c["dia"] > HOJE.isoformat() for c in (json.loads((PASTA / "copom.json
     avisos.append("Acabaram as datas do Copom em copom.json: colocar as do próximo ano.")
 
 # ---------- Forex Factory (mundo) ----------
-CHAVES = [(r"Non-Farm", "payroll"), (r"CPI|Inflation", "cpi"), (r"PCE", "pce"), (r"Retail Sales", "varejo"), (r"PMI", "pmi"), (r"Unemployment Rate", "desemprego"), (r"Unemployment Claims|Jobless", "jobless"),
+CHAVES = [(r"Non-Farm", "payroll"), (r"PPI", "ppi"), (r"CPI|Inflation", "cpi"), (r"PCE", "pce"), (r"Retail Sales", "varejo"), (r"PMI", "pmi"), (r"Unemployment Rate", "desemprego"), (r"Unemployment Claims|Jobless", "jobless"),
           (r"Federal Funds|FOMC Statement", "fomc"), (r"FOMC Press", "coletiva"), (r"Rate Decision|Cash Rate|Bank Rate|Policy Rate|Main Refinancing", "juros"), (r"Industrial Production", "prodind"),
           (r"Trade Balance", "balanca"), (r"Housing Starts", "housing"), (r"Crude Oil", "petroleo"), (r"ZEW", "zew"), (r"Ifo", "ifo"), (r"Philly Fed", "phillyfed"), (r"UoM|Michigan", "michigan"), (r"Speaks", "fedspeech")]
 def chave(t): return next((k for padrao, k in CHAVES if re.search(padrao, t)), "outro")
-TRAD = [("Non-Farm Employment Change", "Payroll (vagas criadas fora do campo)"), ("Unemployment Claims", "Pedidos de seguro-desemprego"), ("Unemployment Rate", "Taxa de desemprego"),
+TRAD = [("Median CPI", "Inflação ao consumidor, mediana"), ("Trimmed CPI", "Inflação ao consumidor, aparada"), ("Core PPI", "Inflação ao produtor, núcleo"),
+        ("Average Earnings Index", "Salário médio"), ("Claimant Count Change", "Novos pedidos de auxílio-desemprego"), ("Non-Farm Employment Change", "Payroll (vagas criadas fora do campo)"), ("Unemployment Claims", "Pedidos de seguro-desemprego"), ("Unemployment Rate", "Taxa de desemprego"),
         ("Core PCE Price Index", "Inflação PCE núcleo"), ("Core CPI", "Inflação ao consumidor, núcleo"), ("CPI", "Inflação ao consumidor"), ("PPI", "Inflação ao produtor"),
         ("Retail Sales", "Vendas no varejo"), ("GDP", "PIB"), ("Federal Funds Rate", "Decisão de juros do Fed"), ("FOMC Press Conference", "Entrevista do presidente do Fed"),
         ("FOMC Statement", "Comunicado do Fed"), ("FOMC Meeting Minutes", "Ata do Fed"), ("Main Refinancing Rate", "Decisão de juros do BCE"), ("Official Bank Rate", "Decisão de juros do Banco da Inglaterra"),
@@ -111,7 +113,10 @@ except Exception as e:
 
 for i, e in enumerate(sorted(eventos, key=lambda e: (e["dia"], e["hora"], -e["imp"])), 1): e["id"] = i
 eventos.sort(key=lambda e: e["id"])
-for e in eventos: e.setdefault("chave", "outro"); e.setdefault("sigla", e["nome"].split(" ")[0])
+br_num = lambda v: re.sub(r"(\d)\.(\d)", r"\1,\2", v) if isinstance(v, str) else v   # 0.3% -> 0,3%
+for e in eventos:
+    e.setdefault("chave", "outro"); e.setdefault("sigla", e["nome"].split(" ")[0])
+    for k in ("atual", "proj", "ant"): e[k] = br_num(e.get(k))
 saida = {"semana": SEG.isoformat(), "gerado": dt.datetime.now(BRT).isoformat(timespec="minutes"), "eventos": eventos, "avisos": avisos}
 (PASTA / "semana.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"{len(eventos)} indicadores na semana de {SEG:%d/%m}", *avisos, sep="\n")
