@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sala da Legacy</title>
 <meta name="claude:search" content="Prévia do escritório virtual 3D do time da Legacy Research, visto em ângulo isométrico: personagens com corpo que sentam e digitam, andam pela sala e vão à sala de reunião; editor para personalizar o boneco; recados e chamados com notificação. Visual escuro com azul fluorescente.">
+<link rel="manifest" href="sala.webmanifest">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="img/app-192.png">
+<link rel="apple-touch-icon" href="img/app-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -257,7 +261,7 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
       <div class="vj"><button class="btn sec" type="button" id="volto" aria-expanded="false"><i data-ico="cafe"></i> Volto já</button><div class="vj-menu" id="vj-menu" hidden></div></div>
       <button class="btn arqb" type="button" id="abrir-arq"><i data-ico="pasta"></i> Arquivos <span id="n-arq"></span></button>
       <button class="btn sec" type="button" id="som" aria-pressed="true" title="Som das notificações"><i data-ico="sino"></i> Som</button>
-      <button class="btn sec" type="button" id="personalizar">Meu boneco</button>
+      <button class="btn" type="button" id="instalar" style="display:none" title="Instala a sala como um aplicativo, com janela e ícone próprios">Instalar como app</button><button class="btn sec" type="button" id="personalizar">Meu boneco</button>
       <button class="btn" type="button" id="reuniao">Chamar reunião</button>
     </div>
   </header>
@@ -335,7 +339,14 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
 </div>
 
 <script src="vendor/supabase-js-2.120.0.js"></script>
-<script src="icones.js"></script>
+<script src="icones.js?v=3"></script>
+<script>
+// ---------- instalar como app: o Chrome oferece quando a página tem o manifesto ----------
+let pedidoInstalar = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; const b = document.getElementById('instalar'); if (b) b.style.display = ''; });
+addEventListener('appinstalled', () => { const b = document.getElementById('instalar'); if (b) b.style.display = 'none'; });
+document.addEventListener('click', async e => { if (e.target.id !== 'instalar' || !pedidoInstalar) return; pedidoInstalar.prompt(); await pedidoInstalar.userChoice; pedidoInstalar = null; e.target.style.display = 'none'; });
+</script>
 <script>
 // ---------- banco: quem é você, quem é do time e o que já existe na sala ----------
 window.LEGACY_DB = (async () => {
