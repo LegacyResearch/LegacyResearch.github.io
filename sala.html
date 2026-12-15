@@ -399,7 +399,9 @@ const OPC = {
 /* ---------------- cena ---------------- */
 const cena = $('cena');
 const ren = new T.WebGLRenderer({antialias:true, alpha:true});
-ren.setPixelRatio(Math.min(2, devicePixelRatio)); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
+const MODO_CAM = /cam=1/.test(location.search);
+ren.setPixelRatio(MODO_CAM ? 1 : Math.min(1.5, devicePixelRatio)); ren.shadowMap.enabled = !MODO_CAM; ren.shadowMap.type = T.PCFShadowMap;
+ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true;   // sombra só é recalculada quando algo se mexe
 ren.outputEncoding = T.sRGBEncoding;
 cena.prepend(ren.domElement);
 const S = new T.Scene();
@@ -408,7 +410,7 @@ const cam = new T.OrthographicCamera(-10, 10, 10, -10, .1, 200);
 let camWeb = null;
 const CAM = /cam=1/.test(location.search), GOPRO = CAM && /chegada=1/.test(location.search) ? {} : null, foco = new T.Vector3(0, 0, 0);
 function posCam(){ const r = 40; cam.position.set(foco.x + Math.sin(giro) * r, 30, foco.z + Math.cos(giro) * r); cam.lookAt(foco); }
-function tamanho(){
+function tamanho(){ mexeu();
   const w = cena.clientWidth, h = cena.clientHeight; ren.setSize(w, h, false);
   const v = 9.2 / zoom, a = w / h, sobe = CAM ? 0 : v * .34; cam.left = -v * a; cam.right = v * a; cam.top = v + sobe; cam.bottom = -v + sobe; cam.updateProjectionMatrix(); }   // a sala desce um pouco para o mural caber em cima
 posCam(); addEventListener('resize', tamanho);
@@ -509,7 +511,7 @@ for (const m of MESAS) {
   caixa(.04, .04, .5, neon, .34, 1.02, -.32, c);
   cil(.04, .04, .45, aco, 0, .3, 0, c); cil(.32, .32, .04, escuro, 0, .07, 0, c, 5);
   m.sx = m.x; m.sz = m.z + .75;
-  m.luz = azulLuz(m.x, 1.4, m.z + .2, 0, 3.2);
+  m.luz = {intensity:0};
 }
 
 /* ---------------- sala de reunião de vidro ---------------- */
@@ -739,8 +741,23 @@ function goPro(dt){   // a câmera segue a cabeça; no fim encaixa olhando a tel
 function sair(p){ p.faz = 'saindo'; rotaAte(p, PORTA.x, PORTA.z, () => { p.online = false; p.b.g.visible = false; p.el.style.display = 'none'; atualizar(); }); atualizar(); }
 
 const relogio = new T.Clock(), v3 = new T.Vector3();
+var ultQuadro = 0, mexeAte = 0, nQuadro = 0, lento = 0, nivelLeve = 0;
+function mexeu(){ mexeAte = performance.now() + 700; }
+function algoMexe(){ if (performance.now() < mexeAte) return true;
+  for (const id in M) { const p = M[id]; if (p.rota.length || performance.now() < (p.pondo || 0) || performance.now() < (p.pondoMon || 0)) return true; }
+  for (const c of CORPOS) if (Math.abs(c.vx) > .01 || Math.abs(c.vz) > .01 || c.y > 0 || (c.tomb && c.tomb !== Math.PI / 2 - .12)) return true;
+  for (const m of MESAS) if (performance.now() - m.cadT < 4000) return true;
+  return false; }
 function anima(){
-  const dt = Math.min(.05, relogio.getDelta());
+  requestAnimationFrame(anima);
+  const agoraQ = performance.now(), mexe = algoMexe(), fps = CAM ? 12 : mexe ? 60 : 30;
+  if (agoraQ - ultQuadro < 1000 / fps - 3) return;
+  const gasto = agoraQ - ultQuadro; ultQuadro = agoraQ; nQuadro++;
+  // computador sofrendo (abaixo de ~20 quadros por segundo por um tempo): baixa a resolução e depois tira as sombras
+  if (gasto < 1000) { lento = lento * .95 + (gasto > 50 ? 1 : 0) * .05; if (lento > .7 && nivelLeve < 2) { nivelLeve++; lento = 0;
+    if (nivelLeve === 1) { ren.setPixelRatio(1); tamanho(); } else { ren.shadowMap.enabled = false; S.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } } }
+  if (mexe || nQuadro % 20 === 0) ren.shadowMap.needsUpdate = true;
+  const dt = Math.min(CAM ? .1 : .05, relogio.getDelta());
   for (const id in M) { const p = M[id], b = p.b; if (!p.online && !p.rota.length) continue;
     let andando = false;
     if (p.rota.length) { const a = p.rota[0], dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz), vel = 2.6 * dt;
@@ -796,7 +813,6 @@ function anima(){
   const rel = []; for (const id in M) { const p = M[id], m = mesa(id); if (!p.volta || !m) continue;
     v3.set(m.x, 2.5, m.z - .3).project(cam); rel.push(`<div class="rl" style="left:${(v3.x + 1) / 2 * w}px;top:${(1 - v3.y) / 2 * h}px">${ic('relogio')} ${esc(p.nome.split(' ')[0])} volta às <b>${hm(p.volta)}</b> · ${faltam(p.volta)} min</div>`); }
   const rh = rel.join(''); if (rh !== ultimoRel) { $('relogios').innerHTML = rh; ultimoRel = rh; }
-  requestAnimationFrame(anima);
 }
 let ultimoRel = '';
 
@@ -804,7 +820,7 @@ let ultimoRel = '';
 const ray = new T.Raycaster(), mouse = new T.Vector2(); const EU = M[EUID];
 let arr = null;
 ren.domElement.addEventListener('pointerdown', e => { arr = {x:e.clientX, g:giro, mov:false}; });
-addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x; if (Math.abs(dx) > 4) arr.mov = true; if (arr.mov) { giro = arr.g - dx * .006; posCam(); } });
+addEventListener('pointermove', e => { if (!arr) return; mexeu(); const dx = e.clientX - arr.x; if (Math.abs(dx) > 4) arr.mov = true; if (arr.mov) { giro = arr.g - dx * .006; posCam(); } });
 addEventListener('pointerup', e => { const a = arr; arr = null; if (!a || a.mov || e.target !== ren.domElement) return;
   const r = ren.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mouse, cam); const hits = ray.intersectObjects(S.children, true).filter(h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !(h.object.material && h.object.material.blending === T.AdditiveBlending); });
