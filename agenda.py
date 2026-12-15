@@ -40,7 +40,7 @@ def campo(d, *nomes):
 try:
     dados = baixar(f"https://servicodados.ibge.gov.br/api/v3/calendario/?de={SEG:%m-%d-%Y}&ate={SEX:%m-%d-%Y}&qtd=200")
     itens = dados.get("items", dados) if isinstance(dados, dict) else dados
-    print("IBGE:", len(itens or []), "itens na semana;", "exemplo:", json.dumps((itens or [{}])[0], ensure_ascii=False)[:400])
+    print("IBGE:", len(itens or []), "itens na semana:", " | ".join(f'{campo(i, "data_divulgacao")} {campo(i, "titulo")} [{campo(i, "nome_produto")}]' for i in itens or []))
     for it in itens or []:
         nome = campo(it, "titulo", "nome_produto", "produto", "nome")
         quando = campo(it, "data_divulgacao", "data", "dataDivulgacao")
