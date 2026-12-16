@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-13",
-  "proxima": "2026-12-16",
-  "nota": "Notícias desde 10/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-16",
+  "proxima": "2026-12-19",
+  "nota": "Notícias desde 12/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-10",
+      "data": "2026-12-15",
       "fonte": "Reuters, via Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-slip-nvidia-121628923.html",
-      "titulo": "Nasdaq cai 3% com medo do financiamento da IA",
-      "porque": "A própria Nvidia admitiu em documentos que parceiros de data center estão com dificuldade de conseguir dinheiro, terreno e energia, e as ações dela caíram 5,5%. <b>É o ouroboros mostrando o rabo:</b> quem compra os chips depende de crédito que está ficando escasso."
+      "url": "https://finance.yahoo.com/news/nvidia-provided-oracles-15-7-213604721.html",
+      "titulo": "Nvidia teria bancado financiamento de US$ 15,7 bi da Oracle",
+      "porque": "A Oracle pegou US$ 15,7 bi para comprar equipamento, e segundo a Semafor quem emprestou foi a própria Nvidia (a Reuters não confirmou). <b>É o ouroboros no detalhe:</b> a vendedora dos chips financia a compradora."
     },
     {
-      "data": "2026-12-11",
-      "fonte": "The Inference",
-      "url": "https://theinference.org/article/wells-fargo-says-ai-cloud-credit-risk-is-turning-into-construction-delays-coreweave-s-debt-hit-66-2-billion",
-      "titulo": "Wells Fargo vê crédito apertado já atrasando obras de IA",
-      "porque": "A Nscale parou a construção de um campus nos EUA enquanto busca financiamento, e a CoreWeave carrega US$ 66,2 bi de dívida contra só US$ 5,5 bi em caixa. <b>O risco de crédito saiu da planilha e virou obra parada.</b>"
+      "data": "2026-12-15",
+      "fonte": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
+      "titulo": "Nvidia fecha abaixo de US$ 120 e Nasdaq afunda",
+      "porque": "A Nvidia fechou no menor nível desde maio de 2025, cerca de 50% abaixo do pico de outubro, e o Dow apagou o ganho do ano. <b>A bolha está murchando</b>, que é o cenário que a tese espera."
     },
     {
-      "data": "2026-12-11",
-      "fonte": "Estadão Conteúdo, via O Liberal",
-      "url": "https://www.oliberal.com/economia/por-361-a-121-camara-aprova-pec-do-ajuste-fiscal-em-2-turno-ha-tres-destaques-1.1203512",
-      "titulo": "Câmara aprova PEC do ajuste fiscal por 361 a 121",
-      "porque": "Depois do Senado aprovar na quinta, a Câmara passou a PEC em segundo turno na sexta, ainda com três destaques pendentes. <b>Menos ruído fiscal é exatamente o que o dólar precisa</b> para voltar abaixo de R$ 5,7084."
+      "data": "2026-12-12",
+      "fonte": "Fortune",
+      "url": "https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/",
+      "titulo": "Dinheiro barato para a IA está secando com juros mais altos",
+      "porque": "As big techs praticamente pararam de emitir títulos no último mês e o mercado já precifica 29% de chance de calote da Oracle em cinco anos. <b>Sem crédito fácil, o círculo gira mais devagar.</b>"
     }
   ],
   "contra": [
     {
-      "data": "2026-12-10",
-      "fonte": "Broadcast, via InvesTalk (BB)",
-      "url": "https://investalk.bb.com.br/noticias/mercado/mercado-agora-10-12-26",
-      "titulo": "Ibovespa cai 1,51% junto com Wall Street e dólar sobe",
-      "porque": "No dia em que a Nasdaq levou o tombo, a bolsa daqui não se descolou: caiu 1,51% e o dólar subiu 1,68%, a R$ 5,7820. <b>É o pedágio do contágio:</b> na hora do susto, emergente apanha junto."
+      "data": "2026-12-15",
+      "fonte": "BM&C News",
+      "url": "https://bmcnews.com.br/economia/investidores-estrangeiros-sacam-r-bi-b3-10a-sessao-seguida/",
+      "titulo": "Estrangeiros tiram dinheiro da B3 pela 10ª sessão seguida",
+      "porque": "Saíram R$ 2,3 bi só na sexta e R$ 12,7 bi no mês. <b>O gringo que foge da IA não está vindo para cá</b>, pelo menos por enquanto."
     },
     {
-      "data": "2026-12-11",
-      "fonte": "AktienCheck",
-      "url": "https://aktiencheck.de/artikel/broadcom-aktie-nasdaq100-gewinner-am-abend-2026-12-11",
-      "titulo": "Broadcom dispara 8,7% e eleva meta de receita com IA",
-      "porque": "A Broadcom subiu a meta de receita com IA para 2027 de US$ 115 bi para US$ 125 bi, e a ação puxou a Nasdaq de volta no dia seguinte ao tombo. <b>A demanda por chips ainda segura a bolha</b>, que não está murchando tão rápido."
+      "data": "2026-12-15",
+      "fonte": "TV Sim Brasil",
+      "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/15/ibovespa-cai-4-dia-seguido-fecha-menor-nivel-desde-janeiro",
+      "titulo": "Ibovespa cai pelo 4º dia e vai ao menor nível desde janeiro",
+      "porque": "A bolsa caiu 0,66% com volume fraco, enquanto a Oracle disparou quase 10% com US$ 42 bi em contratos novos com Google e Meta. <b>Até aqui a Nasdaq cai, mas a bolsa daqui cai junto.</b>"
     },
     {
-      "data": "2026-12-11",
-      "fonte": "Times Brasil (CNBC)",
-      "url": "https://timesbrasil.com.br/investimentos/bolsa/ibovespa-cai-com-pressao-das-petroleiras-e-perde-3-na-semana-dolar-recua-a-r-575/",
-      "titulo": "Ibovespa perde 3% na semana com petroleiras e saída estrangeira",
-      "porque": "O petróleo caiu cerca de 6% e derrubou Petrobras e Prio, com capital estrangeiro saindo da bolsa. <b>A fuga da IA ainda não está vindo para cá</b>, e o dólar fechou a semana em alta, acima do marco zero."
+      "data": "2026-12-14",
+      "fonte": "Misto Brasil",
+      "url": "https://mistobrasil.com/2026/12/14/dolar-sobe-a-r-577-e-bolsa-recua-sob-temor-fiscal-e-exterior/",
+      "titulo": "Dólar sobe a R$ 5,77 com dúvida sobre a PEC fiscal",
+      "porque": "Analistas estimam que a PEC promulgada perdeu uns R$ 30 bi do ganho esperado na tramitação. <b>É o pedágio fiscal:</b> o dólar segue acima do alvo de R$ 5,7084."
     }
   ]
 }
