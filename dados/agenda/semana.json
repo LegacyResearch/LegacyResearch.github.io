@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-14",
- "gerado": "2026-12-16T04:40-03:00",
+ "gerado": "2026-12-16T16:38-03:00",
  "eventos": [
   {
    "dia": "2026-12-13",
@@ -1284,7 +1284,7 @@
    "chave": "outro",
    "imp": 3,
    "atual": null,
-   "proj": "23,0K",
+   "proj": "21,5K",
    "ant": "-43,5K",
    "fonte": "Forex Factory",
    "id": 86,
@@ -1329,7 +1329,7 @@
    "chave": "outro",
    "imp": 1,
    "atual": null,
-   "proj": "90,7",
+   "proj": "90,9",
    "ant": "90,6",
    "fonte": "Forex Factory",
    "id": 89,
