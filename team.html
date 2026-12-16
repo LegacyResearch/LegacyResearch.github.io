@@ -125,7 +125,7 @@ button:disabled{opacity:.45;cursor:default}
 <a class="it" href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M4 10h16M8 4v4M16 4v4"/></svg>Calendário de posts</a>
 <div class="grupo">Conta</div>
 <a class="it" href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Meu perfil</a>
-<div class="pe">Ver o site: <a href="analise.html">Análise diária</a> · <a href="teses.html">Teses do Mês</a></div>
+<div class="pe">Ver o site: <a href="analise.html">Análise operacional</a> · <a href="teses.html">Teses do Mês</a></div>
 </aside>
 <div class="veu" id="veu"></div>
 <div>
@@ -639,7 +639,7 @@ async function salvar(publicar){ lerPags();
   const paginas = publicar ? PAGS.filter(p => !vazias.includes(p)) : PAGS;
   const {error} = await sb.from('analises').upsert({dia:$('a-dia').value, paginas, publicada:publicar});
   if (error) return msg('m-analise', 'Não deu para salvar: ' + error.message, 'err');
-  PUB = publicar; PUB_EM = publicar ? new Date().toISOString() : null; EDITANDO_PUB = false; PAGS = paginas; estado(); desenharPags(); modoAnalise($('a-dia').value); msg('m-analise', publicar ? 'Publicada. Já aparece na Análise diária do site.' : 'Rascunho salvo. Não aparece no site.', 'ok'); }
+  PUB = publicar; PUB_EM = publicar ? new Date().toISOString() : null; EDITANDO_PUB = false; PAGS = paginas; estado(); desenharPags(); modoAnalise($('a-dia').value); msg('m-analise', publicar ? 'Publicada. Já aparece na Análise operacional do site.' : 'Rascunho salvo. Não aparece no site.', 'ok'); }
 $('a-rasc').addEventListener('click', () => salvar(false));
 $('a-pub').addEventListener('click', () => salvar(true));
 $('a-despub').addEventListener('click', () => salvar(false));
