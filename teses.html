@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teses · Legacy Research</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legacy Research">
+<meta property="og:title" content="Teses do Mês · Legacy Research">
+<meta property="og:description" content="Apostas com regra, prazo e placar que atualiza sozinho. Quando o prazo acaba, mostramos o resultado, tenha dado certo ou não.">
+<meta property="og:url" content="https://legacyresearch.github.io/teses.html">
+<meta property="og:image" content="https://legacyresearch.github.io/img/og/teses.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://legacyresearch.github.io/teses.html">
 <meta name="description" content="Teses do Mês da Legacy Research: apostas com regra, prazo e placar que atualiza sozinho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -198,6 +208,7 @@ footer .rodape-marca{display:block;width:96px;height:auto;margin:0 0 16px;opacit
  .num b{font-size:18px}
  .rep{flex-direction:column;align-items:flex-start}
 }
+.dl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.dl-row a,.dl-row button{font:600 13px Inter,sans-serif;color:var(--tx);background:var(--card,#151920);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer;min-height:0}.dl-row a:hover,.dl-row button:hover{border-color:var(--az)}.dl-row .av{margin-left:auto;font-size:12.5px;color:var(--mut)}.rodape-links{margin:10px 0 0}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -205,7 +216,7 @@ footer .rodape-marca{display:block;width:96px;height:auto;margin:0 0 16px;opacit
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Legacy Research, página inicial"><img src="logo.png" width="30" height="30" alt="" style="vertical-align:-8px;margin-right:10px">Legacy <span>Research</span></a>
-<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html">Análise operacional</a><a href="#teses" class="on" aria-current="page">Teses do Mês</a><a href="index.html#focus">Análise do Focus</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
+<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html">Análise operacional</a><a href="teses.html" class="on" aria-current="page">Teses do Mês</a><a href="focus.html">Análise do Focus</a><a href="placar.html">Placar</a><a href="metodologia.html">Metodologia</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
 </div></header>
 
 <!-- LISTA -->
@@ -269,6 +280,7 @@ footer .rodape-marca{display:block;width:96px;height:auto;margin:0 0 16px;opacit
 <div class="gat"><div class="t">Tempo de placar até <b>26/02/2027</b></div><div class="bar"><div id="g3"></div></div><small id="g3s"></small></div>
 </div>
 <div class="regra"><b>Regra:</b> acertou se, em 26/02/2027, o Ibovespa em dólar tiver rendido mais que a Nasdaq desde o marco zero <b>e</b> o dólar estiver abaixo do valor do marco zero (R$ 5,71). Parcial se só uma das duas condições valer. Errou se nenhuma valer. <b>Encerramento antecipado:</b> se o dólar fechar acima de R$ 6,10, ou se Ibovespa em dólar e Nasdaq caírem os dois mais de 10%. Marco zero: fechamento de 04/12/2026, último pregão antes da publicação. <a href="https://github.com/LegacyResearch/legacy-research/tree/main/Teses/2026-12_Tese-Mensal_Ouroboros" target="_blank" rel="noopener" style="color:var(--az)">Método e dados no GitHub →</a></div>
+<div class="dl-row"><a href="dados/teses/ouroboros/placar.csv" download="legacy-tese-ouroboros-placar.csv">Baixar placar diário (CSV)</a><a href="dados/teses/ouroboros/config.json" download>Regras e marco zero (JSON)</a><a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/teses.py" target="_blank" rel="noopener">Ver o código</a><a href="metodologia.html#citar">Como citar</a><span class="av">Conteúdo educacional. Não é recomendação de investimento.</span></div>
 </section>
 
 <section class="blk" id="s-radar">
@@ -289,7 +301,7 @@ footer .rodape-marca{display:block;width:96px;height:auto;margin:0 0 16px;opacit
 </section>
 </main>
 
-<footer><div class="wrap"><img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">Legacy Research é um laboratório de estudo de universitários. Este conteúdo é educativo e não é recomendação de investimento. Marco zero: Broadcast (via BB Investalk) e Journal Arta. Fechamentos diários: Yahoo Finance (^BVSP, BRL=X, ^IXIC), atualizados pelo GitHub Actions. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código; a análise e as opiniões são do time.</div></footer>
+<footer><div class="wrap"><img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">Legacy Research é um laboratório de estudo de universitários. Este conteúdo é educativo e não é recomendação de investimento. Marco zero: Broadcast (via BB Investalk) e Journal Arta. Fechamentos diários: Yahoo Finance (^BVSP, BRL=X, ^IXIC), atualizados pelo GitHub Actions. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código; a análise e as opiniões são do time.<p class="rodape-links"><a href="metodologia.html">Metodologia</a> · <a href="metodologia.html#aviso">Aviso legal</a> · <a href="metodologia.html#citar">Como citar</a> · <a href="https://github.com/LegacyResearch/LegacyResearch.github.io" target="_blank" rel="noopener">Código no GitHub</a></p></div></footer>
 
 <script>
 // ===== Dados: lidos dos arquivos do site (o placar é atualizado todo dia útil pelo GitHub Actions) =====

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise do Focus · Legacy Research</title>
+<meta name="description" content="O que o mercado espera para inflação, Selic, dólar e PIB, com dados do Boletim Focus do Banco Central e a leitura semanal da Legacy Research.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legacy Research">
+<meta property="og:title" content="Análise do Focus · Legacy Research">
+<meta property="og:description" content="O que o mercado espera para inflação, Selic, dólar e PIB, toda segunda, com a nossa leitura da semana.">
+<meta property="og:url" content="https://legacyresearch.github.io/focus.html">
+<meta property="og:image" content="https://legacyresearch.github.io/img/og/focus.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://legacyresearch.github.io/focus.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0B0D10; --card:#151920; --line:#1E232B; --text:#F4F6F8; --sub:#C3CAD4; --mut:#8A94A3; --acc:#3D7BFF; --acc-h:#5B8CFF; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, system-ui, sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  .acc { color:var(--acc); }
+
+  .hero { position:relative; min-height:100vh; min-height:100svh; overflow:hidden; display:flex; flex-direction:column; border-bottom:1px solid var(--line); }
+  #scene { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(11,13,16,.94) 0%, rgba(11,13,16,.6) 36%, rgba(11,13,16,0) 60%); }
+  .hero-inner { position:relative; z-index:2; width:100%; padding-top:28px; padding-bottom:40px; }
+  .brand { display:flex; align-items:center; gap:12px; margin-bottom:clamp(24px, 5vh, 56px); }
+  .brand span { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:21px; }
+  h1 { font-family:'Space Grotesk', sans-serif; font-size:clamp(36px, 7vw, 72px); line-height:1.03; letter-spacing:-1.5px; margin:0 0 16px; max-width:760px; }
+  .lead { font-size:clamp(16px, 2.2vw, 20px); color:var(--sub); max-width:540px; margin:0 0 24px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid #2A303A; color:var(--text); background:rgba(11,13,16,.65); }
+  .btn:hover { border-color:var(--acc); }
+  .btn.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .btn.primary:hover { background:var(--acc-h); }
+  .scroll { position:absolute; z-index:2; left:0; right:0; bottom:16px; text-align:center; font-size:12px; letter-spacing:3px; color:var(--mut); text-decoration:none; }
+
+  section { padding:64px 0; border-bottom:1px solid var(--line); }
+  .kick { font-size:13px; font-weight:600; letter-spacing:3px; color:var(--acc); margin:0 0 10px; }
+  h2 { font-family:'Space Grotesk', sans-serif; font-size:clamp(28px, 4vw, 38px); line-height:1.15; margin:0 0 20px; }
+  p { margin:0 0 14px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .grid { align-items:start; }
+  .card { background:var(--card); border-radius:14px; padding:24px; transition:transform .25s ease, box-shadow .25s ease; display:block; width:100%; text-align:left; font:inherit; color:inherit; border:1px solid transparent; cursor:pointer; }
+  .card:hover { transform:translateY(-4px); }
+  .card:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+  .card[aria-expanded="true"] { border-color:var(--acc); transform:none; }
+  .card.hl[aria-expanded="true"] { border-color:#fff; }
+  .more { display:flex; align-items:center; gap:8px; margin-top:16px; font-size:13px; font-weight:600; letter-spacing:2px; color:var(--acc); }
+  .card.hl .more { color:#fff; }
+  .more i { font-style:normal; display:inline-block; transition:transform .25s ease; font-size:18px; line-height:1; }
+  .card[aria-expanded="true"] .more i { transform:rotate(45deg); }
+  .det { display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s ease; }
+  .card[aria-expanded="true"] .det { grid-template-rows:1fr; }
+  .det > div { overflow:hidden; }
+  .det ul { margin:16px 0 0; padding:16px 0 0; border-top:1px solid rgba(255,255,255,.12); list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .det li { font-size:14.5px; line-height:1.5; color:var(--sub); padding-left:16px; position:relative; }
+  .det li::before { content:""; position:absolute; left:0; top:9px; width:6px; height:6px; background:var(--acc); }
+  .det li b { color:var(--text); font-weight:600; }
+  .card.hl .det li { color:#fff; }
+  .card.hl .det li::before { background:#fff; }
+  .card.hl .det li b { color:#fff; }
+  .card.hl .det ul { border-top-color:rgba(255,255,255,.35); }
+  .card h3 { font-family:'Space Grotesk', sans-serif; font-size:22px; margin:0 0 8px; }
+  .card p { font-size:15px; margin:0; }
+  .card p.kick { margin-bottom:10px; font-size:13px; }
+  .card.hl { background:var(--acc); }
+  .card.hl .kick, .card.hl p { color:#fff; }
+  .pillars { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; margin-top:28px; }
+  .pillars div { border-top:3px solid var(--acc); padding-top:16px; }
+  .pillars b { display:block; font-family:'Space Grotesk', sans-serif; font-size:26px; margin-bottom:4px; }
+  .pillars span { color:var(--sub); font-size:15px; }
+  footer { padding:40px 0 56px; font-size:14px; }
+  footer p { color:var(--mut); }
+  footer .rodape-marca { display:block; width:96px; height:auto; margin:0 0 18px; opacity:.9; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .card, .det, .more i { transition:none; } }
+.fc-abas { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 20px; }
+.fc-abas button { min-height:42px; padding:0 20px; border-radius:999px; font:600 15px Inter, system-ui, sans-serif; border:1px solid #2A303A; color:var(--text); background:transparent; cursor:pointer; }
+.fc-abas button:hover { border-color:var(--acc); }
+.fc-abas button.ativa { background:var(--acc); border-color:var(--acc); color:#fff; }
+.fc-abas button:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+.fc-numeros { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px; }
+.fc-card { background:var(--card); border-radius:14px; padding:22px 24px; }
+.fc-card .ano { font-size:13px; font-weight:600; letter-spacing:1px; color:var(--mut); text-transform:uppercase; }
+.fc-card .valor { font-family:'Space Grotesk', sans-serif; font-size:40px; font-weight:700; margin-top:4px; }
+.fc-card .var { font-size:14px; margin-top:2px; color:var(--mut); }
+.fc-sobe { color:#FF7A7A !important; } .fc-desce { color:#4ADE80 !important; }
+#focus figure { margin:0; }
+#focus figure img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+#focus figcaption { font-size:13px; color:var(--mut); margin-top:10px; }
+.fc-leitura { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--acc); border-radius:14px; padding:22px 22px 18px; }
+.fc-leitura h3 { font-family:'Space Grotesk', sans-serif; font-size:20px; margin:0 0 10px; }
+.fc-leitura p { white-space:pre-line; margin:0; }
+.fc-leitura .fc-leitura-texto { font-size:16.5px; line-height:1.65; color:var(--text); }
+.fc-leitura-voltar { margin-top:12px; background:none; border:0; padding:0; color:var(--acc); font:600 13px Inter, system-ui, sans-serif; cursor:pointer; }
+.fc-leitura.fc-trocou .fc-leitura-texto { animation:fc-sobe-card .4s ease both; }
+.fc-leitura p.fc-leitura-data { font-size:13px; font-weight:600; letter-spacing:2px; color:var(--acc); margin:0 0 6px; text-transform:uppercase; }
+.fc-antigas { margin-top:22px; border-top:1px solid var(--line); padding-top:14px; }
+.fc-antigas summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--sub); list-style:none; display:inline-flex; align-items:center; gap:8px; }
+.fc-antigas summary::-webkit-details-marker { display:none; }
+.fc-antigas summary::before { content:"+"; color:var(--acc); font-size:18px; line-height:1; transition:transform .25s ease; }
+.fc-antigas[open] summary::before { transform:rotate(45deg); }
+.fc-antigas summary:hover { color:var(--text); }
+.fc-antiga { padding:14px 0; border-bottom:1px solid var(--line); }
+.fc-antiga:last-child { border-bottom:0; }
+.fc-antiga b { display:block; font-size:12px; letter-spacing:2px; color:var(--mut); margin-bottom:4px; text-transform:uppercase; }
+.fc-antiga p { font-size:15px; }
+.fc-fonte { font-size:13px; color:var(--mut); margin:16px 0 0; }
+.fc-fonte a { color:var(--acc); }
+
+/* ---------- topo: marca + indicador "ao vivo" do Focus ---------- */
+.topo { display:flex; flex-direction:column; align-items:flex-start; gap:14px; margin-bottom:clamp(24px, 5vh, 56px); }
+.topo .brand { margin-bottom:0; }
+/* cabeçalho: espaço para novos itens no futuro (é só repetir o <a class="menu-item">) */
+.menu { display:flex; flex-wrap:wrap; gap:4px 22px; padding-top:12px; border-top:1px solid rgba(255,255,255,.08); }
+.menu-item { position:relative; display:inline-flex; align-items:center; gap:9px; padding:4px 0; font:600 14px Inter, system-ui, sans-serif; color:var(--sub); text-decoration:none; transition:color .2s ease; }
+.menu-item::after { content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--acc); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+.menu-item:hover { color:var(--text); }
+.menu-item:hover::after { transform:scaleX(1); }
+.menu-item:focus-visible { outline:2px solid var(--acc); outline-offset:4px; border-radius:2px; }
+.fc-pulso { position:relative; width:8px; height:8px; border-radius:50%; background:#4ADE80; flex:none; }
+.fc-pulso::after { content:""; position:absolute; inset:0; border-radius:50%; background:#4ADE80; animation:fc-pulso 1.8s ease-out infinite; }
+@keyframes fc-pulso { from { transform:scale(1); opacity:.7; } to { transform:scale(3); opacity:0; } }
+
+/* ---------- tela própria do painel ---------- */
+.fc-tela { position:fixed; inset:0; z-index:90; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.fc-tela[hidden] { display:none; }
+.fc-tela::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(#1A2130 1px, transparent 1px), linear-gradient(90deg, #1A2130 1px, transparent 1px); background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); }
+.fc-barra-topo { position:sticky; top:0; z-index:2; background:rgba(11,13,16,.85); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.fc-barra-topo-in { display:flex; align-items:center; justify-content:space-between; min-height:64px; max-width:1240px; margin:0 auto; padding:0 24px; }
+.fc-marca-mini { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; letter-spacing:.5px; color:var(--text); text-decoration:none; white-space:nowrap; }
+.fc-nav { display:flex; gap:6px; }
+.fc-nav a { text-decoration:none; font:400 14px Inter, system-ui, sans-serif; color:var(--mut); padding:8px 14px; border-radius:999px; white-space:nowrap; }
+.fc-nav a:hover { color:var(--text); }
+.fc-nav a.on { color:var(--text); background:#1B2029; }
+@media (max-width:860px) { .fc-barra-topo-in { flex-wrap:wrap; padding:12px 24px 10px; gap:6px; } .fc-nav { width:100%; overflow-x:auto; scrollbar-width:none; } .fc-nav::-webkit-scrollbar { display:none; } .fc-nav a { flex:none; padding:7px 12px; font-size:13.5px; } }
+@media (max-width:640px) { .fc-barra-topo-in { padding:12px 18px 10px; } .fc-marca-mini { font-size:18px; } }
+.fc-conteudo { position:relative; max-width:1240px; margin:0 auto; padding:22px 24px 32px; }
+.fc-cabeca { display:flex; align-items:flex-end; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; margin-bottom:16px; }
+.fc-cabeca h2 { margin:0 0 4px; font-size:clamp(26px, 3vw, 34px); }
+.fc-cabeca .kick { margin-bottom:6px; }
+.fc-sub { margin:0; font-size:14.5px; color:var(--mut); max-width:560px; }
+.fc-cabeca .fc-abas { margin:0; }
+.fc-grade { display:grid; grid-template-columns:minmax(0, 1.75fr) minmax(0, 1fr); gap:16px; align-items:stretch; }
+.fc-col-grafico { margin:0; min-width:0; }
+.fc-col-leitura { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.fc-col-leitura .fc-fonte { margin:0; font-size:12px; }
+.fc-grafico-box { height:100%; display:flex; flex-direction:column; }
+.fc-grafico-box .fc-numeros { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0 0 12px; }
+.fc-grafico-box .fc-card { background:none; padding:0; border-radius:0; }
+.fc-grafico-box .fc-card .valor { font-size:30px; margin-top:0; line-height:1.2; }
+.fc-grafico-box .fc-card .var { font-size:13px; }
+.fc-grafico-box figcaption { margin-top:8px; font-size:12px; color:var(--mut); }
+/* tudo numa tela só em telas grandes */
+@media (min-width:900px) and (min-height:600px) {
+  .fc-conteudo { height:calc(100vh - 65px); height:calc(100svh - 65px); display:flex; flex-direction:column; padding-bottom:20px; }
+  .fc-grade { flex:1; min-height:0; }
+  .fc-col-grafico, .fc-col-leitura { min-height:0; }
+  .fc-canvas-wrap { flex:1; height:auto; min-height:180px; }
+  .fc-leitura { flex:1; min-height:0; overflow-y:auto; }
+}
+@media (max-width:899px) {
+  .fc-grade { grid-template-columns:1fr; }
+  .fc-canvas-wrap { height:240px; }
+  .fc-sub { display:none; }
+  .fc-conteudo { padding-top:16px; }
+  .fc-cabeca { margin-bottom:12px; }
+  .fc-cabeca .fc-abas { gap:6px; }
+  .fc-cabeca .fc-abas button { min-height:36px; padding:0 14px; font-size:14px; }
+  .fc-grafico-box { padding:14px 14px 8px; }
+  .fc-grafico-box .fc-numeros { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; }
+  .fc-grafico-box .fc-card .valor { font-size:24px; }
+  .fc-grafico-box .fc-card .ano { font-size:11px; }
+  .fc-grafico-box .fc-card .var { font-size:12px; }
+  .fc-leitura .fc-leitura-texto { font-size:15.5px; }
+}
+
+/* gráfico interativo */
+.fc-grafico-box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 10px; }
+.fc-grafico-topo { display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:10px; font-size:13px; color:var(--sub); }
+.fc-serie { display:inline-flex; align-items:center; gap:8px; }
+.fc-serie::before { content:""; width:18px; height:3px; border-radius:2px; background:var(--acc); }
+.fc-s2::before { background:#9DBBFF; height:0; border-top:2px dashed #9DBBFF; }
+.fc-s3::before { display:none; }
+.fc-s3 i { width:10px; height:10px; border-radius:50%; background:#F4F6F8; border:2px solid var(--acc); }
+.fc-canvas-wrap { position:relative; height:clamp(240px, 42vw, 360px); }
+#fc-grafico-png { width:100%; height:auto; border-radius:10px; display:block; }
+#fc-grafico-png[hidden], .fc-canvas-wrap[hidden] { display:none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-card { animation:none; } #fc-grafico, #fc-grafico.revela { clip-path:none; transition:none; } .fc-pulso::after { animation:none; }
+}
+
+.fc-pagina { position:static; min-height:100vh; overflow:visible; }
+.fc-pagina::before { position:absolute; }
+.fc-dados { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.fc-dados a, .fc-dados button { font:600 13px Inter, sans-serif; color:var(--text); background:#151920; border:1px solid var(--line); border-radius:999px; padding:8px 14px; text-decoration:none; cursor:pointer; }
+.fc-dados a:hover, .fc-dados button:hover { border-color:var(--acc); }
+.fc-citar { margin-top:10px; background:#151920; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13px; color:var(--sub); }
+.fc-citar code { display:block; margin-top:6px; color:var(--text); font:12.5px/1.5 ui-monospace, monospace; white-space:normal; }
+.rodape-links { font-size:13px; } .rodape-links a { color:var(--sub); }
+</style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<main id="focus" class="fc-tela fc-pagina ativa" aria-labelledby="fc-titulo">
+<div class="fc-barra-topo">
+<div class="fc-barra-topo-in">
+<a class="fc-marca-mini" href="index.html"><img src="logo.png" width="30" height="30" alt=""><span>Legacy <span class="acc">Research</span></span></a>
+<nav class="fc-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html">Análise operacional</a><a href="teses.html">Teses do Mês</a><a href="focus.html" class="on" aria-current="page">Análise do Focus</a><a href="placar.html">Placar</a><a href="metodologia.html">Metodologia</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
+</div>
+</div>
+<div class="fc-conteudo">
+<div class="fc-cabeca fc-in">
+<div>
+<p class="kick">BOLETIM FOCUS · <span id="fc-atualizado">ATUALIZA TODA SEGUNDA</span></p>
+<h2 id="fc-titulo">Análise do Focus</h2>
+<p class="fc-sub">O que o mercado espera para a economia brasileira, com dados do Banco Central, e a nossa leitura de cada semana.</p>
+</div>
+<div class="fc-abas" id="fc-abas" role="group" aria-label="Escolha o indicador">
+<button type="button" data-id="ipca">IPCA</button>
+<button type="button" data-id="selic">Selic</button>
+<button type="button" data-id="cambio">Câmbio</button>
+<button type="button" data-id="pib">PIB</button>
+</div>
+</div>
+<div class="fc-grade">
+<figure class="fc-col-grafico fc-in">
+<div class="fc-grafico-box" id="fc-grafico">
+<div class="fc-numeros" id="fc-numeros"><div class="fc-card"><div class="ano">Carregando os dados…</div></div></div>
+<div class="fc-grafico-topo"><span class="fc-serie fc-s1"></span><span class="fc-serie fc-s2"></span><span class="fc-serie fc-s3"><i></i>Leitura da semana (clique no ponto)</span></div>
+<div class="fc-canvas-wrap"><canvas id="fc-canvas" role="img" aria-label="Gráfico interativo das projeções do Boletim Focus"></canvas></div>
+<img id="fc-grafico-png" alt="" hidden>
+<figcaption id="fc-legenda"></figcaption>
+</div>
+<div class="fc-dados"><a href="dados/focus.csv" download="legacy-focus.csv">Baixar dados (CSV)</a><a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/focus.py" target="_blank" rel="noopener">Ver o código</a><button type="button" id="fc-citar-b" aria-expanded="false" aria-controls="fc-citar">Como citar</button></div>
+<div class="fc-citar" id="fc-citar" hidden>Legacy Research. Análise do Focus. Dados: Banco Central do Brasil, Boletim Focus. Disponível em legacyresearch.github.io/focus.html. Acesso em <span id="fc-hoje"></span>.</div>
+</figure>
+<aside class="fc-col-leitura fc-in">
+<div class="fc-leitura" id="fc-leitura">
+<p class="fc-leitura-data" id="fc-leitura-data">LEITURA DA SEMANA</p>
+<h3>Nossa leitura</h3>
+<p id="fc-leitura-texto" class="fc-leitura-texto">A leitura da semana sai toda segunda, depois do Focus.</p>
+<button type="button" class="fc-leitura-voltar" id="fc-leitura-voltar" hidden>← Voltar para a mais recente</button>
+<details class="fc-antigas" id="fc-antigas" hidden>
+<summary>Semanas anteriores</summary>
+<div id="fc-antigas-lista"></div>
+</details>
+</div>
+<img src="img/guepardo-rodape.png" width="72" height="72" alt="Guepardo azul da Legacy Research" style="display:block;width:72px;height:auto;margin:28px 0 12px;opacity:.9">
+<p class="fc-fonte">Fonte: <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener">Banco Central do Brasil – Boletim Focus</a>. Projeções medianas do mercado. Conteúdo educacional, sem recomendação de investimento.</p>
+</aside>
+</div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">
+    <p>Conteúdo educacional. Não fazemos recomendação de investimentos.</p>
+    <p class="rodape-links"><a href="metodologia.html">Metodologia</a> · <a href="metodologia.html#aviso">Aviso legal</a> · <a href="metodologia.html#citar">Como citar</a> · <a href="https://github.com/LegacyResearch/LegacyResearch.github.io" target="_blank" rel="noopener">Código no GitHub</a></p>
+    <p>© 2026 Legacy Research · Projeto independente</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// Painel do Boletim Focus: lê dados/focus.csv e graficos/*.png, gerados toda segunda pelo robô do GitHub Actions
+(function () {
+var IND = {
+  ipca:   { nome: "IPCA",      titulo: "IPCA",                imagem: "ipca_focus.png",   tipo: "pct",
+            legenda: "Projeção mediana do IPCA. Faixa azul: tolerância da meta (1,5% a 4,5%).",
+            escalaMin: 2, banda: [1.5, 4.5], centro: 3 },
+  selic:  { nome: "Selic",     titulo: "Selic no fim do ano", imagem: "selic_focus.png",  tipo: "pct",
+            legenda: "Projeção mediana da Selic no fim de cada ano (% ao ano).", escalaMin: 3 },
+  cambio: { nome: "Câmbio",    titulo: "Dólar no fim do ano", imagem: "cambio_focus.png", tipo: "real",
+            legenda: "Projeção mediana do dólar no fim de cada ano (R$ por US$).", escalaMin: 1 },
+  pib:    { nome: "PIB Total", titulo: "PIB",                 imagem: "pib_focus.png",    tipo: "pct",
+            legenda: "Projeção mediana do crescimento do PIB (%).", escalaMin: 2, altaBoa: true }
+};
+var leituras = [], grafico = null;
+var linhas = [], ultimaData = null, atual = "ipca";
+// onde procurar dados e gráficos: primeiro ao lado da página, depois o site publicado, depois o repositório.
+// Assim o painel funciona no GitHub Pages, abrindo o arquivo no computador e em prévias.
+var BASES = ["", "https://legacyresearch.github.io/", "https://raw.githubusercontent.com/LegacyResearch/LegacyResearch.github.io/main/"];
+function buscar(caminho, i) {
+  i = i || 0;
+  return fetch(BASES[i] + caminho, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .catch(function (e) { if (i + 1 < BASES.length) return buscar(caminho, i + 1); throw e; });
+}
+var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fmt(v, tipo) { var n = v.toFixed(2).replace(".", ","); return tipo === "real" ? "R$ " + n : n + "%"; }
+function mostrar(id) {
+  var cfg = IND[id] || IND.ipca;
+  document.querySelectorAll("#fc-abas button").forEach(function (b) {
+    var on = b.dataset.id === id; b.classList.toggle("ativa", on); b.setAttribute("aria-pressed", on);
+  });
+  desenhar(id, cfg);
+  var leg = cfg.legenda;
+  if (ultimaData) document.getElementById("fc-atualizado").textContent = "ATUALIZADO EM " + ultimaData.toLocaleDateString("pt-BR", { timeZone: "UTC" });
+  document.getElementById("fc-legenda").textContent = leg;
+  var caixa = document.getElementById("fc-numeros");
+  var dados = linhas.filter(function (l) { return l.indicador === cfg.nome; });
+  if (!dados.length) { caixa.innerHTML = '<div class="fc-card"><div class="ano">Ainda não há dados para este indicador.</div></div>'; return; }
+  caixa.innerHTML = "";
+  Array.from(new Set(dados.map(function (l) { return l.ano; }))).sort().forEach(function (ano) {
+    var serie = dados.filter(function (l) { return l.ano === ano; }).sort(function (a, b) { return a.data - b.data; });
+    var ult = serie[serie.length - 1];
+    var antes = serie.filter(function (l) { return l.data <= new Date(ult.data - 7 * 864e5); }).pop();
+    var txt = "", cls = "";
+    if (antes) {
+      var d = ult.mediana - antes.mediana;
+      var val = cfg.tipo === "real" ? "R$ " + Math.abs(d).toFixed(2).replace(".", ",") : Math.abs(d).toFixed(2).replace(".", ",") + " p.p.";
+      txt = Math.abs(d) < 0.005 ? "sem mudança na semana" : (d > 0 ? "▲ " : "▼ ") + val + " na semana";
+      // cor: vermelho quando piora, verde quando melhora (no PIB, subir é bom; nos outros, cair é bom)
+      var melhorou = cfg.altaBoa ? d > 0 : d < 0;
+      cls = Math.abs(d) < 0.005 ? "" : (melhorou ? "fc-desce" : "fc-sobe");
+    }
+    caixa.insertAdjacentHTML("beforeend", '<div class="fc-card"><div class="ano">' + cfg.titulo + " · " + ano +
+      '</div><div class="valor" data-v="' + ult.mediana + '">' + fmt(ult.mediana, cfg.tipo) + '</div><div class="var ' + cls + '">' + txt + "</div></div>");
+  });
+  contar(caixa, cfg.tipo);
+}
+// ---------- gráfico interativo (Chart.js) ----------
+function dataISO(d) { return d.toISOString().slice(0, 10); }
+function dataCurta(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0].slice(2); }
+function quebrar(txt, n) {           // quebra o texto da leitura em linhas para caber na caixinha
+  var out = [], linha = "";
+  txt.split(" ").forEach(function (w) { if ((linha + " " + w).trim().length > n) { out.push(linha.trim()); linha = w; } else linha += " " + w; });
+  if (linha.trim()) out.push(linha.trim()); return out;
+}
+var bandaMeta = {                    // faixa da meta de inflação desenhada atrás das linhas
+  id: "fcBanda",
+  beforeDatasetsDraw: function (c, args, op) {
+    if (!op || !op.banda) return;
+    var y = c.scales.y, a = c.chartArea, ctx = c.ctx;
+    var y1 = Math.max(a.top, y.getPixelForValue(op.banda[1])), y2 = Math.min(a.bottom, y.getPixelForValue(op.banda[0]));
+    ctx.save();
+    if (y2 > y1) { ctx.fillStyle = "rgba(61,123,255,.09)"; ctx.fillRect(a.left, y1, a.right - a.left, y2 - y1); }
+    var yc = y.getPixelForValue(op.centro);
+    if (yc > a.top && yc < a.bottom) {
+      ctx.strokeStyle = "rgba(195,202,212,.5)"; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(a.left, yc); ctx.lineTo(a.right, yc); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = "#8A94A3"; ctx.font = "11px Inter, sans-serif"; ctx.fillText("Meta " + String(op.centro).replace(".", ",") + "%", a.left + 6, yc - 6);
+    }
+    var yt = y.getPixelForValue(op.banda[1]);
+    if (yt > a.top && yt < a.bottom) { ctx.fillStyle = "#8A94A3"; ctx.font = "11px Inter, sans-serif"; ctx.fillText("Teto " + String(op.banda[1]).replace(".", ",") + "%", a.left + 6, yt - 6); }
+    ctx.restore();
+  }
+};
+function desenhar(id, cfg) {
+  var box = document.getElementById("fc-grafico"), png = document.getElementById("fc-grafico-png"), cv = document.getElementById("fc-canvas");
+  box.classList.remove("revela");
+  var dados = linhas.filter(function (l) { return l.indicador === cfg.nome; });
+  if (!window.Chart || !dados.length) {        // sem Chart.js (ou sem dados): volta para a imagem gerada pelo robô
+    cv.parentNode.hidden = true; png.hidden = false;
+    png.alt = "Gráfico das projeções do Boletim Focus para " + cfg.titulo;
+    var t = 0, suf = "graficos/" + cfg.imagem + "?v=" + (ultimaData ? ultimaData.getTime() : Date.now());
+    png.onload = function () { box.classList.add("revela"); };
+    png.onerror = function () { t++; if (t < BASES.length) png.src = BASES[t] + suf; else box.classList.add("revela"); };
+    png.src = BASES[0] + suf; return;
+  }
+  cv.parentNode.hidden = false; png.hidden = true;
+  var anos = Array.from(new Set(dados.map(function (l) { return l.ano; }))).sort();
+  var limite = new Date(ultimaData - 365 * 864e5);
+  var datas = Array.from(new Set(dados.filter(function (l) { return l.data >= limite; }).map(function (l) { return dataISO(l.data); }))).sort();
+  var mapa = {}; dados.forEach(function (l) { mapa[l.ano + "|" + dataISO(l.data)] = l.mediana; });
+  var cores = ["#3D7BFF", "#9DBBFF"], todos = [];
+  var sets = anos.slice(0, 2).map(function (ano, i) {
+    var vals = datas.map(function (d) { var v = mapa[ano + "|" + d]; if (v != null) todos.push(v); return v == null ? null : v; });
+    return { label: cfg.titulo + " " + ano, data: vals, borderColor: cores[i], backgroundColor: cores[i], borderWidth: i ? 2 : 2.5,
+             borderDash: i ? [6, 4] : [], pointRadius: 0, pointHoverRadius: 4, tension: .25, spanGaps: true };
+  });
+  // marcadores: cada Leitura da semana vira um ponto sobre a linha do ano atual
+  var base = sets[0].data, marcas = datas.map(function () { return null; }), textos = {};
+  leituras.forEach(function (lt) {
+    var idx = -1; for (var k = 0; k < datas.length; k++) if (datas[k] <= lt.data) idx = k;
+    if (idx < 0) return;
+    while (idx > 0 && base[idx] == null) idx--;
+    if (base[idx] == null) return;
+    marcas[idx] = base[idx]; textos[idx] = lt;
+  });
+  sets.push({ label: "Leitura da semana", data: marcas, showLine: false, pointRadius: 7, pointHoverRadius: 9,
+              pointBackgroundColor: "#F4F6F8", pointBorderColor: "#3D7BFF", pointBorderWidth: 3, order: -1 });
+  var sl = document.querySelectorAll(".fc-serie");
+  sl[0].textContent = cfg.titulo + " " + (anos[0] || ""); sl[1].textContent = anos[1] ? cfg.titulo + " " + anos[1] : ""; sl[1].hidden = !anos[1];
+  // escala mínima: pequenas variações não parecem enormes
+  var mn = Math.min.apply(null, todos), mx = Math.max.apply(null, todos), faixa = cfg.escalaMin || 0;
+  if (cfg.banda) { mn = Math.min(mn, cfg.centro); }
+  if (mx - mn < faixa) { var meio = (mx + mn) / 2; mn = meio - faixa / 2; mx = meio + faixa / 2; }
+  var folga = (mx - mn) * 0.08;
+  if (grafico) grafico.destroy();
+  grafico = new Chart(cv, {
+    type: "line",
+    data: { labels: datas, datasets: sets },
+    plugins: [bandaMeta],
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: calmo ? false : { duration: 600 },
+      interaction: { mode: "nearest", intersect: false, axis: "x" },
+      layout: { padding: { top: 6, right: 6 } },
+      scales: {
+        x: { grid: { display: false }, border: { color: "#2A303A" },
+             ticks: { color: "#8A94A3", maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { family: "Inter", size: 11 },
+                      callback: function (v) { var d = this.getLabelForValue(v).split("-"); return ["", "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"][+d[1]] + "/" + d[0].slice(2); } } },
+        y: { min: mn - folga, max: mx + folga, grid: { color: "rgba(255,255,255,.06)" }, border: { display: false },
+             ticks: { color: "#8A94A3", font: { family: "Inter", size: 11 }, maxTicksLimit: 6,
+                      callback: function (v) { return cfg.tipo === "real" ? "R$ " + v.toFixed(2).replace(".", ",") : v.toFixed(1).replace(".", ",") + "%"; } } }
+      },
+      plugins: {
+        legend: { display: false }, fcBanda: cfg.banda ? { banda: cfg.banda, centro: cfg.centro } : null,
+        tooltip: {
+          backgroundColor: "#0B0D10", borderColor: "#2A303A", borderWidth: 1, padding: 12, titleColor: "#F4F6F8", bodyColor: "#C3CAD4",
+          titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" }, displayColors: true, boxPadding: 4,
+          callbacks: {
+            title: function (it) { return it.length ? dataCurta(it[0].label) : ""; },
+            label: function (it) {
+              if (it.datasetIndex === sets.length - 1) return "Leitura da semana";
+              return it.dataset.label + ": " + fmt(it.parsed.y, cfg.tipo);
+            },
+            afterBody: function (it) {
+              var m = it.filter(function (x) { return x.datasetIndex === sets.length - 1; })[0];
+              if (!m || !textos[m.dataIndex]) return [];
+              // no celular o texto inteiro cobriria o gráfico: lá ele aparece na caixa embaixo, ao tocar no ponto
+              return window.innerWidth > 640 ? [""].concat(quebrar(textos[m.dataIndex].texto, 46)) : ["", "Toque para ler a análise"];
+            }
+          }
+        }
+      },
+      onClick: function (e, els) {          // clique no marcador: a leitura daquela semana aparece no card ao lado
+        var m = els.filter(function (x) { return x.datasetIndex === sets.length - 1; })[0];
+        if (m && textos[m.index]) mostrarLeitura(textos[m.index], textos[m.index] === leituras[0]);
+      }
+    }
+  });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("revela"); }); });
+}
+
+// ---------- leitura da semana (card ao lado do gráfico) ----------
+function mostrarLeitura(lt, recente) {
+  var box = document.getElementById("fc-leitura");
+  document.getElementById("fc-leitura-data").textContent = (recente ? "Leitura mais recente · " : "Leitura da semana · ") + "Focus de " + dataCurta(lt.data);
+  document.getElementById("fc-leitura-texto").textContent = lt.texto;
+  document.getElementById("fc-leitura-voltar").hidden = !!recente;
+  box.classList.remove("fc-trocou"); void box.offsetWidth; box.classList.add("fc-trocou");
+}
+document.getElementById("fc-leitura-voltar").addEventListener("click", function () { if (leituras[0]) mostrarLeitura(leituras[0], true); });
+
+// números sobem de zero até o valor da semana
+function contar(caixa, tipo) {
+  if (calmo) return;
+  var els = caixa.querySelectorAll(".valor[data-v]"), t0 = performance.now(), DUR = 900;
+  function passo(t) {
+    var p = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
+    els.forEach(function (el) { el.textContent = fmt(parseFloat(el.dataset.v) * e, tipo); });
+    if (p < 1) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+document.querySelectorAll("#fc-abas button").forEach(function (b) {
+  b.addEventListener("click", function () { atual = b.dataset.id; mostrar(atual); });
+});
+
+var aberto = true; // aqui o Focus é a página inteira
+buscar("dados/focus.csv?v=" + Date.now())
+  .then(function (t) {
+    var ls = t.trim().split("\n"), col = ls.shift().split(",");
+    var i = { ind: col.indexOf("Indicador"), data: col.indexOf("Data"), ano: col.indexOf("DataReferencia"), med: col.indexOf("Mediana") };
+    linhas = ls.map(function (l) { var c = l.split(","); return { indicador: c[i.ind], data: new Date(c[i.data]), ano: c[i.ano], mediana: parseFloat(c[i.med]) }; })
+      .filter(function (l) { return !isNaN(l.mediana); });
+    ultimaData = new Date(Math.max.apply(null, linhas.map(function (l) { return l.data; })));
+    mostrar(atual);
+  })
+  .catch(function () {
+    document.getElementById("fc-numeros").innerHTML = '<div class="fc-card"><div class="ano">Os dados aparecem aqui depois da primeira atualização.</div></div>';
+    mostrar(atual);
+  });
+// Leitura da semana: dados/analises.json, lista [{ "data": "AAAA-MM-DD", "texto": "..." }].
+// A mais recente aparece em destaque; as outras ficam em "Semanas anteriores".
+function dataBR(iso) { var d = iso.split("-"); return d[2] + "/" + d[1] + "/" + d[0]; }
+buscar("dados/analises.json?v=" + Date.now())
+  .then(function (t) {
+    var lista = JSON.parse(t).filter(function (a) { return a && a.data && a.texto; })
+      .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+    if (!lista.length) return;
+    leituras = lista;
+    if (aberto && linhas.length) desenhar(atual, IND[atual]);
+    mostrarLeitura(lista[0], true);
+    var antigas = lista.slice(1);
+    if (!antigas.length) return;
+    var caixa = document.getElementById("fc-antigas-lista");
+    antigas.forEach(function (a) {
+      var div = document.createElement("div"); div.className = "fc-antiga";
+      var b = document.createElement("b"); b.textContent = "Focus de " + dataBR(a.data);
+      var p = document.createElement("p"); p.textContent = a.texto;
+      div.appendChild(b); div.appendChild(p); caixa.appendChild(div);
+    });
+    document.getElementById("fc-antigas").hidden = false;
+  })
+  .catch(function () {});
+})();
+</script>
+<script>
+(function () { var b = document.getElementById("fc-citar-b"), c = document.getElementById("fc-citar");
+  var hoje = new Date().toLocaleDateString("pt-BR"); document.getElementById("fc-hoje").textContent = hoje;
+  b.addEventListener("click", function () { c.hidden = !c.hidden; b.setAttribute("aria-expanded", !c.hidden); }); })();
+</script>
+</body>
+</html>

@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Análise operacional · Legacy Research</title>
 <meta name="claude:search" content="Página de análise operacional diária de um laboratório de research: gráfico em velas do Ibovespa com zoom livre e botões de período, com um painel ao lado trazendo a análise do pregão e do próximo pregão, marcadores de acerto e erro das teses da equipe e placar do mês. Visual escuro, parecido com um terminal de mercado ou uma página de research.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legacy Research">
+<meta property="og:title" content="Análise operacional · Legacy Research">
+<meta property="og:description" content="O pregão do Ibovespa em velas, lido pela equipe, com as teses do próximo dia e o placar de acertos e erros.">
+<meta property="og:url" content="https://legacyresearch.github.io/analise.html">
+<meta property="og:image" content="https://legacyresearch.github.io/img/og/analise.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://legacyresearch.github.io/analise.html">
 <meta name="description" content="Análise operacional da Legacy Research: o pregão de hoje, o que esperamos do próximo e o placar das nossas teses, com acertos e erros à vista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -43,7 +53,7 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Legacy Research, página inicial"><img src="logo.png" width="30" height="30" alt="" style="vertical-align:-8px;margin-right:10px">Legacy <span>Research</span></a>
-<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html" class="on" aria-current="page">Análise operacional</a><a href="teses.html">Teses do Mês</a><a href="index.html#focus">Análise do Focus</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
+<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html" class="on" aria-current="page">Análise operacional</a><a href="teses.html">Teses do Mês</a><a href="focus.html">Análise do Focus</a><a href="placar.html">Placar</a><a href="metodologia.html">Metodologia</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
 </div></header>
 <div class="previa" id="previa">Prévia com dados fictícios: as velas, as análises e o placar desta página são de exemplo.</div>
 
@@ -124,6 +134,7 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 <div class="fig"><div class="leg" id="leg"></div><div id="chart"></div><div id="tv" class="hide" aria-label="Gráfico ao vivo do Ibovespa, da TradingView"></div></div>
 <div class="g-foot" id="foot-vivo" style="display:none"><span id="foot-vivo-txt"></span></div>
 <div class="g-foot" id="foot-nosso"><span>Arraste e dê zoom para ver qualquer período. Clique numa vela para abrir a análise do dia.</span><span><i style="background:var(--ok)"></i>maioria certa<i style="background:var(--warn)"></i>metade<i style="background:var(--bad)"></i>maioria errada</span></div>
+<div class="dl-row"><button type="button" id="dl-velas">Baixar velas do Ibovespa (CSV)</button><a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/velas.py" target="_blank" rel="noopener">Ver o código</a><a href="metodologia.html#citar">Como citar</a><span class="av">Conteúdo educacional. Não é recomendação de investimento.</span></div>
 </section>
 <aside class="card painel" aria-label="Análise do dia">
 <div class="cot"><div><small id="cot-k">Ibovespa no fechamento</small><b id="cot-v">–</b></div><span class="v" id="cot-x"></span></div>
@@ -158,7 +169,7 @@ nav.menu a.on{color:var(--tx);background:var(--card2)}
 <div class="baixo blk">
 <section><div class="blk-h"><div><div class="kick">Teses da equipe</div><h2 id="ts-h">As apostas do pregão</h2></div><p>Registradas antes da abertura e travadas às 10h.</p></div><div class="teses" id="teses"></div></section>
 <section><div class="blk-h"><div><div class="kick">Placar</div><h2 id="pl-h">O mês até aqui</h2></div></div>
-<div class="card pl"><div class="big" id="pl-big">–</div><div class="sub" id="pl-sub"></div><div class="dots" id="pl-dots" aria-label="Resultado de cada dia do mês"></div><div class="calib" id="pl-cal"></div></div></section>
+<div class="card pl"><div class="big" id="pl-big">–</div><div class="sub" id="pl-sub"></div><div class="dots" id="pl-dots" aria-label="Resultado de cada dia do mês"></div><div class="calib" id="pl-cal"></div><a href="placar.html" style="display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--az);text-decoration:none">Ver o placar completo →</a></div></section>
 </div>
 
 <style>
@@ -178,7 +189,14 @@ footer a{color:var(--mut)}
 <div class="hist" id="hist"></div>
 </section>
 </main>
-<footer><div class="wrap"><img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">Legacy Research é um laboratório de estudo de universitários. Este conteúdo é educativo e não é recomendação de investimento. Velas do Ibovespa: Yahoo Finance (^BVSP), atualizadas pelo GitHub Actions depois do fechamento. Gráfico feito com <a href="https://www.tradingview.com/" target="_blank" rel="noopener">Lightweight Charts™ da TradingView</a>. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código; a análise e as opiniões são do time.</div></footer>
+<style>.dl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.dl-row a,.dl-row button{font:600 13px Inter,sans-serif;color:var(--tx);background:var(--card,#151920);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer;min-height:0}.dl-row a:hover,.dl-row button:hover{border-color:var(--az)}.dl-row .av{margin-left:auto;font-size:12.5px;color:var(--mut)}.rodape-links{margin:10px 0 0}</style>
+<script>
+document.getElementById('dl-velas').addEventListener('click', async () => {
+  const r = await fetch('dados/ibov/velas_diarias.json?v=' + Date.now()).catch(() => null) || await fetch('https://legacyresearch.github.io/dados/ibov/velas_diarias.json');
+  const d = await r.json(), csv = 'data,abertura,maxima,minima,fechamento\n' + d.velas.map(v => [v.t, v.o, v.h, v.l, v.c].join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'legacy-ibovespa-velas-diarias.csv'; a.click(); });
+</script>
+<footer><div class="wrap"><img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">Legacy Research é um laboratório de estudo de universitários. Este conteúdo é educativo e não é recomendação de investimento. Velas do Ibovespa: Yahoo Finance (^BVSP), atualizadas pelo GitHub Actions depois do fechamento. Gráfico feito com <a href="https://www.tradingview.com/" target="_blank" rel="noopener">Lightweight Charts™ da TradingView</a>. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código; a análise e as opiniões são do time.<p class="rodape-links"><a href="metodologia.html">Metodologia</a> · <a href="metodologia.html#aviso">Aviso legal</a> · <a href="metodologia.html#citar">Como citar</a> · <a href="https://github.com/LegacyResearch/LegacyResearch.github.io" target="_blank" rel="noopener">Código no GitHub</a></p></div></footer>
 
 <script src="vendor/lightweight-charts-5.4.0.js"></script>
 <script>

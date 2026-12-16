@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legacy Research</title>
 <meta name="description" content="Laboratório universitário independente de pesquisa macroeconômica: dados, método aberto e erros à vista.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legacy Research">
+<meta property="og:title" content="Legacy Research · Dados. Método aberto. Erros à vista.">
+<meta property="og:description" content="Laboratório universitário de pesquisa macroeconômica. Análises com dados oficiais, código aberto e placar público de acertos e erros.">
+<meta property="og:url" content="https://legacyresearch.github.io/">
+<meta property="og:image" content="https://legacyresearch.github.io/img/og/inicio.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://legacyresearch.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -189,11 +199,39 @@
 @media (prefers-reduced-motion: reduce) {
   .fc-card { animation:none; } #fc-grafico, #fc-grafico.revela { clip-path:none; transition:none; } .fc-pulso::after { animation:none; }
 }
+
+  .wrap-l { max-width:1180px; }
+  .agora { background:linear-gradient(180deg, #0E1218 0%, var(--bg) 100%); }
+  .ag-topo { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .ag-at { color:var(--mut); font-size:13px; margin:0 0 22px; }
+  .ag-grade { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+  .ag { display:flex; flex-direction:column; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; text-decoration:none; color:var(--text); transition:border-color .2s, transform .2s; min-height:300px; }
+  .ag:hover { border-color:#2F559A; transform:translateY(-3px); }
+  .ag:focus-visible, .ag-placar:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+  .ag-k { font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--acc); }
+  .ag-t { font-family:'Space Grotesk', sans-serif; font-size:19px; line-height:1.25; }
+  .ag-n { display:flex; align-items:baseline; gap:10px; }
+  .ag-n em { font-style:normal; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:34px; letter-spacing:-.5px; }
+  .ag-n small { font-size:13px; font-weight:600; }
+  .sobe { color:#2FBF71; } .desce { color:#E5484D; } .neutro { color:var(--mut); }
+  .ag-spark { width:100%; height:56px; }
+  .ag-x { color:var(--sub); font-size:14px; line-height:1.55; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .ag-ir { font-size:13px; font-weight:600; color:var(--acc); margin-top:auto; }
+  .ag-duelo { display:flex; flex-direction:column; gap:10px; margin:4px 0; }
+  .ag-duelo .l { display:grid; grid-template-columns:110px 1fr 62px; gap:10px; align-items:center; font-size:13px; color:var(--sub); }
+  .ag-duelo .b { height:8px; background:#1E232B; border-radius:99px; position:relative; overflow:hidden; }
+  .ag-duelo .b i { position:absolute; top:0; bottom:0; border-radius:99px; }
+  .ag-duelo .l b { text-align:right; font-weight:600; color:var(--text); }
+  .ag-placar { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 22px; text-decoration:none; color:var(--sub); font-size:14px; }
+  .ag-placar:hover { border-color:#2F559A; }
+  .rodape-links { font-size:13px; } .rodape-links a { color:var(--sub); }
+  @media (max-width:900px) { .ag-grade { grid-template-columns:1fr; } .ag { min-height:0; } .ag-placar { grid-template-columns:1fr; gap:6px; } }
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<script>if (location.hash === "#focus") location.replace("focus.html");</script>
 
 <header class="hero">
   <canvas id="scene" aria-hidden="true"></canvas>
@@ -206,7 +244,9 @@
     <nav class="menu" aria-label="Navegação principal">
       <a href="analise.html" class="menu-item"><i class="fc-pulso" aria-hidden="true"></i>Análise operacional</a>
       <a href="teses.html" class="menu-item"><i class="fc-pulso" aria-hidden="true"></i>Teses do Mês</a>
-      <a href="#focus" id="fc-chip" class="menu-item"><i class="fc-pulso" aria-hidden="true"></i>Análise do Focus</a>
+      <a href="focus.html" class="menu-item"><i class="fc-pulso" aria-hidden="true"></i>Análise do Focus</a>
+      <a href="placar.html" class="menu-item">Placar</a>
+      <a href="metodologia.html" class="menu-item">Metodologia</a>
       <a href="team.html" class="menu-item" rel="nofollow" title="Acesso restrito" style="margin-left:auto;font-weight:500;font-size:12px;opacity:.55">team</a>
     </nav>
     </div>
@@ -217,8 +257,39 @@
       <a class="btn" href="https://github.com/LegacyResearch" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="margin-right:8px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
     </div>
   </div>
-  <a class="scroll" href="#sobre">CONHEÇA ↓</a>
+  <a class="scroll" href="#agora">AGORA ↓</a>
 </header>
+
+<section id="agora" class="agora">
+  <div class="wrap wrap-l">
+    <div class="ag-topo"><div><p class="kick">AGORA</p><h2>O que estamos acompanhando</h2></div><p class="ag-at" id="ag-at"></p></div>
+    <div class="ag-grade">
+      <a class="ag" href="analise.html" id="ag-an">
+        <span class="ag-k">Análise operacional</span>
+        <b class="ag-t" id="ag-an-t">Carregando…</b>
+        <span class="ag-n"><em id="ag-an-n">–</em><small id="ag-an-v"></small></span>
+        <svg class="ag-spark" id="ag-an-s" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span class="ag-x" id="ag-an-x"></span>
+        <span class="ag-ir">Ler a análise →</span>
+      </a>
+      <a class="ag" href="teses.html" id="ag-te">
+        <span class="ag-k">Tese do Mês</span>
+        <b class="ag-t" id="ag-te-t">Carregando…</b>
+        <div class="ag-duelo" id="ag-te-d"></div>
+        <span class="ag-x" id="ag-te-x"></span>
+        <span class="ag-ir">Ver a tese e a regra →</span>
+      </a>
+      <a class="ag" href="focus.html" id="ag-fo">
+        <span class="ag-k">Análise do Focus</span>
+        <b class="ag-t" id="ag-fo-t">Carregando…</b>
+        <span class="ag-n"><em id="ag-fo-n">–</em><small id="ag-fo-v"></small></span>
+        <span class="ag-x" id="ag-fo-x"></span>
+        <span class="ag-ir">Ver as projeções →</span>
+      </a>
+    </div>
+    <a class="ag-placar" href="placar.html" id="ag-pl"><span class="ag-k">Placar das teses do pregão</span><span id="ag-pl-t">Carregando…</span><span class="ag-ir">Ver o placar →</span></a>
+  </div>
+</section>
 
 <section id="sobre">
   <div class="wrap">
@@ -234,59 +305,11 @@
   </div>
 </section>
 
-<div id="focus" class="fc-tela" role="dialog" aria-modal="true" aria-labelledby="fc-titulo" hidden>
-<div class="fc-barra-topo">
-<div class="fc-barra-topo-in">
-<a class="fc-marca-mini" href="./" data-fechar><img src="logo.png" width="30" height="30" alt=""><span>Legacy <span class="acc">Research</span></span></a>
-<nav class="fc-nav" aria-label="Navegação principal"><a href="./" id="fc-fechar" data-fechar>Início</a><a href="analise.html">Análise operacional</a><a href="teses.html">Teses do Mês</a><a href="#focus" class="on" aria-current="page">Análise do Focus</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
-</div>
-</div>
-<div class="fc-conteudo">
-<div class="fc-cabeca fc-in">
-<div>
-<p class="kick">BOLETIM FOCUS · <span id="fc-atualizado">ATUALIZA TODA SEGUNDA</span></p>
-<h2 id="fc-titulo">Análise do Focus</h2>
-<p class="fc-sub">O que o mercado espera para a economia brasileira, com dados do Banco Central, e a nossa leitura de cada semana.</p>
-</div>
-<div class="fc-abas" id="fc-abas" role="group" aria-label="Escolha o indicador">
-<button type="button" data-id="ipca">IPCA</button>
-<button type="button" data-id="selic">Selic</button>
-<button type="button" data-id="cambio">Câmbio</button>
-<button type="button" data-id="pib">PIB</button>
-</div>
-</div>
-<div class="fc-grade">
-<figure class="fc-col-grafico fc-in">
-<div class="fc-grafico-box" id="fc-grafico">
-<div class="fc-numeros" id="fc-numeros"><div class="fc-card"><div class="ano">Carregando os dados…</div></div></div>
-<div class="fc-grafico-topo"><span class="fc-serie fc-s1"></span><span class="fc-serie fc-s2"></span><span class="fc-serie fc-s3"><i></i>Leitura da semana (clique no ponto)</span></div>
-<div class="fc-canvas-wrap"><canvas id="fc-canvas" role="img" aria-label="Gráfico interativo das projeções do Boletim Focus"></canvas></div>
-<img id="fc-grafico-png" alt="" hidden>
-<figcaption id="fc-legenda"></figcaption>
-</div>
-</figure>
-<aside class="fc-col-leitura fc-in">
-<div class="fc-leitura" id="fc-leitura">
-<p class="fc-leitura-data" id="fc-leitura-data">LEITURA DA SEMANA</p>
-<h3>Nossa leitura</h3>
-<p id="fc-leitura-texto" class="fc-leitura-texto">A leitura da semana sai toda segunda, depois do Focus.</p>
-<button type="button" class="fc-leitura-voltar" id="fc-leitura-voltar" hidden>← Voltar para a mais recente</button>
-<details class="fc-antigas" id="fc-antigas" hidden>
-<summary>Semanas anteriores</summary>
-<div id="fc-antigas-lista"></div>
-</details>
-</div>
-<img src="img/guepardo-rodape.png" width="72" height="72" alt="Guepardo azul da Legacy Research" style="display:block;width:72px;height:auto;margin:28px 0 12px;opacity:.9">
-<p class="fc-fonte">Fonte: <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noopener">Banco Central do Brasil – Boletim Focus</a>. Projeções medianas do mercado. Conteúdo educacional, sem recomendação de investimento.</p>
-</aside>
-</div>
-</div>
-</div>
-
 <footer>
   <div class="wrap">
     <img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">
     <p>Conteúdo educacional. Não fazemos recomendação de investimentos.</p>
+    <p class="rodape-links"><a href="metodologia.html">Metodologia</a> · <a href="metodologia.html#aviso">Aviso legal</a> · <a href="metodologia.html#citar">Como citar</a> · <a href="https://github.com/LegacyResearch/LegacyResearch.github.io" target="_blank" rel="noopener">Código no GitHub</a></p>
     <p>© 2026 Legacy Research · Projeto independente</p>
   </div>
 </footer>
@@ -499,278 +522,6 @@ document.querySelectorAll('.card').forEach(function (c) {
   }
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script>
-// Painel do Boletim Focus: lê dados/focus.csv e graficos/*.png, gerados toda segunda pelo robô do GitHub Actions
-(function () {
-var IND = {
-  ipca:   { nome: "IPCA",      titulo: "IPCA",                imagem: "ipca_focus.png",   tipo: "pct",
-            legenda: "Projeção mediana do IPCA. Faixa azul: tolerância da meta (1,5% a 4,5%).",
-            escalaMin: 2, banda: [1.5, 4.5], centro: 3 },
-  selic:  { nome: "Selic",     titulo: "Selic no fim do ano", imagem: "selic_focus.png",  tipo: "pct",
-            legenda: "Projeção mediana da Selic no fim de cada ano (% ao ano).", escalaMin: 3 },
-  cambio: { nome: "Câmbio",    titulo: "Dólar no fim do ano", imagem: "cambio_focus.png", tipo: "real",
-            legenda: "Projeção mediana do dólar no fim de cada ano (R$ por US$).", escalaMin: 1 },
-  pib:    { nome: "PIB Total", titulo: "PIB",                 imagem: "pib_focus.png",    tipo: "pct",
-            legenda: "Projeção mediana do crescimento do PIB (%).", escalaMin: 2, altaBoa: true }
-};
-var leituras = [], grafico = null;
-var linhas = [], ultimaData = null, atual = "ipca";
-// onde procurar dados e gráficos: primeiro ao lado da página, depois o site publicado, depois o repositório.
-// Assim o painel funciona no GitHub Pages, abrindo o arquivo no computador e em prévias.
-var BASES = ["", "https://legacyresearch.github.io/", "https://raw.githubusercontent.com/LegacyResearch/LegacyResearch.github.io/main/"];
-function buscar(caminho, i) {
-  i = i || 0;
-  return fetch(BASES[i] + caminho, { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .catch(function (e) { if (i + 1 < BASES.length) return buscar(caminho, i + 1); throw e; });
-}
-var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fmt(v, tipo) { var n = v.toFixed(2).replace(".", ","); return tipo === "real" ? "R$ " + n : n + "%"; }
-function mostrar(id) {
-  var cfg = IND[id] || IND.ipca;
-  document.querySelectorAll("#fc-abas button").forEach(function (b) {
-    var on = b.dataset.id === id; b.classList.toggle("ativa", on); b.setAttribute("aria-pressed", on);
-  });
-  desenhar(id, cfg);
-  var leg = cfg.legenda;
-  if (ultimaData) document.getElementById("fc-atualizado").textContent = "ATUALIZADO EM " + ultimaData.toLocaleDateString("pt-BR", { timeZone: "UTC" });
-  document.getElementById("fc-legenda").textContent = leg;
-  var caixa = document.getElementById("fc-numeros");
-  var dados = linhas.filter(function (l) { return l.indicador === cfg.nome; });
-  if (!dados.length) { caixa.innerHTML = '<div class="fc-card"><div class="ano">Ainda não há dados para este indicador.</div></div>'; return; }
-  caixa.innerHTML = "";
-  Array.from(new Set(dados.map(function (l) { return l.ano; }))).sort().forEach(function (ano) {
-    var serie = dados.filter(function (l) { return l.ano === ano; }).sort(function (a, b) { return a.data - b.data; });
-    var ult = serie[serie.length - 1];
-    var antes = serie.filter(function (l) { return l.data <= new Date(ult.data - 7 * 864e5); }).pop();
-    var txt = "", cls = "";
-    if (antes) {
-      var d = ult.mediana - antes.mediana;
-      var val = cfg.tipo === "real" ? "R$ " + Math.abs(d).toFixed(2).replace(".", ",") : Math.abs(d).toFixed(2).replace(".", ",") + " p.p.";
-      txt = Math.abs(d) < 0.005 ? "sem mudança na semana" : (d > 0 ? "▲ " : "▼ ") + val + " na semana";
-      // cor: vermelho quando piora, verde quando melhora (no PIB, subir é bom; nos outros, cair é bom)
-      var melhorou = cfg.altaBoa ? d > 0 : d < 0;
-      cls = Math.abs(d) < 0.005 ? "" : (melhorou ? "fc-desce" : "fc-sobe");
-    }
-    caixa.insertAdjacentHTML("beforeend", '<div class="fc-card"><div class="ano">' + cfg.titulo + " · " + ano +
-      '</div><div class="valor" data-v="' + ult.mediana + '">' + fmt(ult.mediana, cfg.tipo) + '</div><div class="var ' + cls + '">' + txt + "</div></div>");
-  });
-  contar(caixa, cfg.tipo);
-}
-// ---------- gráfico interativo (Chart.js) ----------
-function dataISO(d) { return d.toISOString().slice(0, 10); }
-function dataCurta(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0].slice(2); }
-function quebrar(txt, n) {           // quebra o texto da leitura em linhas para caber na caixinha
-  var out = [], linha = "";
-  txt.split(" ").forEach(function (w) { if ((linha + " " + w).trim().length > n) { out.push(linha.trim()); linha = w; } else linha += " " + w; });
-  if (linha.trim()) out.push(linha.trim()); return out;
-}
-var bandaMeta = {                    // faixa da meta de inflação desenhada atrás das linhas
-  id: "fcBanda",
-  beforeDatasetsDraw: function (c, args, op) {
-    if (!op || !op.banda) return;
-    var y = c.scales.y, a = c.chartArea, ctx = c.ctx;
-    var y1 = Math.max(a.top, y.getPixelForValue(op.banda[1])), y2 = Math.min(a.bottom, y.getPixelForValue(op.banda[0]));
-    ctx.save();
-    if (y2 > y1) { ctx.fillStyle = "rgba(61,123,255,.09)"; ctx.fillRect(a.left, y1, a.right - a.left, y2 - y1); }
-    var yc = y.getPixelForValue(op.centro);
-    if (yc > a.top && yc < a.bottom) {
-      ctx.strokeStyle = "rgba(195,202,212,.5)"; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(a.left, yc); ctx.lineTo(a.right, yc); ctx.stroke();
-      ctx.setLineDash([]); ctx.fillStyle = "#8A94A3"; ctx.font = "11px Inter, sans-serif"; ctx.fillText("Meta " + String(op.centro).replace(".", ",") + "%", a.left + 6, yc - 6);
-    }
-    var yt = y.getPixelForValue(op.banda[1]);
-    if (yt > a.top && yt < a.bottom) { ctx.fillStyle = "#8A94A3"; ctx.font = "11px Inter, sans-serif"; ctx.fillText("Teto " + String(op.banda[1]).replace(".", ",") + "%", a.left + 6, yt - 6); }
-    ctx.restore();
-  }
-};
-function desenhar(id, cfg) {
-  var box = document.getElementById("fc-grafico"), png = document.getElementById("fc-grafico-png"), cv = document.getElementById("fc-canvas");
-  box.classList.remove("revela");
-  var dados = linhas.filter(function (l) { return l.indicador === cfg.nome; });
-  if (!window.Chart || !dados.length) {        // sem Chart.js (ou sem dados): volta para a imagem gerada pelo robô
-    cv.parentNode.hidden = true; png.hidden = false;
-    png.alt = "Gráfico das projeções do Boletim Focus para " + cfg.titulo;
-    var t = 0, suf = "graficos/" + cfg.imagem + "?v=" + (ultimaData ? ultimaData.getTime() : Date.now());
-    png.onload = function () { box.classList.add("revela"); };
-    png.onerror = function () { t++; if (t < BASES.length) png.src = BASES[t] + suf; else box.classList.add("revela"); };
-    png.src = BASES[0] + suf; return;
-  }
-  cv.parentNode.hidden = false; png.hidden = true;
-  var anos = Array.from(new Set(dados.map(function (l) { return l.ano; }))).sort();
-  var limite = new Date(ultimaData - 365 * 864e5);
-  var datas = Array.from(new Set(dados.filter(function (l) { return l.data >= limite; }).map(function (l) { return dataISO(l.data); }))).sort();
-  var mapa = {}; dados.forEach(function (l) { mapa[l.ano + "|" + dataISO(l.data)] = l.mediana; });
-  var cores = ["#3D7BFF", "#9DBBFF"], todos = [];
-  var sets = anos.slice(0, 2).map(function (ano, i) {
-    var vals = datas.map(function (d) { var v = mapa[ano + "|" + d]; if (v != null) todos.push(v); return v == null ? null : v; });
-    return { label: cfg.titulo + " " + ano, data: vals, borderColor: cores[i], backgroundColor: cores[i], borderWidth: i ? 2 : 2.5,
-             borderDash: i ? [6, 4] : [], pointRadius: 0, pointHoverRadius: 4, tension: .25, spanGaps: true };
-  });
-  // marcadores: cada Leitura da semana vira um ponto sobre a linha do ano atual
-  var base = sets[0].data, marcas = datas.map(function () { return null; }), textos = {};
-  leituras.forEach(function (lt) {
-    var idx = -1; for (var k = 0; k < datas.length; k++) if (datas[k] <= lt.data) idx = k;
-    if (idx < 0) return;
-    while (idx > 0 && base[idx] == null) idx--;
-    if (base[idx] == null) return;
-    marcas[idx] = base[idx]; textos[idx] = lt;
-  });
-  sets.push({ label: "Leitura da semana", data: marcas, showLine: false, pointRadius: 7, pointHoverRadius: 9,
-              pointBackgroundColor: "#F4F6F8", pointBorderColor: "#3D7BFF", pointBorderWidth: 3, order: -1 });
-  var sl = document.querySelectorAll(".fc-serie");
-  sl[0].textContent = cfg.titulo + " " + (anos[0] || ""); sl[1].textContent = anos[1] ? cfg.titulo + " " + anos[1] : ""; sl[1].hidden = !anos[1];
-  // escala mínima: pequenas variações não parecem enormes
-  var mn = Math.min.apply(null, todos), mx = Math.max.apply(null, todos), faixa = cfg.escalaMin || 0;
-  if (cfg.banda) { mn = Math.min(mn, cfg.centro); }
-  if (mx - mn < faixa) { var meio = (mx + mn) / 2; mn = meio - faixa / 2; mx = meio + faixa / 2; }
-  var folga = (mx - mn) * 0.08;
-  if (grafico) grafico.destroy();
-  grafico = new Chart(cv, {
-    type: "line",
-    data: { labels: datas, datasets: sets },
-    plugins: [bandaMeta],
-    options: {
-      responsive: true, maintainAspectRatio: false, animation: calmo ? false : { duration: 600 },
-      interaction: { mode: "nearest", intersect: false, axis: "x" },
-      layout: { padding: { top: 6, right: 6 } },
-      scales: {
-        x: { grid: { display: false }, border: { color: "#2A303A" },
-             ticks: { color: "#8A94A3", maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { family: "Inter", size: 11 },
-                      callback: function (v) { var d = this.getLabelForValue(v).split("-"); return ["", "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"][+d[1]] + "/" + d[0].slice(2); } } },
-        y: { min: mn - folga, max: mx + folga, grid: { color: "rgba(255,255,255,.06)" }, border: { display: false },
-             ticks: { color: "#8A94A3", font: { family: "Inter", size: 11 }, maxTicksLimit: 6,
-                      callback: function (v) { return cfg.tipo === "real" ? "R$ " + v.toFixed(2).replace(".", ",") : v.toFixed(1).replace(".", ",") + "%"; } } }
-      },
-      plugins: {
-        legend: { display: false }, fcBanda: cfg.banda ? { banda: cfg.banda, centro: cfg.centro } : null,
-        tooltip: {
-          backgroundColor: "#0B0D10", borderColor: "#2A303A", borderWidth: 1, padding: 12, titleColor: "#F4F6F8", bodyColor: "#C3CAD4",
-          titleFont: { family: "Inter", weight: "600" }, bodyFont: { family: "Inter" }, displayColors: true, boxPadding: 4,
-          callbacks: {
-            title: function (it) { return it.length ? dataCurta(it[0].label) : ""; },
-            label: function (it) {
-              if (it.datasetIndex === sets.length - 1) return "Leitura da semana";
-              return it.dataset.label + ": " + fmt(it.parsed.y, cfg.tipo);
-            },
-            afterBody: function (it) {
-              var m = it.filter(function (x) { return x.datasetIndex === sets.length - 1; })[0];
-              if (!m || !textos[m.dataIndex]) return [];
-              // no celular o texto inteiro cobriria o gráfico: lá ele aparece na caixa embaixo, ao tocar no ponto
-              return window.innerWidth > 640 ? [""].concat(quebrar(textos[m.dataIndex].texto, 46)) : ["", "Toque para ler a análise"];
-            }
-          }
-        }
-      },
-      onClick: function (e, els) {          // clique no marcador: a leitura daquela semana aparece no card ao lado
-        var m = els.filter(function (x) { return x.datasetIndex === sets.length - 1; })[0];
-        if (m && textos[m.index]) mostrarLeitura(textos[m.index], textos[m.index] === leituras[0]);
-      }
-    }
-  });
-  requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("revela"); }); });
-}
-
-// ---------- leitura da semana (card ao lado do gráfico) ----------
-function mostrarLeitura(lt, recente) {
-  var box = document.getElementById("fc-leitura");
-  document.getElementById("fc-leitura-data").textContent = (recente ? "Leitura mais recente · " : "Leitura da semana · ") + "Focus de " + dataCurta(lt.data);
-  document.getElementById("fc-leitura-texto").textContent = lt.texto;
-  document.getElementById("fc-leitura-voltar").hidden = !!recente;
-  box.classList.remove("fc-trocou"); void box.offsetWidth; box.classList.add("fc-trocou");
-}
-document.getElementById("fc-leitura-voltar").addEventListener("click", function () { if (leituras[0]) mostrarLeitura(leituras[0], true); });
-
-// números sobem de zero até o valor da semana
-function contar(caixa, tipo) {
-  if (calmo) return;
-  var els = caixa.querySelectorAll(".valor[data-v]"), t0 = performance.now(), DUR = 900;
-  function passo(t) {
-    var p = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
-    els.forEach(function (el) { el.textContent = fmt(parseFloat(el.dataset.v) * e, tipo); });
-    if (p < 1) requestAnimationFrame(passo);
-  }
-  requestAnimationFrame(passo);
-}
-document.querySelectorAll("#fc-abas button").forEach(function (b) {
-  b.addEventListener("click", function () { atual = b.dataset.id; mostrar(atual); });
-});
-
-// ---------- abrir e fechar a tela do Focus ----------
-var tela = document.getElementById("focus"),
-    chip = document.getElementById("fc-chip"), aberto = false, ocupado = false;
-function travarRolagem(on) { document.documentElement.style.overflow = on ? "hidden" : ""; }
-function mostrarTela() {
-  tela.hidden = false; tela.scrollTop = 0; travarRolagem(true);
-  void tela.offsetWidth; tela.classList.add("ativa");
-  mostrar(atual);
-  document.getElementById("fc-fechar").focus({ preventScroll: true });
-}
-function abrir(x, y, comHistorico) {
-  if (aberto || ocupado) return;
-  aberto = true;
-  if (comHistorico) { try { history.pushState({ focus: true }, "", "#focus"); } catch (e) {} } // algumas prévias bloqueiam o histórico
-  mostrarTela();
-}
-function fechar(viaHistorico) {
-  if (!aberto) return;
-  if (!viaHistorico && history.state && history.state.focus && location.hash === "#focus") { history.back(); return; } // o popstate fecha
-  aberto = false;
-  if (!viaHistorico) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
-  tela.hidden = true; tela.classList.remove("ativa"); travarRolagem(false);
-  chip.focus({ preventScroll: true });
-}
-chip.addEventListener("click", function (e) {
-  e.preventDefault();
-  var r = chip.getBoundingClientRect();
-  abrir(r.left + r.width / 2, r.top + r.height / 2, true);
-});
-document.querySelectorAll("[data-fechar]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); fechar(false); }); });
-tela.querySelector('.fc-nav a.on').addEventListener("click", function (e) { e.preventDefault(); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape" && aberto) fechar(false); });
-window.addEventListener("popstate", function () {
-  if (location.hash === "#focus") abrir(window.innerWidth / 2, 0, false);
-  else if (aberto) fechar(true);
-});
-// link direto (legacyresearch.github.io/#focus) já abre o painel
-if (location.hash === "#focus") { abrir(window.innerWidth / 2, 0, false); }
-buscar("dados/focus.csv?v=" + Date.now())
-  .then(function (t) {
-    var ls = t.trim().split("\n"), col = ls.shift().split(",");
-    var i = { ind: col.indexOf("Indicador"), data: col.indexOf("Data"), ano: col.indexOf("DataReferencia"), med: col.indexOf("Mediana") };
-    linhas = ls.map(function (l) { var c = l.split(","); return { indicador: c[i.ind], data: new Date(c[i.data]), ano: c[i.ano], mediana: parseFloat(c[i.med]) }; })
-      .filter(function (l) { return !isNaN(l.mediana); });
-    ultimaData = new Date(Math.max.apply(null, linhas.map(function (l) { return l.data; })));
-    mostrar(atual);
-  })
-  .catch(function () {
-    document.getElementById("fc-numeros").innerHTML = '<div class="fc-card"><div class="ano">Os dados aparecem aqui depois da primeira atualização.</div></div>';
-    mostrar(atual);
-  });
-// Leitura da semana: dados/analises.json, lista [{ "data": "AAAA-MM-DD", "texto": "..." }].
-// A mais recente aparece em destaque; as outras ficam em "Semanas anteriores".
-function dataBR(iso) { var d = iso.split("-"); return d[2] + "/" + d[1] + "/" + d[0]; }
-buscar("dados/analises.json?v=" + Date.now())
-  .then(function (t) {
-    var lista = JSON.parse(t).filter(function (a) { return a && a.data && a.texto; })
-      .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
-    if (!lista.length) return;
-    leituras = lista;
-    if (aberto && linhas.length) desenhar(atual, IND[atual]);
-    mostrarLeitura(lista[0], true);
-    var antigas = lista.slice(1);
-    if (!antigas.length) return;
-    var caixa = document.getElementById("fc-antigas-lista");
-    antigas.forEach(function (a) {
-      var div = document.createElement("div"); div.className = "fc-antiga";
-      var b = document.createElement("b"); b.textContent = "Focus de " + dataBR(a.data);
-      var p = document.createElement("p"); p.textContent = a.texto;
-      div.appendChild(b); div.appendChild(p); caixa.appendChild(div);
-    });
-    document.getElementById("fc-antigas").hidden = false;
-  })
-  .catch(function () {});
-})();
-</script>
+<script src="agora.js"></script>
 </body>
 </html>

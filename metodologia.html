@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologia · Legacy Research</title>
+<meta name="description" content="Como a Legacy Research trabalha: fontes de dados, registro e conferência das teses, código aberto, correções e aviso legal.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legacy Research">
+<meta property="og:title" content="Metodologia · Legacy Research">
+<meta property="og:description" content="Fontes de dados, como registramos e conferimos as teses, código aberto e correções.">
+<meta property="og:url" content="https://legacyresearch.github.io/metodologia.html">
+<meta property="og:image" content="https://legacyresearch.github.io/img/og/metodologia.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://legacyresearch.github.io/metodologia.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#0B0D10;--card:#151920;--card2:#1B2029;--line:#262C36;--tx:#F4F6F8;--sub:#C3CAD4;--mut:#8C96A3;--mut2:#5E6875;--az:#3D7BFF;--ok:#2FBF71;--warn:#E9A23B;--bad:#E5484D}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(8px);z-index:20}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1240px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.5px;text-decoration:none;white-space:nowrap}.logo span{color:var(--az)}
+nav.menu{display:flex;gap:4px}nav.menu a{text-decoration:none;font-size:14px;color:var(--mut);padding:8px 12px;border-radius:999px;white-space:nowrap}nav.menu a:hover{color:var(--tx)}nav.menu a.on{color:var(--tx);background:var(--card2)}
+@media (max-width:980px){header.top .wrap{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:10px}nav.menu{width:100%;overflow-x:auto;scrollbar-width:none}nav.menu::-webkit-scrollbar{display:none}nav.menu a{flex:none}}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px}
+.kick{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--az);font-weight:600}
+.hero-p{padding:56px 0 28px}.hero-p h1{font-size:clamp(34px,5vw,46px);margin:12px 0}.hero-p p{max-width:680px;font-size:17px;line-height:1.6;color:var(--mut);margin:0}
+.aviso{display:flex;gap:10px;align-items:flex-start;background:rgba(233,162,59,.08);border:1px solid rgba(233,162,59,.3);color:#E9C58B;border-radius:12px;padding:12px 16px;font-size:13.5px;line-height:1.5;margin:0 0 28px}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--mut);font-size:13px;line-height:1.6;margin-top:40px}
+footer .rodape-marca{display:block;width:64px;height:auto;margin-bottom:14px;opacity:.9}footer a{color:var(--sub)}
+.btn-d{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;text-decoration:none;cursor:pointer}.btn-d:hover{border-color:var(--az)}
+
+.met{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-bottom:40px}
+.indice{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;gap:2px}.indice a{text-decoration:none;color:var(--mut);font-size:14px;padding:7px 12px;border-radius:8px;border-left:2px solid transparent}.indice a:hover{color:var(--tx);background:var(--card)}
+.met section{padding:0 0 40px;scroll-margin-top:90px;border-bottom:1px solid var(--line);margin-bottom:40px}.met section:last-child{border:0}
+.met h2{font-size:26px;margin:0 0 14px}.met h3{font-size:17px;margin:22px 0 8px}
+.met p,.met li{color:var(--sub);font-size:15.5px;line-height:1.7}.met p{margin:0 0 12px}.met ul{padding-left:20px;margin:0 0 12px}
+.fontes{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.fontes th{text-align:left;font-size:12px;color:var(--mut);padding:10px;border-bottom:1px solid var(--line)}.fontes td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top}.fontes td:first-child{color:var(--tx);font-weight:600}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.passos div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.passos b{display:block;font-family:'Space Grotesk';font-size:15px;margin-bottom:6px}.passos span{font-size:13.5px;color:var(--mut);line-height:1.5;display:block}.passos i{font-style:normal;color:var(--az);font-weight:700;font-size:12px;letter-spacing:1px}
+.robos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.robos a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none}.robos a:hover{border-color:var(--az)}.robos code{font:600 13px ui-monospace,monospace;color:var(--tx)}.robos span{display:block;color:var(--mut);font-size:13px;margin-top:4px;line-height:1.45}
+.vazio-c{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--mut);font-size:14px;line-height:1.55}
+.citar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:13.5px/1.6 ui-monospace,monospace;color:var(--tx)}
+@media (max-width:860px){.met{grid-template-columns:1fr;gap:20px}.indice{position:static;flex-direction:row;flex-wrap:wrap}.passos,.robos{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Legacy Research, página inicial"><img src="logo.png" width="30" height="30" alt="" style="vertical-align:-8px;margin-right:10px">Legacy <span>Research</span></a>
+<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html">Análise operacional</a><a href="teses.html">Teses do Mês</a><a href="focus.html">Análise do Focus</a><a href="placar.html">Placar</a><a href="metodologia.html" class="on" aria-current="page">Metodologia</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero-p" style="padding-bottom:36px">
+<div class="kick">Metodologia</div>
+<h1>Como fazemos o que publicamos.</h1>
+<p>De onde vêm os dados, como as teses são registradas e conferidas, onde está o código e como corrigimos erros. Se algo aqui não bater com o que está no site, nos avise.</p>
+</section>
+<div class="met">
+<nav class="indice" aria-label="Nesta página"><a href="#fontes">Fontes de dados</a><a href="#teses-pregao">Teses do pregão</a><a href="#teses-mes">Teses do Mês</a><a href="#publicacoes">Análises</a><a href="#codigo">Código aberto</a><a href="#correcoes">Correções</a><a href="#citar">Como citar</a><a href="#aviso">Aviso legal</a></nav>
+<div>
+<section id="fontes"><h2>Fontes de dados</h2>
+<p>Usamos dados públicos e indicamos a fonte em cada página. Os arquivos que o site lê ficam na pasta <a href="https://github.com/LegacyResearch/LegacyResearch.github.io/tree/main/dados" target="_blank" rel="noopener">dados</a> do repositório e podem ser baixados.</p>
+<table class="fontes"><thead><tr><th>Dado</th><th>Fonte</th><th>Atualização</th></tr></thead><tbody>
+<tr><td>Expectativas de mercado</td><td>Banco Central do Brasil, Boletim Focus (API de dados abertos)</td><td>Toda segunda-feira</td></tr>
+<tr><td>Ibovespa (velas diárias e de 1 hora)</td><td>Yahoo Finance (^BVSP)</td><td>Depois do fechamento, em dia útil</td></tr>
+<tr><td>Fechamentos para conferir as teses</td><td>Yahoo Finance (Ibovespa, dólar, S&amp;P 500, Nasdaq, Brent, Bitcoin)</td><td>Depois das 18h30, em dia útil</td></tr>
+<tr><td>Calendário de indicadores</td><td>IBGE, Banco Central e calendário econômico internacional</td><td>Várias vezes por dia útil</td></tr>
+<tr><td>Marco zero das Teses do Mês</td><td>Indicado em cada tese (ex.: Broadcast via BB Investalk)</td><td>Uma vez, na publicação</td></tr>
+</tbody></table></section>
+<section id="teses-pregao"><h2>Teses do pregão</h2>
+<p>São previsões curtas sobre o fechamento do dia. O que torna o placar confiável é que a regra fica gravada antes do resultado.</p>
+<div class="passos">
+<div><i>1 · ATÉ AS 10H</i><b>Registro</b><span>Cada integrante grava ativo, condição (alta, queda, acima de, abaixo de ou entre níveis), confiança de 1% a 99% e o porquê.</span></div>
+<div><i>2 · ÀS 10H</i><b>Trava</b><span>Na abertura do pregão, as teses do dia travam. Depois disso não dá para criar, editar nem apagar.</span></div>
+<div><i>3 · DEPOIS DAS 18H30</i><b>Conferência</b><span>Um robô busca o fechamento e marca acertou ou errou, com o preço e a variação. Teses livres são conferidas pela equipe, com explicação escrita.</span></div>
+</div>
+<p>A taxa de acerto do <a href="placar.html">Placar</a> conta todas as teses conferidas. Também mostramos a calibragem: se declaramos 70% de confiança, o ideal é acertar perto de 70% dessas teses.</p></section>
+<section id="teses-mes"><h2>Teses do Mês</h2>
+<p>São estudos mais longos, com prazo de alguns meses. Cada uma é publicada com:</p>
+<ul><li><b>Marco zero:</b> os preços de partida, com data e fonte.</li><li><b>Regra:</b> o que conta como acerto, parcial e erro, escrito antes.</li><li><b>Prazo:</b> a data da conferência final.</li><li><b>Placar diário:</b> atualizado sozinho, para qualquer pessoa ver como a tese está indo.</li></ul></section>
+<section id="publicacoes"><h2>Análise operacional e Análise do Focus</h2>
+<p>A <a href="analise.html">Análise operacional</a> é escrita pela equipe depois do fechamento, sobre o gráfico do Ibovespa, e diz o que esperamos para o pregão seguinte. A <a href="focus.html">Análise do Focus</a> mostra a mediana das projeções do mercado, coletada pelo Banco Central, com a nossa leitura de cada semana.</p>
+<p>Os gráficos e números são gerados direto dos dados. O texto é opinião da equipe e vem identificado como leitura ou análise.</p></section>
+<section id="codigo"><h2>Código aberto</h2>
+<p>Tudo o que o site calcula está no <a href="https://github.com/LegacyResearch/LegacyResearch.github.io" target="_blank" rel="noopener">repositório público no GitHub</a>. Os robôs rodam no GitHub Actions, e o histórico de cada atualização fica registrado.</p>
+<div class="robos">
+<a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/focus.py" target="_blank" rel="noopener"><code>focus.py</code><span>Baixa o Boletim Focus e gera os dados do painel.</span></a>
+<a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/velas.py" target="_blank" rel="noopener"><code>velas.py</code><span>Atualiza as velas do Ibovespa depois do fechamento.</span></a>
+<a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/conferir.py" target="_blank" rel="noopener"><code>conferir.py</code><span>Confere as teses do pregão com o fechamento.</span></a>
+<a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/teses.py" target="_blank" rel="noopener"><code>teses.py</code><span>Atualiza o placar diário das Teses do Mês.</span></a>
+</div></section>
+<section id="correcoes"><h2>Correções</h2>
+<p>Quando corrigirmos um número ou um texto já publicado, registramos aqui: a data, o que mudou e por quê. Teses travadas nunca são corrigidas, só explicadas.</p>
+<div class="vazio-c">Nenhuma correção publicada até agora.</div></section>
+<section id="citar"><h2>Como citar</h2>
+<p>Pode usar nossos gráficos e dados citando a fonte. Para dados de terceiros, como o Boletim Focus, cite também a fonte original.</p>
+<div class="citar">Legacy Research. <i>Nome da página</i>. Disponível em: legacyresearch.github.io. Acesso em: <span id="hoje"></span>.</div></section>
+<section id="aviso"><h2>Aviso legal</h2>
+<p>A Legacy Research é um laboratório de pesquisa de estudantes universitários. Todo o conteúdo tem fim educacional e de pesquisa.</p>
+<ul><li>Nada aqui é recomendação de compra, venda ou manutenção de qualquer ativo, nem oferta de produto financeiro.</li><li>Os integrantes não atuam como analistas de valores mobiliários credenciados.</li><li>Resultados passados, inclusive o nosso placar, não garantem resultados futuros.</li><li>Antes de investir, procure um profissional habilitado.</li><li>Usamos ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código. As análises e opiniões são da equipe.</li></ul></section>
+</div></div>
+
+</main>
+<footer><div class="wrap"><img class="rodape-marca" src="img/guepardo-rodape.png" width="96" height="96" alt="Guepardo azul da Legacy Research">Legacy Research é um laboratório de pesquisa de estudantes universitários. Conteúdo educacional. Não é recomendação de investimento. A Legacy usa ferramentas de IA, incluindo o Claude, da Anthropic, para apoiar a pesquisa e o código; a análise e as opiniões são do time.
+<p class="rodape-links"><a href="metodologia.html">Metodologia</a> · <a href="metodologia.html#aviso">Aviso legal</a> · <a href="metodologia.html#citar">Como citar</a> · <a href="https://github.com/LegacyResearch/LegacyResearch.github.io" target="_blank" rel="noopener">Código no GitHub</a></p></div></footer>
+<script>document.getElementById('hoje').textContent = new Date().toLocaleDateString('pt-BR');</script>
+</body>
+</html>
