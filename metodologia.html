@@ -53,7 +53,7 @@ footer .rodape-marca{display:block;width:64px;height:auto;margin-bottom:14px;opa
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Legacy Research, página inicial"><img src="logo.png" width="30" height="30" alt="" style="vertical-align:-8px;margin-right:10px">Legacy <span>Research</span></a>
-<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="analise.html">Análise operacional</a><a href="teses.html">Teses do Mês</a><a href="focus.html">Análise do Focus</a><a href="placar.html">Placar</a><a href="metodologia.html" class="on" aria-current="page">Metodologia</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
+<nav class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="teses.html">Teses</a><a href="analise.html">Análise operacional</a><a href="placar.html">Placar</a><a href="focus.html">Análise do Focus</a><a href="metodologia.html" class="on" aria-current="page">Metodologia</a><a href="team.html" rel="nofollow" title="Acesso restrito" style="font-size:12px;color:#5E6875;padding:8px 6px 8px 10px;opacity:.7">team</a></nav>
 </div></header>
 <main class="wrap">
 
@@ -63,7 +63,7 @@ footer .rodape-marca{display:block;width:64px;height:auto;margin-bottom:14px;opa
 <p>De onde vêm os dados, como as teses são registradas e conferidas, onde está o código e como corrigimos erros. Se algo aqui não bater com o que está no site, nos avise.</p>
 </section>
 <div class="met">
-<nav class="indice" aria-label="Nesta página"><a href="#fontes">Fontes de dados</a><a href="#teses-pregao">Teses do pregão</a><a href="#teses-mes">Teses do Mês</a><a href="#publicacoes">Análises</a><a href="#codigo">Código aberto</a><a href="#correcoes">Correções</a><a href="#citar">Como citar</a><a href="#aviso">Aviso legal</a></nav>
+<nav class="indice" aria-label="Nesta página"><a href="#fontes">Fontes de dados</a><a href="#tipos">Dois tipos de tese</a><a href="#teses-pregao">Teses do pregão</a><a href="#teses-mes">Teses</a><a href="#publicacoes">Análises</a><a href="#codigo">Código aberto</a><a href="#correcoes">Correções</a><a href="#citar">Como citar</a><a href="#aviso">Aviso legal</a></nav>
 <div>
 <section id="fontes"><h2>Fontes de dados</h2>
 <p>Usamos dados públicos e indicamos a fonte em cada página. Os arquivos que o site lê ficam na pasta <a href="https://github.com/LegacyResearch/LegacyResearch.github.io/tree/main/dados" target="_blank" rel="noopener">dados</a> do repositório e podem ser baixados.</p>
@@ -72,7 +72,16 @@ footer .rodape-marca{display:block;width:64px;height:auto;margin-bottom:14px;opa
 <tr><td>Ibovespa (velas diárias e de 1 hora)</td><td>Yahoo Finance (^BVSP)</td><td>Depois do fechamento, em dia útil</td></tr>
 <tr><td>Fechamentos para conferir as teses</td><td>Yahoo Finance (Ibovespa, dólar, S&amp;P 500, Nasdaq, Brent, Bitcoin)</td><td>Depois das 18h30, em dia útil</td></tr>
 <tr><td>Calendário de indicadores</td><td>IBGE, Banco Central e calendário econômico internacional</td><td>Várias vezes por dia útil</td></tr>
-<tr><td>Marco zero das Teses do Mês</td><td>Indicado em cada tese (ex.: Broadcast via BB Investalk)</td><td>Uma vez, na publicação</td></tr>
+<tr><td>Marco zero das Teses</td><td>Indicado em cada tese (ex.: Broadcast via BB Investalk)</td><td>Uma vez, na publicação</td></tr>
+</tbody></table></section>
+<section id="tipos"><h2>Dois tipos de tese</h2>
+<p>Publicamos dois tipos de previsão. Eles têm placares separados e não se misturam.</p>
+<table class="fontes"><thead><tr><th></th><th>Teses do pregão</th><th>Teses</th></tr></thead><tbody>
+<tr><td>O que é</td><td>Previsão curta sobre o fechamento do dia</td><td>Estudo longo sobre uma ideia de mercado</td></tr>
+<tr><td>Quem faz</td><td>Cada integrante, individualmente</td><td>A equipe, em conjunto</td></tr>
+<tr><td>Frequência</td><td>Todo dia útil</td><td>Sem calendário: quando a ideia fica pronta</td></tr>
+<tr><td>Prazo</td><td>O mesmo pregão</td><td>Semanas ou meses</td></tr>
+<tr><td>Onde ver</td><td><a href="placar.html">Placar</a></td><td><a href="teses.html">Teses</a></td></tr>
 </tbody></table></section>
 <section id="teses-pregao"><h2>Teses do pregão</h2>
 <p>São previsões curtas sobre o fechamento do dia. O que torna o placar confiável é que a regra fica gravada antes do resultado.</p>
@@ -81,9 +90,9 @@ footer .rodape-marca{display:block;width:64px;height:auto;margin-bottom:14px;opa
 <div><i>2 · ÀS 10H</i><b>Trava</b><span>Na abertura do pregão, as teses do dia travam. Depois disso não dá para criar, editar nem apagar.</span></div>
 <div><i>3 · DEPOIS DAS 18H30</i><b>Conferência</b><span>Um robô busca o fechamento e marca acertou ou errou, com o preço e a variação. Teses livres são conferidas pela equipe, com explicação escrita.</span></div>
 </div>
-<p>A taxa de acerto do <a href="placar.html">Placar</a> conta todas as teses conferidas. Também mostramos a calibragem: se declaramos 70% de confiança, o ideal é acertar perto de 70% dessas teses.</p></section>
-<section id="teses-mes"><h2>Teses do Mês</h2>
-<p>São estudos mais longos, com prazo de alguns meses. Cada uma é publicada com:</p>
+<p>A taxa de acerto no <a href="placar.html">Placar</a> conta todas as teses conferidas. Também mostramos a calibragem: se declaramos 70% de confiança, o ideal é acertar perto de 70% dessas teses.</p></section>
+<section id="teses-mes"><h2>Teses</h2>
+<p>São estudos longos, com prazo de semanas ou meses. Não seguem calendário: quando surge uma ideia, a equipe estuda e só publica se ela se sustentar. Cada tese é publicada com:</p>
 <ul><li><b>Marco zero:</b> os preços de partida, com data e fonte.</li><li><b>Regra:</b> o que conta como acerto, parcial e erro, escrito antes.</li><li><b>Prazo:</b> a data da conferência final.</li><li><b>Placar diário:</b> atualizado sozinho, para qualquer pessoa ver como a tese está indo.</li></ul></section>
 <section id="publicacoes"><h2>Análise operacional e Análise do Focus</h2>
 <p>A <a href="analise.html">Análise operacional</a> é escrita pela equipe depois do fechamento, sobre o gráfico do Ibovespa, e diz o que esperamos para o pregão seguinte. A <a href="focus.html">Análise do Focus</a> mostra a mediana das projeções do mercado, coletada pelo Banco Central, com a nossa leitura de cada semana.</p>
@@ -94,7 +103,7 @@ footer .rodape-marca{display:block;width:64px;height:auto;margin-bottom:14px;opa
 <a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/focus.py" target="_blank" rel="noopener"><code>focus.py</code><span>Baixa o Boletim Focus e gera os dados do painel.</span></a>
 <a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/velas.py" target="_blank" rel="noopener"><code>velas.py</code><span>Atualiza as velas do Ibovespa depois do fechamento.</span></a>
 <a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/conferir.py" target="_blank" rel="noopener"><code>conferir.py</code><span>Confere as teses do pregão com o fechamento.</span></a>
-<a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/teses.py" target="_blank" rel="noopener"><code>teses.py</code><span>Atualiza o placar diário das Teses do Mês.</span></a>
+<a href="https://github.com/LegacyResearch/LegacyResearch.github.io/blob/main/teses.py" target="_blank" rel="noopener"><code>teses.py</code><span>Atualiza o placar diário de cada Tese.</span></a>
 </div></section>
 <section id="correcoes"><h2>Correções</h2>
 <p>Quando corrigirmos um número ou um texto já publicado, registramos aqui: a data, o que mudou e por quê. Teses travadas nunca são corrigidas, só explicadas.</p>

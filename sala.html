@@ -376,7 +376,7 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
         <label>Link do Canva<input id="el-link" placeholder="https://www.canva.com/design/…"></label>
         <label>Post do Calendário<select id="el-post"></select></label>
         <div id="el-novo" style="display:none;flex-direction:column;gap:10px"><label>Nome do post<input id="el-tit" maxlength="100" placeholder="Ex.: Leitura da semana · Focus de 28/12"></label>
-          <div class="el-2"><label>Tipo<select id="el-tipo"><option>Leitura da semana</option><option>Tese do Mês</option><option>Análise do pregão</option><option>Placar</option><option>Outro</option></select></label><label>Dia que sai<input id="el-dia" type="date"></label></div></div>
+          <div class="el-2"><label>Tipo<select id="el-tipo"><option>Leitura da semana</option><option>Tese</option><option>Análise do pregão</option><option>Placar</option><option>Outro</option></select></label><label>Dia que sai<input id="el-dia" type="date"></label></div></div>
         <p class="el-erro" id="el-erro" role="alert"></p><button type="button" class="btn pri" id="el-ok">Ligar ao estúdio</button></div></div>
   </div>
 </div>
@@ -751,7 +751,7 @@ DB.perfis.forEach((p, i) => { const nm = nomeDe(p); M[p.id] = {nome:nm, ini:nm.s
   v:{...PADRAO_V[i % 4], ...(p.boneco || (p.id === EUID ? salvo : null) || {})}, volta:p.volta_em && new Date(p.volta_em) > new Date() ? +new Date(p.volta_em) : null, motivo:p.volta_motivo}; });
 if (!M[EUID]) M[EUID] = {nome:DB.eu.email.split('@')[0], ini:DB.eu.email[0].toUpperCase(), eu:true, v:{...PADRAO_V[0], ...(salvo || {})}};
 const ONDE = {};   // a aba do site em que cada um está: vem do canal ao vivo
-const ICO_ABA = a => /Sala/.test(a) ? 'casa' : /Indicador/.test(a) ? 'ibov' : /Calend/.test(a) ? 'cal' : /Teses do Mês/.test(a) ? 'tese' : /operacional|pregão|Placar/.test(a) ? 'op' : /perfil/.test(a) ? 'sala' : 'casa';
+const ICO_ABA = a => /Sala/.test(a) ? 'casa' : /Indicador/.test(a) ? 'ibov' : /Calend/.test(a) ? 'cal' : /Teses/.test(a) ? 'tese' : /operacional|pregão|Placar/.test(a) ? 'op' : /perfil/.test(a) ? 'sala' : 'casa';
 for (const id in M) Object.assign(M[id], {id, desde:0, online:false, x:PORTA.x, z:PORTA.z, rot:-Math.PI / 2, rota:[], sentado:false, faz:'', status:'disp', fase:Math.random() * 6, lugar:null});
 const mesa = id => MESAS.find(m => m.id === id);
 const rotulos = $('rotulos');
@@ -1302,7 +1302,7 @@ if ($('wc-nome')) $('wc-nome').textContent = EU.nome.split(' ')[0];
 if (EU.volta) $('volto').innerHTML = `${ic('cafe')} Volto às ${hm(EU.volta)}`;
 /* ---------------- estúdio de posts: os posts do Calendário com o link do Canva ---------------- */
 const EST_ST = {producao:['Em produção', '#E9A23B'], pronto:['Pronto', '#2FBF71']};
-const COR_TIPO = {'Leitura da semana':'#3D7BFF', 'Tese do Mês':'#E76624', 'Análise do pregão':'#00A888', 'Placar':'#2FBF71', 'Outro':'#9D7BFF'};
+const COR_TIPO = {'Leitura da semana':'#3D7BFF', 'Tese':'#E76624', 'Análise do pregão':'#00A888', 'Placar':'#2FBF71', 'Outro':'#9D7BFF'};
 const EDITANDO_MIN = 30;   // "editando agora" vale por 30 min depois de abrir no Canva pela sala
 let ESTUDIO = [];
 const deEst = r => ({id:r.id, tit:r.titulo, tipo:r.tipo, st:r.etapa === 'pronto' ? 'pronto' : 'producao', quem:r.quem, sai:r.dia, hora:r.hora, link:r.canva_url,

@@ -114,7 +114,7 @@ button:disabled{opacity:.45;cursor:default}
 <a class="logo" href="index.html">LEGACY<span>.</span>RESEARCH<small>team</small></a>
 <a class="it" href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
 <div class="grupo">Pesquisa</div>
-<a class="it" href="#teses" data-v="teses"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l8-8"/></svg>Teses do Mês</a>
+<a class="it" href="#teses" data-v="teses"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l8-8"/></svg>Teses</a>
 <div class="grupo">Análise operacional diária</div>
 <a class="it" href="#op-teses" data-v="op-teses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Teses do pregão<span class="n hide" id="n-teses"></span></a>
 <a class="it" href="#op-analise" data-v="op-analise"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Análise do pregão</a>
@@ -125,7 +125,7 @@ button:disabled{opacity:.45;cursor:default}
 <a class="it" href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M4 10h16M8 4v4M16 4v4"/></svg>Calendário de posts</a>
 <div class="grupo">Conta</div>
 <a class="it" href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Meu perfil</a>
-<div class="pe">Ver o site: <a href="analise.html">Análise operacional</a> · <a href="teses.html">Teses do Mês</a></div>
+<div class="pe">Ver o site: <a href="analise.html">Análise operacional</a> · <a href="teses.html">Teses</a></div>
 </aside>
 <div class="veu" id="veu"></div>
 <div>
@@ -167,7 +167,7 @@ button:disabled{opacity:.45;cursor:default}
     <span class="aovivo"><i></i>SUA CÂMERA</span>
     <span class="rod"><b>Você na Sala da Legacy</b><span id="cam-rod">Câmera do seu monitor · abrir ↗</span></span>
   </a>
-  <a class="at" href="#teses" id="at-teses" data-w="teses"><b>Teses do Mês</b><span id="w-teses-l"><span class="lin"><span>Carregando…</span><em></em></span></span><span class="ir">Abrir as teses →</span></a>
+  <a class="at" href="#teses" id="at-teses" data-w="teses"><b>Teses</b><span id="w-teses-l"><span class="lin"><span>Carregando…</span><em></em></span></span><span class="ir">Abrir as teses →</span></a>
   <a class="at" href="#op-teses" id="at-op" data-w="op"><b>Análise operacional diária</b><span id="w-op-l"></span><span class="ir">Abrir a análise operacional →</span></a>
   <section class="at w-agenda" data-w="agenda" aria-label="Widget indicadores de hoje">
     <span class="w-tit">INDICADORES DE HOJE<em id="ag-dia"></em><button type="button" class="ag-f" id="ag-filtro" aria-label="Escolher quais indicadores aparecem" title="Escolher o que aparece"><i data-ico="ajuste"></i></button></span>
@@ -211,7 +211,7 @@ button:disabled{opacity:.45;cursor:default}
   <header><b id="cal-f-tit">Novo post</b><button type="button" class="b-ini" id="cal-f-x">Fechar</button></header>
   <label>Título<input name="t" required maxlength="100" placeholder="Ex.: Leitura da semana (Focus)"></label>
   <div class="cal-f2"><label>Dia<input name="d" type="date" required></label><label>Hora<input name="h" type="time"></label></div>
-  <div class="cal-f2"><label>Tipo<select name="tipo"><option>Leitura da semana</option><option>Tese do Mês</option><option>Análise do pregão</option><option>Placar</option><option>Outro</option></select></label>
+  <div class="cal-f2"><label>Tipo<select name="tipo"><option>Leitura da semana</option><option>Tese</option><option>Análise do pregão</option><option>Placar</option><option>Outro</option></select></label>
     <label>Situação<select name="st"><option value="producao">Em produção</option><option value="agendado">Agendado</option><option value="publicado">Publicado</option></select></label></div>
   <div class="cal-f2"><label>Quem faz<select name="quem"></select></label><label>Onde sai<select name="rede"><option>Instagram</option><option>LinkedIn</option><option>Instagram e LinkedIn</option><option>Site</option></select></label></div>
   <label>Link do Canva (opcional)<input name="canva" type="url" placeholder="https://www.canva.com/design/…"></label>
@@ -377,7 +377,7 @@ button:disabled{opacity:.45;cursor:default}
 @media (max-width:700px){.tm-top{grid-template-columns:1fr}.tm-top img{width:100%;height:160px}.radar{grid-template-columns:1fr}}
 </style>
 <section id="p-mes" class="hide">
-<div class="cab"><div><h1>Teses do Mês</h1><p>As teses publicadas no site, com o placar que o robô atualiza todo dia útil e o radar de notícias.</p></div></div>
+<div class="cab"><div><h1>Teses</h1><p>As teses publicadas no site, com o placar que o robô atualiza todo dia útil e o radar de notícias.</p></div></div>
 <div id="mes-lista"></div>
 </section>
 
@@ -446,7 +446,7 @@ const tipoLink = hashIni.get('type'), erroLink = hashIni.get('error_description'
 const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'implicit'}});
 let USER = null, ME = null, PERFIS = [], recuperando = tipoLink === 'invite' || tipoLink === 'recovery';
 const SEC = {inicio:'p-inicio', teses:'p-mes', 'op-teses':'p-teses', 'op-analise':'p-analise', 'op-placar':'p-andamento', indicadores:'p-ind', calendario:'p-cal', perfil:'p-perfil'}, VIEWS = Object.keys(SEC);
-const TIT = {inicio:'Início', teses:'Teses do Mês', 'op-teses':'Análise operacional · Teses do pregão', 'op-analise':'Análise operacional · Análise do pregão', 'op-placar':'Análise operacional · Placar diário', indicadores:'Indicadores econômicos', calendario:'Calendário de posts', perfil:'Meu perfil'};
+const TIT = {inicio:'Início', teses:'Teses', 'op-teses':'Análise operacional · Teses do pregão', 'op-analise':'Análise operacional · Análise do pregão', 'op-placar':'Análise operacional · Placar diário', indicadores:'Indicadores econômicos', calendario:'Calendário de posts', perfil:'Meu perfil'};
 
 function tela(v){ for (const x of ['v-load','v-login','v-senha','v-app']) $(x).classList.toggle('hide', x !== v); }
 async function iniciar(){
@@ -666,7 +666,7 @@ async function verAndamento(){
     return `<div class="dl"><span>${dTxt(d)}</span><span class="pts">${x.map(t => `<i title="${esc(t.texto)}" style="background:${t.resultado === 'acertou' ? 'var(--ok)' : 'var(--bad)'}"></i>`).join('')}</span><b class="${k / x.length > .5 ? 'ok' : k / x.length < .5 ? 'bad' : 'wn'}">${k}/${x.length}</b></div>`; }).join('') || '<div class="vazio">Sem teses conferidas no período.</div>';
 }
 $('an-per').addEventListener('change', verAndamento);
-// ---------- Teses do Mês ----------
+// ---------- Teses ----------
 const TESES_MES = [{id:'ouroboros', capa:'teses/ouroboros/capa.jpg'}];   // nova tese: acrescente aqui e em teses.html
 const EM_ESTUDO = [{numero:2}];   // tese seguinte, ainda sem tema publicado
 // Estudo da próxima tese: o conteúdo vem do banco (tabela estudos, só para quem tem login), nunca do site.
@@ -758,7 +758,7 @@ function estudoHtml(e){ const c = e.conteudo || {};
   const prova = p => `<div class="es-prova ${p.forca === 'forte' ? 'f' : ''}"><span class="es-st">Prova ${+p.n} · ${esc(p.status)}</span><b>${esc(p.titulo)}</b><p>${esc(p.texto)}</p></div>`;
   const nots = [...(c.noticias || [])].sort((a, b) => a.data < b.data ? 1 : -1);
   return `<article class="card tmes est">
-    <div class="es-top"><div><div class="muted small">Tese do Mês Nº ${+e.numero} · atualizado em ${esDia(c.atualizado || (e.atualizado_em || '').slice(0, 10))}</div><h2>${esc(c.titulo || 'Em estudo')}</h2></div><span class="es-tag">${esc(c.status || 'Em estudo')}</span></div>
+    <div class="es-top"><div><div class="muted small">Tese Nº ${+e.numero} · atualizado em ${esDia(c.atualizado || (e.atualizado_em || '').slice(0, 10))}</div><h2>${esc(c.titulo || 'Em estudo')}</h2></div><span class="es-tag">${esc(c.status || 'Em estudo')}</span></div>
     ${esConc(c)}
     ${c.frase ? `<p class="es-frase">${esc(c.frase)}</p>` : ''}
     ${c.trinta ? `<div class="muted small" style="margin-bottom:4px">Em 30 segundos</div><ol class="es-30">${c.trinta.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
@@ -779,7 +779,7 @@ function estudoHtml(e){ const c = e.conteudo || {};
   </article>`; }
 async function estudosHtml(){
   const {data, error} = await sb.from('estudos').select('*').order('numero');
-  if (error || !data || !data.length) return EM_ESTUDO.map(e => ({id:'estudo-' + e.numero, numero:e.numero, titulo:'Em estudo', tag:'Em estudo', cls:'v-mid', sub:error ? 'O material de estudo ainda não está no banco.' : 'Ainda sem material.', completo:`<article class="card tmes estudo"><div class="muted small">Tese do Mês Nº ${e.numero}</div><h2>Em estudo</h2></article>`}));
+  if (error || !data || !data.length) return EM_ESTUDO.map(e => ({id:'estudo-' + e.numero, numero:e.numero, titulo:'Em estudo', tag:'Em estudo', cls:'v-mid', sub:error ? 'O material de estudo ainda não está no banco.' : 'Ainda sem material.', completo:`<article class="card tmes estudo"><div class="muted small">Tese Nº ${e.numero}</div><h2>Em estudo</h2></article>`}));
   return data.map(e => { const c = e.conteudo || {}; return {id:e.id, numero:e.numero, titulo:c.titulo || 'Em estudo', tag:'Em estudo', cls:'v-mid', sub:`${(c.provas || []).length} provas · ${(c.noticias || []).length} notícias · ${(c.abertas || []).length} perguntas em aberto`, completo:estudoHtml(e)}; }); }
 function veredito(x){ const fim = x.encerrada, c = x.cond;
   const rot = c === 2 ? (fim ? 'Acertou' : 'Acertando') : c === 1 ? 'Parcial' : (fim ? 'Errou' : 'Errando'), cls = c === 2 ? 'v-ok' : c === 1 ? 'v-mid' : 'v-bad';
@@ -801,8 +801,8 @@ async function dadosTese(t){
 async function resumoMes(){
   try { const x = await dadosTese(TESES_MES[TESES_MES.length - 1]);
     const v = veredito(x);
-    return `<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><div class="muted small">Tese do Mês Nº ${x.cfg.numero} · faltam ${x.faltam} dias</div><b style="font-family:'Space Grotesk';font-size:18px">${esc(x.cfg.titulo)}</b></div><span class="vered ${v.cls}">${v.rot}</span></div>`;
-  } catch (e) { return '<span class="muted small">Não deu para ler a Tese do Mês agora.</span>'; }
+    return `<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><div class="muted small">Tese Nº ${x.cfg.numero} · faltam ${x.faltam} dias</div><b style="font-family:'Space Grotesk';font-size:18px">${esc(x.cfg.titulo)}</b></div><span class="vered ${v.cls}">${v.rot}</span></div>`;
+  } catch (e) { return '<span class="muted small">Não deu para ler a Tese agora.</span>'; }
 }
 function linhaTM(serie){ const W = 600, H = 120, v = serie.map(s => s.ibUsd - s.nas), mx = Math.max(.01, ...v.map(Math.abs)) * 1.15;
   const X = i => serie.length > 1 ? i / (serie.length - 1) * W : W / 2, Y = y => H / 2 - y / mx * (H / 2 - 8);
@@ -816,7 +816,7 @@ async function verTesesMes(){
     const novas = radar ? [...(radar.a_favor || []).map(n => ({...n, lado:'a favor'})), ...(radar.contra || []).map(n => ({...n, lado:'contra'}))].sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 4) : [];
     const v = veredito(x);
     const completo = `<article class="card tmes">
-      <div class="tm-top"><img src="${esc(x.t.capa)}" alt=""><div><div class="muted small">Tese do Mês Nº ${+cfg.numero} · ${x.encerrada ? 'encerrada' : 'em andamento'}</div><h2>${esc(cfg.titulo)}</h2>
+      <div class="tm-top"><img src="${esc(x.t.capa)}" alt=""><div><div class="muted small">Tese Nº ${+cfg.numero} · ${x.encerrada ? 'encerrada' : 'em andamento'}</div><h2>${esc(cfg.titulo)}</h2>
       <div class="vered-l"><span class="vered ${v.cls}">${v.rot}</span><span>${esc(v.pq)}</span></div>
       <div class="tm-datas"><span>Estudo desde ${brData(cfg.estudo_iniciado)}</span><span>Publicada em ${brData(cfg.publicada)}</span><span>Marco zero ${brData(cfg.marco_zero.data)}</span><span>Prazo ${brData(cfg.fim)}</span></div>
       <div class="prog"><div style="width:${(x.prog * 100).toFixed(1)}%"></div></div><div class="muted small">${x.encerrada ? 'Prazo encerrado.' : `Faltam ${x.faltam} dias · ${Math.round(x.prog * 100)}% do prazo`}</div></div></div>
@@ -845,7 +845,7 @@ function mostrarTM(){ const it = TM_ITENS.find(t => t.id === TM_ABERTA);
   if (it) { $('mes-lista').innerHTML = `<button type="button" class="tm-volta" data-tm-volta>← Todas as teses</button>${it.completo}`; window.scrollTo(0, 0); return; }
   $('mes-lista').innerHTML = `<div class="tm-lista">${TM_ITENS.map(t => `<button type="button" class="card tm-item ${t.tag === 'Em estudo' ? 'estudo' : ''}" data-tm="${esc(t.id)}">
     ${t.capa ? `<img src="${esc(t.capa)}" alt="">` : `<span class="tm-num">${esc(String(t.numero || '?'))}</span>`}
-    <span class="tm-txt"><span class="muted small">Tese do Mês Nº ${esc(String(t.numero || ''))}</span><b>${esc(t.titulo)}</b><span class="muted small">${esc(t.sub)}</span></span>
+    <span class="tm-txt"><span class="muted small">Tese Nº ${esc(String(t.numero || ''))}</span><b>${esc(t.titulo)}</b><span class="muted small">${esc(t.sub)}</span></span>
     <span class="tm-dir"><span class="vered ${t.cls}" style="font-size:15px;padding:4px 12px">${esc(t.tag)}</span><span class="tm-abrir">Abrir →</span></span></button>`).join('')}</div>`; }
 $('mes-lista').addEventListener('click', e => { const a = e.target.closest('[data-tm]'), b = e.target.closest('[data-tm-volta]');
   if (a) { TM_ABERTA = a.dataset.tm; mostrarTM(); } else if (b) { TM_ABERTA = null; mostrarTM(); } });

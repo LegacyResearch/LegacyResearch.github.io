@@ -64,7 +64,7 @@ addEventListener('message', e => { if (e.origin !== location.origin || !e.data) 
 function abrirPersonagem(){ const m = $('boas-vindas'); m.querySelector('iframe').src = 'sala.html?editor=1'; m.hidden = false; }
 
 /* ================= widgets ================= */
-const NOMES = {cam:['Sua câmera', 'Você na Sala da Legacy', 'cam'], teses:['Teses do Mês', 'Situação de cada tese', 'tese'], op:['Análise operacional', 'Pregão de hoje, teses e placar', 'op'],
+const NOMES = {cam:['Sua câmera', 'Você na Sala da Legacy', 'cam'], teses:['Teses', 'Situação de cada tese', 'tese'], op:['Análise operacional', 'Pregão de hoje, teses e placar', 'op'],
   posts:['Posts', 'Próximo post e o que está em produção', 'posts'], sala:['Na sala agora', 'Quem está on-line e em qual aba', 'sala'], placar:['Placar do mês', 'Quantas teses do pregão acertamos', 'placar'],
   ibov:['Ibovespa', 'Último fechamento', 'ibov'], mural:['Mural', 'Avisos do time', 'mural'], agenda:['Indicadores de hoje', 'Agenda econômica do dia, puxada pelo robô', 'relogio']};
 const PADRAO = {ordem:['cam', 'teses', 'op', 'agenda', 'posts', 'sala', 'placar', 'ibov', 'mural'], tam:{cam:'p', teses:'p', op:'p', agenda:'m', posts:'p', sala:'p', placar:'p', ibov:'p', mural:'p'}, fora:['ibov', 'mural']};

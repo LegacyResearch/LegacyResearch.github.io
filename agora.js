@@ -28,7 +28,7 @@ sb('analises?select=dia,paginas&publicada=eq.true&order=dia.desc&limit=1').then(
   $('ag-an-x').textContent = (p.texto || [p.legenda || '']).join(' ');
 }).catch(() => { $('ag-an-x').textContent = 'A leitura da equipe sobre o pregão, com o gráfico em velas e o que esperamos para o próximo dia.'; });
 
-// ---------- Tese do Mês: como estaria a regra hoje ----------
+// ---------- Tese em andamento (estudo longo): como estaria a regra hoje ----------
 Promise.all([arq('dados/teses/ouroboros/config.json'), arq('dados/teses/ouroboros/placar.csv')]).then(([c, csv]) => {
   const cfg = JSON.parse(c), ls = csv.trim().split('\n').slice(1).map(l => l.split(',')), u = ls[ls.length - 1];
   const z = cfg.marco_zero, ibovUsd = (+u[1] / +u[2]) / (z.ibov / z.usd) - 1, ndx = +u[3] / z.nasdaq - 1, dol = +u[2], alvo = cfg.regras.usd_alvo || z.usd;
@@ -39,7 +39,7 @@ Promise.all([arq('dados/teses/ouroboros/config.json'), arq('dados/teses/ouroboro
     `<div class="l"><span>Dólar</span><span style="font-size:12px;color:var(--mut)">precisa ficar abaixo de R$ ${br(alvo, 2)}</span><b class="${dol < alvo ? 'sobe' : 'desce'}">R$ ${br(dol, 2)}</b></div>`;
   const ok = (ibovUsd > ndx) + (dol < alvo), fim = cfg.fim, dias = Math.max(0, Math.ceil((new Date(fim + 'T18:00:00-03:00') - Date.now()) / 864e5));
   $('ag-te-x').textContent = `Desde o marco zero (${dBR(z.data)}). Se acabasse hoje: ${ok === 2 ? 'acertou' : ok === 1 ? 'parcial' : 'errou'}. Faltam ${dias} dias para a conferência, em ${dBR(fim)}/${fim.slice(0, 4)}.`;
-}).catch(() => { $('ag-te-t').textContent = 'Teses do Mês'; $('ag-te-x').textContent = 'Apostas com regra, prazo e placar que atualiza sozinho.'; });
+}).catch(() => { $('ag-te-t').textContent = 'Teses'; $('ag-te-x').textContent = 'Estudos longos, com regra, prazo e placar que atualiza sozinho.'; });
 
 // ---------- Focus: IPCA esperado + a leitura da semana ----------
 Promise.all([arq('dados/focus.csv'), arq('dados/analises.json').catch(() => '[]')]).then(([csv, lj]) => {
