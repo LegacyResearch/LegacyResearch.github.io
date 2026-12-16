@@ -60,6 +60,6 @@ Promise.all([arq('dados/focus.csv'), arq('dados/analises.json').catch(() => '[]'
 sb('teses?select=dia,resultado&resultado=not.is.null').then(T => {
   if (!T.length) { $('ag-pl-t').textContent = 'As primeiras teses do pregão aparecem aqui depois de conferidas.'; return; }
   const ok = T.filter(t => t.resultado === 'acertou').length, dias = new Set(T.map(t => t.dia)).size;
-  $('ag-pl-t').innerHTML = `<b style="color:var(--text)">${br(ok / T.length * 100, 0)}% de acerto</b> em ${T.length} teses conferidas, ${dias} pregões. Todas registradas antes das 10h.`;
+  $('ag-pl-t').innerHTML = `<b style="color:var(--text)">${br(ok / T.length * 100, 0)}% de acerto</b> em ${T.length} ${T.length === 1 ? 'tese conferida' : 'teses conferidas'}, ${dias} ${dias === 1 ? 'pregão' : 'pregões'}. Todas registradas antes das 10h.`;
 }).catch(() => { $('ag-pl-t').textContent = 'Todas as teses do pregão, com data, regra e resultado.'; });
 })();
