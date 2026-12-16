@@ -226,6 +226,24 @@
   .ag-placar:hover { border-color:#2F559A; }
   .rodape-links { font-size:13px; } .rodape-links a { color:var(--sub); }
   @media (max-width:900px) { .ag-grade { grid-template-columns:1fr; } .ag { min-height:0; } .ag-placar { grid-template-columns:1fr; gap:6px; } }
+
+  /* abertura limpa: o guepardo da Legacy puxa a linha do Ibovespa de verdade */
+  .lf { position:absolute; left:0; right:0; bottom:0; height:44%; pointer-events:none; }
+  .lf > #linha-fundo { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .h1-erro { color:var(--acc); }
+  /* o guepardo pequeno: chega correndo pelo canto direito e senta ao lado do fim da linha */
+  .gq { position:absolute; right:22px; bottom:26px; width:64px; height:72px; transform:translateX(130px); opacity:0; }
+  .gq.chegou { opacity:1; transform:none; transition:transform 2s linear, opacity .3s; }
+  .gq svg { position:absolute; display:block; transform:scaleX(-1); }
+  .gq-corre { width:96px; left:-18px; bottom:-2px; }
+  .gq-senta { width:62px; right:0; bottom:0; opacity:0; }
+  .gq .gp-a, .gq .gp-b { animation:passo .5s steps(1) infinite; } .gq .gp-b { animation-delay:-.25s; }
+  @keyframes passo { 0% { opacity:1; } 50% { opacity:0; } }
+  .gq.sentou .gq-corre { display:none; } .gq.sentou .gq-senta { opacity:1; animation:assenta .35s ease-out; }
+  @keyframes assenta { from { transform:scaleX(-1) translateY(6px) scaleY(.94); } to { transform:scaleX(-1); } }
+  .lf-rot { position:absolute; right:-6px; top:calc(100% + 6px); font:500 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.3px; color:#8A94A3; white-space:nowrap; opacity:0; transition:opacity .6s .2s; }
+  .gq.sentou .lf-rot { opacity:1; }
+  @media (max-width:640px) { .lf { height:34%; } .lf-rot { display:none; } .gq { width:46px; height:52px; right:14px; } .gq-senta { width:44px; } .gq-corre { width:70px; left:-14px; } }
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -234,7 +252,22 @@
 <script>if (location.hash === "#focus") location.replace("focus.html");</script>
 
 <header class="hero">
-  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="lf" aria-hidden="true"><div class="gq" id="gq"><svg class="gq-corre" viewBox="0 -22 300 162" aria-hidden="true">
+<g fill="none" stroke="#0055FF" stroke-linecap="round"><path d="M80 52 C60 60 44 76 40 96 C38 106 44 112 50 110" stroke-width="7"/></g>
+<g class="gp-a" stroke="#0055FF" stroke-linecap="round"><line x1="214" y1="62" x2="226" y2="92" stroke-width="12"/><line x1="226" y1="92" x2="232" y2="116" stroke-width="7"/><line x1="202" y1="68" x2="194" y2="96" stroke-width="11"/><line x1="194" y1="96" x2="186" y2="116" stroke-width="6"/><line x1="98" y1="60" x2="86" y2="90" stroke-width="14"/><line x1="86" y1="90" x2="78" y2="116" stroke-width="7"/><line x1="110" y1="64" x2="122" y2="94" stroke-width="13"/><line x1="122" y1="94" x2="130" y2="116" stroke-width="6"/></g>
+<g class="gp-b" stroke="#0055FF" stroke-linecap="round"><line x1="214" y1="62" x2="208" y2="92" stroke-width="12"/><line x1="208" y1="92" x2="204" y2="116" stroke-width="7"/><line x1="202" y1="68" x2="214" y2="96" stroke-width="11"/><line x1="214" y1="96" x2="220" y2="116" stroke-width="6"/><line x1="98" y1="60" x2="108" y2="90" stroke-width="14"/><line x1="108" y1="90" x2="112" y2="116" stroke-width="7"/><line x1="110" y1="64" x2="98" y2="94" stroke-width="13"/><line x1="98" y1="94" x2="92" y2="116" stroke-width="6"/></g>
+<polygon fill="#0055FF" points="76,52 94,42 122,40 150,43 178,39 204,33 226,28 240,50 236,70 214,82 188,70 156,64 128,66 104,76 82,68"/>
+<g fill="#fff"><circle cx="108" cy="54" r="3.2"/><circle cx="126" cy="48" r="2.6"/><circle cx="142" cy="56" r="3"/><circle cx="160" cy="50" r="2.6"/><circle cx="176" cy="56" r="3"/><circle cx="194" cy="46" r="2.6"/><circle cx="212" cy="52" r="3"/><circle cx="118" cy="62" r="2.4"/><circle cx="168" cy="62" r="2.4"/><circle cx="90" cy="58" r="2.4"/><circle cx="226" cy="44" r="2.4"/><circle cx="150" cy="58" r="2.2"/></g>
+<image href="logo.png" x="200" y="-10" width="84" height="84"/>
+</svg><svg class="gq-senta" viewBox="-10 -6 170 186" aria-hidden="true">
+<path d="M44 160 C14 166 4 176 18 178 C40 180 80 177 104 174" fill="none" stroke="#0055FF" stroke-width="7" stroke-linecap="round"/>
+<polygon fill="#0055FF" points="44,118 60,84 92,58 120,50 132,78 126,110 120,140 112,168 84,174 44,172 30,150"/>
+<ellipse cx="62" cy="150" rx="34" ry="26" fill="#0055FF"/>
+<g stroke="#0055FF" stroke-linecap="round"><line x1="118" y1="96" x2="122" y2="170" stroke-width="11"/><line x1="104" y1="104" x2="106" y2="172" stroke-width="10"/></g>
+<g fill="#0055FF"><ellipse cx="126" cy="172" rx="9" ry="5"/><ellipse cx="110" cy="174" rx="9" ry="5"/><ellipse cx="44" cy="174" rx="14" ry="5"/></g>
+<g fill="#fff"><circle cx="70" cy="120" r="3.2"/><circle cx="86" cy="104" r="2.8"/><circle cx="58" cy="140" r="3"/><circle cx="92" cy="130" r="2.8"/><circle cx="104" cy="84" r="2.6"/><circle cx="76" cy="150" r="2.6"/><circle cx="110" cy="108" r="2.4"/><circle cx="64" cy="160" r="2.4"/><circle cx="96" cy="150" r="2.4"/></g>
+<image href="logo.png" x="84" y="-6" width="82" height="82"/>
+</svg><span class="lf-rot" id="lf-rot"></span></div><svg id="linha-fundo" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg></div>
   <div class="wrap hero-inner">
     <div class="topo">
     <div class="brand">
@@ -250,7 +283,7 @@
       <a href="team.html" class="menu-item" rel="nofollow" title="Acesso restrito" style="margin-left:auto;font-weight:500;font-size:12px;opacity:.55">team</a>
     </nav>
     </div>
-    <h1>Dados. Método aberto. Erros à vista.</h1>
+    <h1>Dados. Método aberto. <span class="h1-erro">Erros à vista.</span></h1>
     <p class="lead">Laboratório universitário independente de pesquisa macroeconômica. Juros, inflação, atividade, contas públicas e câmbio, no Brasil e no mundo.</p>
     <div class="btns">
       <a class="btn primary" href="https://www.linkedin.com/company/legacyresearch/" target="_blank" rel="noopener">Siga no LinkedIn</a>
@@ -324,202 +357,32 @@ document.querySelectorAll('.card').forEach(function (c) {
   });
 });
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+// fundo da abertura: o Ibovespa dos últimos 12 meses (dados reais) se desenha uma vez;
+// no fim, o guepardo da Legacy chega pelo canto direito e senta ao lado. Leve: só SVG, sem biblioteca.
 (function () {
-  var canvas = document.getElementById('scene');
-  if (!window.THREE) { canvas.style.display = 'none'; return; }
-  var renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
-  catch (e) { canvas.style.display = 'none'; return; }
-
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BG = 0x0B0D10, BLUE = 0x3D7BFF, DARK = 0x0B0D10;
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  var scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(BG, 14, 36);
-  var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  var sun = new THREE.DirectionalLight(0xffffff, 0.95); sun.position.set(6, 7, 6); scene.add(sun);
-  var rim = new THREE.PointLight(BLUE, 1.4, 20); rim.position.set(-5, 3, -3); scene.add(rim);
-
-  // ---------- chão em grade ----------
-  var CELL = 2;
-  var grid = new THREE.GridHelper(80, 40, 0x2F559A, 0x232B38);
-  scene.add(grid);
-
-  // ---------- guepardo low-poly ----------
-  var mBody = new THREE.MeshStandardMaterial({ color: BLUE, flatShading: true, roughness: 0.55, metalness: 0.1 });
-  var mDark = new THREE.MeshStandardMaterial({ color: DARK, flatShading: true, roughness: 0.9 });
-  var cheetah = new THREE.Group(); scene.add(cheetah);
-  function box(w, h, d, mat, x, y, z, parent) {
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    m.position.set(x || 0, y || 0, z || 0); (parent || cheetah).add(m); return m;
-  }
-  var torso = new THREE.Group(); cheetah.add(torso);
-  box(2.0, 0.5, 0.42, mBody, 0, 1.15, 0, torso);
-  box(0.75, 0.66, 0.5, mBody, 0.72, 1.17, 0, torso);
-  box(0.62, 0.58, 0.46, mBody, -0.78, 1.16, 0, torso);
-  var neck = box(0.5, 0.34, 0.32, mBody, 1.2, 1.42, 0, torso); neck.rotation.z = 0.55;
-  var head = new THREE.Group(); head.position.set(1.52, 1.6, 0); torso.add(head);
-  box(0.5, 0.36, 0.36, mBody, 0, 0, 0, head);
-  box(0.28, 0.2, 0.24, mBody, 0.34, -0.07, 0, head);
-  box(0.07, 0.07, 0.25, mDark, 0.48, -0.03, 0, head);
-  [-1, 1].forEach(function (s) {
-    box(0.09, 0.15, 0.1, mBody, -0.14, 0.24, 0.12 * s, head);
-    box(0.08, 0.07, 0.02, mDark, 0.12, 0.05, 0.185 * s, head);
-    var tear = box(0.04, 0.24, 0.02, mDark, 0.2, -0.08, 0.185 * s, head); tear.rotation.z = 0.5;
-  });
-  var spots = [[-0.9,1.3],[-0.6,1.05],[-0.45,1.32],[-0.2,1.12],[0.0,1.3],[0.22,1.05],[0.4,1.3],[0.62,1.0],[0.8,1.36],[-0.75,1.02],[0.95,1.12],[-0.1,0.98]];
-  spots.forEach(function (p, i) {
-    [-1, 1].forEach(function (s) {
-      var zz = (p[0] > 0.35) ? 0.255 : (p[0] < -0.45 ? 0.235 : 0.215);
-      box(0.1 + (i % 3) * 0.02, 0.09, 0.02, mDark, p[0], p[1], zz * s, torso);
-    });
-  });
-  var tail = new THREE.Group(); tail.position.set(-1.05, 1.28, 0); torso.add(tail);
-  box(0.8, 0.1, 0.1, mBody, -0.4, 0, 0, tail);
-  var tail2 = new THREE.Group(); tail2.position.set(-0.8, 0, 0); tail.add(tail2);
-  box(0.5, 0.09, 0.09, mBody, -0.25, 0, 0, tail2);
-  box(0.22, 0.1, 0.1, mDark, -0.6, 0, 0, tail2);
-  function leg(x, z, front) {
-    var hip = new THREE.Group(); hip.position.set(x, 0.98, z); cheetah.add(hip);
-    box(0.17, 0.56, 0.16, mBody, 0, -0.26, 0, hip);
-    var knee = new THREE.Group(); knee.position.set(0, -0.52, 0); hip.add(knee);
-    box(0.12, 0.52, 0.12, mBody, 0, -0.24, 0, knee);
-    box(0.2, 0.08, 0.14, mDark, 0.04, -0.5, 0, knee);
-    return { hip: hip, knee: knee, front: front };
-  }
-  var legs = [leg(0.82, 0.19, true), leg(0.82, -0.19, true), leg(-0.82, 0.19, false), leg(-0.82, -0.19, false)];
-
-  function pose(p) {
-    var bounce = Math.abs(Math.sin(p)) * 0.14;
-    legs.forEach(function (l, i) {
-      var ph = p + (l.front ? 0 : Math.PI * 0.9) + (i % 2 ? 0.4 : 0);
-      l.hip.rotation.z = Math.sin(ph) * (l.front ? 0.95 : 0.85) + (l.front ? 0.1 : -0.1);
-      var bend = Math.max(0, Math.cos(ph + 0.6)) * 1.25;
-      l.knee.rotation.z = l.front ? -bend : bend;
-      l.hip.position.y = 0.98 + bounce;
-    });
-    torso.position.y = bounce;
-    torso.rotation.z = Math.sin(p * 2 + 0.6) * 0.05;
-    head.rotation.z = -torso.rotation.z * 1.4;
-    tail.rotation.z = 0.15 + Math.sin(p * 2) * 0.16;
-    tail2.rotation.z = 0.25 + Math.sin(p * 2 - 0.9) * 0.22;
-  }
-
-  // ---------- linhas de gráfico nascendo atrás do guepardo ----------
-  var MAXP = 170, STEP = 0.42, ORIGIN = -1.9, END = -64;
-  function next(s) {
-    s.y += (Math.random() - 0.47) * s.vol + (s.base - s.y) * 0.04;
-    s.y = Math.min(3.4, Math.max(0.35, s.y));
-    return s.y;
-  }
-  function makeSeries(z, color, base, vol, lineOp, fillOp, dot) {
-    var pos = new Float32Array(MAXP * 3);
-    var lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    var line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: lineOp }));
-    var fpos = new Float32Array(MAXP * 6), idx = [];
-    for (var i = 0; i < MAXP - 1; i++) { var a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-    var fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fpos, 3)); fg.setIndex(idx);
-    var fill = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: fillOp, side: THREE.DoubleSide, depthWrite: false }));
-    line.frustumCulled = false; fill.frustumCulled = false;
-    var g = new THREE.Group(); g.add(fill); g.add(line); scene.add(g);
-    var s = { g: g, z: z, base: base, vol: vol, y: base, pts: [], line: line, fill: fill, pos: pos, fpos: fpos, dot: null };
-    s.pts.push({ x: ORIGIN, y: next(s) });   // a linha nasce junto com a corrida
-    s.target = next(s);
-    if (dot) {
-      s.dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0xF4F6F8 }));
-      g.add(s.dot);
-    }
-    return s;
-  }
-  function put(s, i, x, y) {
-    s.pos[i * 3] = x; s.pos[i * 3 + 1] = y; s.pos[i * 3 + 2] = s.z;
-    s.fpos[i * 6] = x; s.fpos[i * 6 + 1] = y; s.fpos[i * 6 + 2] = s.z;
-    s.fpos[i * 6 + 3] = x; s.fpos[i * 6 + 4] = 0; s.fpos[i * 6 + 5] = s.z;
-  }
-  function writeSeries(s) {
-    var f = Math.min(1, Math.max(0, (ORIGIN - s.pts[0].x) / STEP));
-    var hy = s.pts[0].y + (s.target - s.pts[0].y) * f;
-    put(s, 0, ORIGIN, hy);                       // ponta viva da linha
-    var n = Math.min(s.pts.length, MAXP - 1);
-    for (var i = 0; i < n; i++) put(s, i + 1, s.pts[i].x, s.pts[i].y);
-    n += 1;
-    s.line.geometry.setDrawRange(0, n); s.line.geometry.attributes.position.needsUpdate = true;
-    s.fill.geometry.setDrawRange(0, (n - 1) * 6); s.fill.geometry.attributes.position.needsUpdate = true;
-    if (s.dot) s.dot.position.set(ORIGIN, hy, s.z);
-  }
-  function advance(s, dx) {
-    for (var i = 0; i < s.pts.length; i++) s.pts[i].x -= dx;
-    while (s.pts[0].x <= ORIGIN - STEP) { s.pts.unshift({ x: s.pts[0].x + STEP, y: s.target }); s.target = next(s); }
-    while (s.pts.length > 2 && s.pts[s.pts.length - 1].x < END) s.pts.pop();
-    writeSeries(s);
-  }
-  var series = [
-    makeSeries(0, 0x3D7BFF, 1.2, 0.3, 1, 0.14, true),
-    makeSeries(-2.2, 0x9DBBFF, 1.9, 0.24, 0.75, 0.06, false),
-    makeSeries(-4.6, 0xF4F6F8, 2.6, 0.26, 0.45, 0.03, false)
-  ];
-  series.forEach(writeSeries);
-
-  // ---------- câmera e tamanho ----------
-  var look = new THREE.Vector3(), base = [0, 0, 0], mx = 0, my = 0;
-  function resize() {
-    var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    var narrow = camera.aspect < 0.9;
-    camera.fov = narrow ? 62 : 42;
-    camera.updateProjectionMatrix();
-    series.forEach(function (s) { s.g.position.x = cheetah.position.x; });
-    base = narrow ? [0, 2.6, 13] : [6.4, 2.6, 8.2];
-    look.set(narrow ? 0 : 0.4, narrow ? 3.3 : 2.0, 0);
-  }
-  window.addEventListener('resize', resize); resize();
-  window.addEventListener('pointermove', function (e) {
-    mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5);
-  });
-
-  // corrida única: o guepardo cruza a tela e some; ficam só as linhas
-  var RUN = 30, DRIFT = 1.1, X0 = -22, X1 = 24, WAIT = 0.5;
-  var last = performance.now(), phase = 0, visible = true, running = true, wait = WAIT;
-  cheetah.position.x = X0;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(canvas);
-  }
-  camera.position.set(base[0], base[1], base[2]);
-  function step(dt) {
-    var dx;
-    if (wait > 0) { wait -= dt; dx = 0; }
-    else if (running) {
-      phase += dt * 26; pose(phase);
-      dx = RUN * dt; cheetah.position.x += dx;
-      if (cheetah.position.x >= X1) { running = false; cheetah.visible = false; }
-    } else dx = DRIFT * dt;
-    series.forEach(function (s) { s.g.position.x = cheetah.position.x; advance(s, dx); });
-  }
-  function frame(now) {
-    var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
-    if (visible) {
-      step(dt);
-      camera.position.x += (base[0] + mx * 1.2 - camera.position.x) * 0.05;
-      camera.position.y += (base[1] - my * 0.8 - camera.position.y) * 0.05;
-      camera.position.z = base[2];
-      camera.lookAt(look);
-      renderer.render(scene, camera);
-    }
-    requestAnimationFrame(frame);
-  }
-  if (reduce) {
-    wait = 0; while (running) step(0.03);
-    var still = function () { camera.position.set(base[0], base[1], base[2]); camera.lookAt(look); renderer.render(scene, camera); };
-    still(); window.addEventListener('resize', still);
-  } else {
-    requestAnimationFrame(frame);
-  }
+  var g = document.getElementById('linha-fundo'), gq = document.getElementById('gq'); if (!g) return;
+  var bases = ['', 'https://legacyresearch.github.io/'];
+  function pega(i) { return fetch(bases[i] + 'dados/ibov/velas_diarias.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { if (i + 1 < bases.length) return pega(i + 1); throw 0; }); }
+  pega(0).then(function (d) {
+    var c = d.velas.slice(-250).map(function (v) { return v.c; }), n = c.length, mn = Math.min.apply(null, c), mx = Math.max.apply(null, c);
+    var lw = g.parentNode.clientWidth || innerWidth, W = 1000, H = 300, FIM = W * Math.max(.7, (lw - (innerWidth < 640 ? 70 : 110)) / lw);
+    var X = function (i) { return i / (n - 1) * FIM; }, Y = function (v) { return H * .9 - (v - mn) / (mx - mn || 1) * H * .68; };
+    var p = c.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join('');
+    g.innerHTML = '<defs><linearGradient id="lf-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".16"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="lf-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D7BFF" stop-opacity="0"/><stop offset=".35" stop-color="#3D7BFF" stop-opacity=".5"/><stop offset=".9" stop-color="#3D7BFF" stop-opacity="1"/></linearGradient></defs>' +
+      '<path d="' + p + 'L' + FIM + ',' + H + 'L0,' + H + 'Z" fill="url(#lf-a)"/><path d="' + p + '" fill="none" stroke="url(#lf-l)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' +
+      '<circle cx="' + FIM + '" cy="' + Y(c[n - 1]) + '" r="0" fill="#3D7BFF"/>';
+    var u = d.velas[d.velas.length - 1];
+    document.getElementById('lf-rot').textContent = 'Ibovespa · 12 meses · ' + Math.round(u.c).toLocaleString('pt-BR') + ' em ' + u.t.slice(8, 10) + '/' + u.t.slice(5, 7);
+    function senta() { gq.classList.add('sentou'); }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { gq.classList.add('chegou'); senta(); return; }
+    g.style.clipPath = 'inset(0 100% 0 0)';
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      g.style.transition = 'clip-path 2.2s cubic-bezier(.3,.7,.2,1)'; g.style.clipPath = 'inset(0 0 0 0)';
+      setTimeout(function () { gq.classList.add('chegou'); setTimeout(senta, 2000); }, 2000);
+    }); });
+  }).catch(function () {});
 })();
 </script>
 <script src="agora.js"></script>
