@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-14",
- "gerado": "2026-12-16T22:45-03:00",
+ "gerado": "2026-12-17T13:01-03:00",
  "eventos": [
   {
    "dia": "2026-12-13",
@@ -1519,21 +1519,6 @@
    "dia": "2026-12-17",
    "hora": "10:30",
    "pais": "CAN",
-   "nome": "NHPI m/m",
-   "detalhe": "NHPI m/m",
-   "chave": "outro",
-   "imp": 1,
-   "atual": null,
-   "proj": "-0,1%",
-   "ant": "-0,2%",
-   "fonte": "Forex Factory",
-   "id": 102,
-   "sigla": "NHPI"
-  },
-  {
-   "dia": "2026-12-17",
-   "hora": "10:30",
-   "pais": "CAN",
    "nome": "RMPI m/m",
    "detalhe": "RMPI m/m",
    "chave": "outro",
@@ -1542,7 +1527,7 @@
    "proj": "-2,3%",
    "ant": "-1,0%",
    "fonte": "Forex Factory",
-   "id": 103,
+   "id": 102,
    "sigla": "RMPI"
   },
   {
@@ -1557,7 +1542,7 @@
    "proj": "1,31M",
    "ant": "1,30M",
    "fonte": "Forex Factory",
-   "id": 104,
+   "id": 103,
    "sigla": "Licenças"
   },
   {
@@ -1572,7 +1557,7 @@
    "proj": "1,26M",
    "ant": "1,31M",
    "fonte": "Forex Factory",
-   "id": 105,
+   "id": 104,
    "sigla": "Casas"
   },
   {
@@ -1587,7 +1572,7 @@
    "proj": "-0,4%",
    "ant": "1,1%",
    "fonte": "Forex Factory",
-   "id": 106,
+   "id": 105,
    "sigla": "Import"
   },
   {
@@ -1602,7 +1587,7 @@
    "proj": "195K",
    "ant": "193K",
    "fonte": "Forex Factory",
-   "id": 107,
+   "id": 106,
    "sigla": "Pedidos"
   },
   {
@@ -1617,7 +1602,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 108,
+   "id": 107,
    "sigla": "ECB"
   },
   {
@@ -1632,7 +1617,7 @@
    "proj": "0,2%",
    "ant": "-4,7%",
    "fonte": "Forex Factory",
-   "id": 109,
+   "id": 108,
    "sigla": "Pending"
   },
   {
@@ -1647,7 +1632,7 @@
    "proj": "-43B",
    "ant": "-23B",
    "fonte": "Forex Factory",
-   "id": 110,
+   "id": 109,
    "sigla": "Natural"
   },
   {
@@ -1662,7 +1647,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 111,
+   "id": 110,
    "sigla": "MPC"
   },
   {
@@ -1677,7 +1662,7 @@
    "proj": null,
    "ant": "-0,4%",
    "fonte": "Forex Factory",
-   "id": 112,
+   "id": 111,
    "sigla": "FPI"
   },
   {
@@ -1692,7 +1677,7 @@
    "proj": "-1630M",
    "ant": "-2772M",
    "fonte": "Forex Factory",
-   "id": 113,
+   "id": 112,
    "sigla": "Balança"
   },
   {
@@ -1707,7 +1692,7 @@
    "proj": "2,6%",
    "ant": "2,2%",
    "fonte": "Forex Factory",
-   "id": 114,
+   "id": 113,
    "sigla": "National"
   },
   {
@@ -1722,7 +1707,7 @@
    "proj": null,
    "ant": "57,0",
    "fonte": "Forex Factory",
-   "id": 115,
+   "id": 114,
    "sigla": "ANZ"
   },
   {
@@ -1737,7 +1722,7 @@
    "proj": "-21",
    "ant": "-22",
    "fonte": "Forex Factory",
-   "id": 116,
+   "id": 115,
    "sigla": "GfK"
   },
   {
@@ -1752,7 +1737,7 @@
    "proj": "<1,50%",
    "ant": "<1,25%",
    "fonte": "Forex Factory",
-   "id": 117,
+   "id": 116,
    "sigla": "Decisão"
   },
   {
@@ -1767,7 +1752,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 118,
+   "id": 117,
    "sigla": "Monetary"
   },
   {
@@ -1782,7 +1767,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 119,
+   "id": 118,
    "sigla": "BOJ"
   },
   {
@@ -1797,7 +1782,7 @@
    "proj": "-0,3%",
    "ant": "0,7%",
    "fonte": "Forex Factory",
-   "id": 120,
+   "id": 119,
    "sigla": "Vendas"
   },
   {
@@ -1812,7 +1797,7 @@
    "proj": "-29,7",
    "ant": "-30,2",
    "fonte": "Forex Factory",
-   "id": 121,
+   "id": 120,
    "sigla": "German"
   },
   {
@@ -1827,7 +1812,7 @@
    "proj": "-0,1%",
    "ant": "1,4%",
    "fonte": "Forex Factory",
-   "id": 122,
+   "id": 121,
    "sigla": "Inflação"
   },
   {
@@ -1842,7 +1827,7 @@
    "proj": "10,2B",
    "ant": "12,5B",
    "fonte": "Forex Factory",
-   "id": 123,
+   "id": 122,
    "sigla": "Current"
   },
   {
@@ -1857,7 +1842,7 @@
    "proj": "-13",
    "ant": "-12",
    "fonte": "Forex Factory",
-   "id": 124,
+   "id": 123,
    "sigla": "CBI"
   },
   {
@@ -1872,7 +1857,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 125,
+   "id": 124,
    "sigla": "EU"
   },
   {
@@ -1887,7 +1872,7 @@
    "proj": "-1,1%",
    "ant": "1,0%",
    "fonte": "Forex Factory",
-   "id": 126,
+   "id": 125,
    "sigla": "Core"
   },
   {
@@ -1902,7 +1887,7 @@
    "proj": "-1,4%",
    "ant": "0,8%",
    "fonte": "Forex Factory",
-   "id": 127,
+   "id": 126,
    "sigla": "Vendas"
   },
   {
@@ -1917,7 +1902,7 @@
    "proj": "-328B",
    "ant": "-246B",
    "fonte": "Forex Factory",
-   "id": 128,
+   "id": 127,
    "sigla": "Current"
   },
   {
@@ -1932,7 +1917,7 @@
    "proj": "-14,1",
    "ant": "-14,7",
    "fonte": "Forex Factory",
-   "id": 129,
+   "id": 128,
    "sigla": "Belgian"
   },
   {
@@ -1947,7 +1932,7 @@
    "proj": "55,8",
    "ant": "55,7",
    "fonte": "Forex Factory",
-   "id": 130,
+   "id": 129,
    "sigla": "Revised"
   },
   {
@@ -1962,7 +1947,7 @@
    "proj": null,
    "ant": "3,5%",
    "fonte": "Forex Factory",
-   "id": 131,
+   "id": 130,
    "sigla": "Revised"
   },
   {
@@ -1977,7 +1962,7 @@
    "proj": "-0,1%",
    "ant": "-0,3%",
    "fonte": "Forex Factory",
-   "id": 132,
+   "id": 131,
    "sigla": "CB"
   }
  ],
