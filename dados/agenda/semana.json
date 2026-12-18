@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-14",
- "gerado": "2026-12-17T18:58-03:00",
+ "gerado": "2026-12-18T12:56-03:00",
  "eventos": [
   {
    "dia": "2026-12-13",
@@ -1726,8 +1726,8 @@
    "sigla": "GfK"
   },
   {
-   "dia": "2026-12-18",
-   "hora": "00:30",
+   "dia": "2026-12-17",
+   "hora": "23:53",
    "pais": "JAP",
    "nome": "Decisão de juros do Banco do Japão",
    "detalhe": "BOJ Policy Rate",
@@ -1741,8 +1741,8 @@
    "sigla": "Decisão"
   },
   {
-   "dia": "2026-12-18",
-   "hora": "00:30",
+   "dia": "2026-12-17",
+   "hora": "23:53",
    "pais": "JAP",
    "nome": "Monetary Policy Statement",
    "detalhe": "Monetary Policy Statement",
