@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-16",
-  "proxima": "2026-12-19",
-  "nota": "Notícias desde 12/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-19",
+  "proxima": "2026-12-22",
+  "nota": "Notícias desde 16/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-15",
-      "fonte": "Reuters, via Yahoo Finance",
-      "url": "https://finance.yahoo.com/news/nvidia-provided-oracles-15-7-213604721.html",
-      "titulo": "Nvidia teria bancado financiamento de US$ 15,7 bi da Oracle",
-      "porque": "A Oracle pegou US$ 15,7 bi para comprar equipamento, e segundo a Semafor quem emprestou foi a própria Nvidia (a Reuters não confirmou). <b>É o ouroboros no detalhe:</b> a vendedora dos chips financia a compradora."
+      "data": "2026-12-16",
+      "fonte": "Forbes, via Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ai-1-5-trillion-debt-002324657.html",
+      "titulo": "BIS mostra que a obra da IA já roda a US$ 1,5 tri de dívida",
+      "porque": "O banco dos bancos centrais contou 81 empresas ligadas à IA e achou cerca de US$ 1,5 tri em dívida até meados de 2026, espalhada por bancos, seguradoras e fundos. <b>O círculo agora é pago com dinheiro emprestado</b>, e é isso que deixa a bolha frágil."
     },
     {
-      "data": "2026-12-15",
-      "fonte": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
-      "titulo": "Nvidia fecha abaixo de US$ 120 e Nasdaq afunda",
-      "porque": "A Nvidia fechou no menor nível desde maio de 2025, cerca de 50% abaixo do pico de outubro, e o Dow apagou o ganho do ano. <b>A bolha está murchando</b>, que é o cenário que a tese espera."
+      "data": "2026-12-18",
+      "fonte": "Reuters, via WHTC",
+      "url": "https://whtc.com/2026/12/18/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis/",
+      "titulo": "Micron cai 6% e esfria a festa dos chips",
+      "porque": "A Micron apontou controle de exportação, China fraca e regras mais duras para data centers, e a ação caiu mais de 6% mesmo com resultado forte. <b>Balanço bom já não basta</b> para o mercado pagar qualquer preço pela IA."
     },
     {
-      "data": "2026-12-12",
-      "fonte": "Fortune",
-      "url": "https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/",
-      "titulo": "Dinheiro barato para a IA está secando com juros mais altos",
-      "porque": "As big techs praticamente pararam de emitir títulos no último mês e o mercado já precifica 29% de chance de calote da Oracle em cinco anos. <b>Sem crédito fácil, o círculo gira mais devagar.</b>"
+      "data": "2026-12-18",
+      "fonte": "G1, via Dourados News",
+      "url": "https://www.douradosnews.com.br/noticias/economia/2026/12/18/dolar-fecha-em-queda-de-olho-na-agenda-fiscal-ibovespa-fica-estavel.html",
+      "titulo": "Dólar cai a R$ 5,66 e fecha a semana em baixa",
+      "porque": "O dólar recuou 1,59% na semana e fechou em R$ 5,6588. <b>Voltou para baixo do alvo de R$ 5,7084</b>, que é metade da aposta."
     }
   ],
   "contra": [
     {
-      "data": "2026-12-15",
-      "fonte": "BM&C News",
-      "url": "https://bmcnews.com.br/economia/investidores-estrangeiros-sacam-r-bi-b3-10a-sessao-seguida/",
-      "titulo": "Estrangeiros tiram dinheiro da B3 pela 10ª sessão seguida",
-      "porque": "Saíram R$ 2,3 bi só na sexta e R$ 12,7 bi no mês. <b>O gringo que foge da IA não está vindo para cá</b>, pelo menos por enquanto."
+      "data": "2026-12-18",
+      "fonte": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html",
+      "titulo": "Nasdaq sobe 1,9% e emenda o terceiro dia de alta",
+      "porque": "Wall Street engatou três pregões seguidos de alta e a Anthropic passou de US$ 2 tri em valor de mercado. <b>A bolha deu um respiro forte</b>, e a Nasdaq já está acima do marco zero."
     },
     {
-      "data": "2026-12-15",
-      "fonte": "TV Sim Brasil",
-      "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/15/ibovespa-cai-4-dia-seguido-fecha-menor-nivel-desde-janeiro",
-      "titulo": "Ibovespa cai pelo 4º dia e vai ao menor nível desde janeiro",
-      "porque": "A bolsa caiu 0,66% com volume fraco, enquanto a Oracle disparou quase 10% com US$ 42 bi em contratos novos com Google e Meta. <b>Até aqui a Nasdaq cai, mas a bolsa daqui cai junto.</b>"
+      "data": "2026-12-18",
+      "fonte": "G1, via Dourados News",
+      "url": "https://www.douradosnews.com.br/noticias/economia/2026/12/18/dolar-fecha-em-queda-de-olho-na-agenda-fiscal-ibovespa-fica-estavel.html",
+      "titulo": "Ibovespa fica parado e acumula queda de 7,5% no mês",
+      "porque": "Enquanto a Nasdaq subia, o Ibovespa terminou a sexta estável e a semana no zero a zero, com tombo de 7,47% em dezembro. <b>A fuga pela bolsa brasileira ainda não começou</b>."
     },
     {
-      "data": "2026-12-14",
-      "fonte": "Misto Brasil",
-      "url": "https://mistobrasil.com/2026/12/14/dolar-sobe-a-r-577-e-bolsa-recua-sob-temor-fiscal-e-exterior/",
-      "titulo": "Dólar sobe a R$ 5,77 com dúvida sobre a PEC fiscal",
-      "porque": "Analistas estimam que a PEC promulgada perdeu uns R$ 30 bi do ganho esperado na tramitação. <b>É o pedágio fiscal:</b> o dólar segue acima do alvo de R$ 5,7084."
+      "data": "2026-12-18",
+      "fonte": "O Repórter",
+      "url": "https://oreporter.com/economia/dolar-cai-ibovespa-sobe-fechamento-18-dezembro-2026",
+      "titulo": "Tesouro vê dívida bruta em R$ 11,5 tri até o fim de 2027",
+      "porque": "A LDO de 2027 saiu com meta de superávit de R$ 73,2 bi, mas a dívida segue subindo. <b>É o pedágio fiscal</b> que pode voltar a pesar no dólar e na bolsa."
     }
   ]
 }
