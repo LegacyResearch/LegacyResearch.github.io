@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-21",
- "gerado": "2026-12-21T23:38-03:00",
+ "gerado": "2026-12-22T14:13-03:00",
  "eventos": [
   {
    "dia": "2026-12-20",
@@ -213,21 +213,6 @@
   },
   {
    "dia": "2026-12-22",
-   "hora": "04:02",
-   "pais": "CHN",
-   "nome": "Foreign Direct Investment ytd/y",
-   "detalhe": "Foreign Direct Investment ytd/y",
-   "chave": "outro",
-   "imp": 1,
-   "atual": null,
-   "proj": null,
-   "ant": "-2,4%",
-   "fonte": "Forex Factory",
-   "id": 15,
-   "sigla": "Foreign"
-  },
-  {
-   "dia": "2026-12-22",
    "hora": "10:15",
    "pais": "EUA",
    "nome": "ADP Weekly Employment Change",
@@ -238,7 +223,7 @@
    "proj": null,
    "ant": "1,3K",
    "fonte": "Forex Factory",
-   "id": 16,
+   "id": 15,
    "sigla": "ADP"
   },
   {
@@ -253,7 +238,7 @@
    "proj": "-0,1%",
    "ant": "-0,2%",
    "fonte": "Forex Factory",
-   "id": 17,
+   "id": 16,
    "sigla": "NHPI"
   },
   {
@@ -268,7 +253,7 @@
    "proj": null,
    "ant": "-0,3%",
    "fonte": "Forex Factory",
-   "id": 18,
+   "id": 17,
    "sigla": "CB"
   },
   {
@@ -283,7 +268,7 @@
    "proj": "101,6",
    "ant": "103,3",
    "fonte": "Forex Factory",
-   "id": 19,
+   "id": 18,
    "sigla": "CB"
   },
   {
@@ -298,7 +283,7 @@
    "proj": "4",
    "ant": "3",
    "fonte": "Forex Factory",
-   "id": 20,
+   "id": 19,
    "sigla": "Richmond"
   },
   {
@@ -313,7 +298,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 21,
+   "id": 20,
    "sigla": "API"
   },
   {
@@ -328,8 +313,23 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 22,
+   "id": 21,
    "sigla": "Monetary"
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "04:02",
+   "pais": "CHN",
+   "nome": "Foreign Direct Investment ytd/y",
+   "detalhe": "Foreign Direct Investment ytd/y",
+   "chave": "outro",
+   "imp": 1,
+   "atual": null,
+   "proj": null,
+   "ant": "-2,4%",
+   "fonte": "Forex Factory",
+   "id": 22,
+   "sigla": "Foreign"
   },
   {
    "dia": "2026-12-23",
@@ -348,6 +348,48 @@
   },
   {
    "dia": "2026-12-23",
+   "hora": "09:00",
+   "pais": "BR",
+   "nome": "IPCA",
+   "detalhe": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "chave": "ipca",
+   "imp": 3,
+   "fonte": "IBGE",
+   "proj": "0,47%",
+   "faixa": {
+    "min": "-0,53%",
+    "max": "0,94%",
+    "resp": 107,
+    "fonte": "Focus (Banco Central)"
+   },
+   "id": 24,
+   "sigla": "IPCA",
+   "atual": null,
+   "ant": null
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "09:00",
+   "pais": "BR",
+   "nome": "IPCA",
+   "detalhe": "Índice Nacional de Preços ao Consumidor Amplo Especial",
+   "chave": "ipca",
+   "imp": 3,
+   "fonte": "IBGE",
+   "proj": "0,47%",
+   "faixa": {
+    "min": "-0,53%",
+    "max": "0,94%",
+    "resp": 107,
+    "fonte": "Focus (Banco Central)"
+   },
+   "id": 25,
+   "sigla": "IPCA",
+   "atual": null,
+   "ant": null
+  },
+  {
+   "dia": "2026-12-23",
    "hora": "10:30",
    "pais": "CAN",
    "nome": "PIB (m/m)",
@@ -358,7 +400,7 @@
    "proj": "0,2%",
    "ant": "-0,3%",
    "fonte": "Forex Factory",
-   "id": 24,
+   "id": 26,
    "sigla": "PIB"
   },
   {
@@ -373,7 +415,7 @@
    "proj": "0,2%",
    "ant": "0,3%",
    "fonte": "Forex Factory",
-   "id": 25,
+   "id": 27,
    "sigla": "Inflação"
   },
   {
@@ -388,7 +430,7 @@
    "proj": "4,3%",
    "ant": "4,3%",
    "fonte": "Forex Factory",
-   "id": 26,
+   "id": 28,
    "sigla": "PIB"
   },
   {
@@ -403,7 +445,7 @@
    "proj": "1,9%",
    "ant": "1,9%",
    "fonte": "Forex Factory",
-   "id": 27,
+   "id": 29,
    "sigla": "PIB"
   },
   {
@@ -418,7 +460,7 @@
    "proj": "0,4%",
    "ant": "0,5%",
    "fonte": "Forex Factory",
-   "id": 28,
+   "id": 30,
    "sigla": "Core"
   },
   {
@@ -433,7 +475,7 @@
    "proj": "-0,5%",
    "ant": "0,2%",
    "fonte": "Forex Factory",
-   "id": 29,
+   "id": 31,
    "sigla": "Durable"
   },
   {
@@ -448,7 +490,7 @@
    "proj": "0,3%",
    "ant": "0,7%",
    "fonte": "Forex Factory",
-   "id": 30,
+   "id": 32,
    "sigla": "Personal"
   },
   {
@@ -463,7 +505,7 @@
    "proj": "0,3%",
    "ant": "0,3%",
    "fonte": "Forex Factory",
-   "id": 31,
+   "id": 33,
    "sigla": "Personal"
   },
   {
@@ -478,7 +520,7 @@
    "proj": "655K",
    "ant": "701K",
    "fonte": "Forex Factory",
-   "id": 32,
+   "id": 34,
    "sigla": "New"
   },
   {
@@ -493,7 +535,7 @@
    "proj": null,
    "ant": "-2,1M",
    "fonte": "Forex Factory",
-   "id": 33,
+   "id": 35,
    "sigla": "Estoques"
   },
   {
@@ -508,7 +550,7 @@
    "proj": null,
    "ant": "-55B",
    "fonte": "Forex Factory",
-   "id": 34,
+   "id": 36,
    "sigla": "Natural"
   },
   {
@@ -523,7 +565,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 35,
+   "id": 37,
    "sigla": "BOC"
   },
   {
@@ -538,7 +580,7 @@
    "proj": "4,0%",
    "ant": "4,2%",
    "fonte": "Forex Factory",
-   "id": 36,
+   "id": 38,
    "sigla": "SInflação"
   },
   {
@@ -553,7 +595,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 37,
+   "id": 39,
    "sigla": "BOJ"
   },
   {
@@ -568,7 +610,7 @@
    "proj": "190K",
    "ant": "181K",
    "fonte": "Forex Factory",
-   "id": 38,
+   "id": 40,
    "sigla": "Pedidos"
   },
   {
@@ -583,7 +625,7 @@
    "proj": "3,2%",
    "ant": "2,9%",
    "fonte": "Forex Factory",
-   "id": 39,
+   "id": 41,
    "sigla": "Tokyo"
   },
   {
@@ -598,7 +640,7 @@
    "proj": "2,4%",
    "ant": "2,4%",
    "fonte": "Forex Factory",
-   "id": 40,
+   "id": 42,
    "sigla": "Taxa"
   },
   {
@@ -613,11 +655,9 @@
    "proj": "0,5%",
    "ant": "-10,0%",
    "fonte": "Forex Factory",
-   "id": 41,
+   "id": 43,
    "sigla": "Casas"
   }
  ],
- "avisos": [
-  "IBGE fora do ar: HTTP Error 403: Forbidden"
- ]
+ "avisos": []
 }
