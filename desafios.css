@@ -1,0 +1,21 @@
+.ds-at{font-size:12.5px;color:var(--mut2);text-align:right;line-height:1.5}
+.ds-fil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ds-fil button{min-height:36px;border-radius:999px;font-weight:500;font-size:13.5px;color:var(--mut);background:var(--card);padding:0 13px;display:inline-flex;align-items:center;gap:7px}
+.ds-fil button[aria-pressed=true]{color:#BFD2FF;background:#14213F;border-color:#2B4A8F}
+.ds-fil i{width:1px;height:22px;background:var(--line);margin:0 2px}
+.ds-fl{width:20px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.ds-sec{font-family:Inter;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mut);margin:22px 0 10px}
+.ds-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
+.ds-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ds-top{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.ds-top em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--card2);white-space:nowrap}
+.ds-top em.ab{background:#0F2419;color:#7FE0A8}.ds-top em.lg{background:#2A1F0B;color:#F3D29A}
+.ds-c h3{font-size:17.5px;line-height:1.28}.ds-c .org{font-size:13px;color:var(--mut);margin-top:-6px}
+.ds-tg{display:flex;flex-wrap:wrap;gap:6px}.ds-tg span{font-size:12px;padding:2px 9px;border-radius:999px;background:#14213F;color:#9DBBFF;font-weight:500}
+.ds-dt{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card2);border-radius:10px;padding:10px 12px;font-size:14px}
+.ds-dt small{display:block;font-size:12px;color:var(--mut)}.ds-dt b{font-weight:600}.ds-dt span{display:block;font-size:12.5px;color:var(--warn)}
+.ds-c>button{min-height:40px;background:none;border-color:#2B4A8F;color:#9DBBFF}.ds-c>button:hover{background:#14213F}
+.ds-det{font-size:13.5px;color:#C9D0D8}.ds-det p{margin:0 0 10px}
+.ds-det dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}.ds-det dt{color:var(--mut)}.ds-det dd{margin:0}
+.ds-det a{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;color:#9DBBFF;font-weight:600}
+@media (max-width:600px){.ds-at{text-align:left}}

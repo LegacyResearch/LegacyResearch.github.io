@@ -1,0 +1,188 @@
+{
+ "atualizado": "2026-12-22",
+ "proxima_pesquisa": "2027-01-06",
+ "desafios": [
+  {
+   "id": "stevens-hftc",
+   "titulo": "Stevens High Frequency Trading Competition",
+   "pais": "EUA",
+   "org": "Stevens Institute of Technology",
+   "temas": [
+    "Trading",
+    "Quant e IA"
+   ],
+   "resumo": "A equipe programa um robô de alta frequência e coloca para operar numa bolsa simulada. Antes de entrar, faz uma prova técnica. Todos precisam saber Python e GitHub.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": "2027-02-15",
+   "proxima": null,
+   "evento": "Prova técnica de 17 a 24/02; competição de março a maio, online",
+   "quem": "Graduação ou pós de qualquer país, equipes de 1 a 4",
+   "premio": "US$ 4.800 no total. A inscrição é grátis; a equipe selecionada paga US$ 250",
+   "link": "https://fsc.stevens.edu/hftc/"
+  },
+  {
+   "id": "constellation",
+   "titulo": "Constellation Challenge",
+   "pais": "Brasil",
+   "org": "Constellation Asset Management",
+   "temas": [
+    "Equity research"
+   ],
+   "resumo": "A dupla ou equipe avalia uma empresa listada em bolsa e defende a tese para gestores. A final de 2026 foi em Boston, em 11/04, e uma dupla do Insper ganhou.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "Edição 2027 ainda sem data confirmada. Em 2020, as inscrições foram de janeiro ao começo de março",
+   "evento": "Final costuma ser em abril",
+   "quem": "Universitários; conferir o regulamento da edição",
+   "premio": "Em edições passadas, viagem aos EUA para os finalistas",
+   "link": "http://www.constchallenge.com/"
+  },
+  {
+   "id": "itau-quant-ai",
+   "titulo": "Desafio Quant AI",
+   "pais": "Brasil",
+   "org": "Itaú Asset Management",
+   "temas": [
+    "Quant e IA"
+   ],
+   "resumo": "Criar um robô de investimento, com IA generativa como apoio na análise de dados. A edição 2026 passou de 3.600 inscritos, de 230 universidades.",
+   "divulgado": "2026-05-06",
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "A de 2026 fechou em 31/05. A de 2027 deve abrir no 1º semestre",
+   "evento": "Online",
+   "quem": "Alunos de graduação",
+   "premio": "Inscrição gratuita",
+   "link": "https://niddedigital.com/itau-asset-abre-inscricoes-gratuitas-para-desafio-universitario-no-setor-financeiro/"
+  },
+  {
+   "id": "agora-academy",
+   "titulo": "Challenge Ágora Academy",
+   "pais": "Brasil",
+   "org": "Bradesco Asset e Ágora",
+   "temas": [
+    "Carteira"
+   ],
+   "resumo": "Disputa de gestão de carteira entre universitários, com teste de seleção e no máximo 100 equipes.",
+   "divulgado": "2026-08-24",
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "A de 2026 fechou em 25/09. A de 2027 deve abrir perto de agosto",
+   "evento": "2º semestre",
+   "quem": "Graduação, equipes de 4 (MBA e pós não entram)",
+   "premio": "Inscrição gratuita",
+   "link": "https://www.letsmoney.com.br/noticias/agora-challenge-academy-2026-universitarios/"
+  },
+  {
+   "id": "opportunity",
+   "titulo": "Desafio Opportunity",
+   "pais": "Brasil",
+   "org": "Opportunity",
+   "temas": [
+    "Equity research"
+   ],
+   "resumo": "Análise de investimento em quatro etapas. A edição 2026 teve quase mil inscritos e foi vencida por alunos da liga da PUC-Rio.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "A de 2026 terminou em dezembro. A de 2027 ainda não tem data",
+   "evento": "Cerca de três meses",
+   "quem": "Universitários; conferir o regulamento da edição",
+   "premio": "Dinheiro e vaga no Summer Job da gestora",
+   "link": "https://theuniversityjournal.com/estudantes-da-puc-rio-vencem-competicao-nacional-de-investimentos-promovida-pela-maior-gestora-independente-de-renda-variavel-do-pais/"
+  },
+  {
+   "id": "fgv-datathon",
+   "titulo": "Datathon de Moedas Digitais",
+   "pais": "Brasil",
+   "org": "FGV EESP",
+   "temas": [
+    "Cripto"
+   ],
+   "resumo": "Desafio de dados sobre criptomoedas, blockchain e finanças digitais.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "Costuma abrir entre outubro e novembro",
+   "evento": "Fim do ano",
+   "quem": "Universitários, em equipes",
+   "premio": "Dinheiro, certificados e cursos da FGV",
+   "link": "https://portal.fgv.br/en/noticias/international-competition-challenges-students-create-solutions-future-digital-currencies"
+  },
+  {
+   "id": "cfa-research",
+   "titulo": "CFA Institute Research Challenge",
+   "pais": "Brasil",
+   "org": "CFA Society Brazil",
+   "temas": [
+    "Equity research"
+   ],
+   "resumo": "A equipe escreve um relatório sobre uma empresa listada e defende a recomendação para uma banca. A FGV venceu a final das Américas em 2026.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "A temporada 2026-27 já começou. A próxima abre no 2º semestre de 2027, pela faculdade",
+   "evento": "Final das Américas em abril",
+   "quem": "Equipes inscritas pela faculdade",
+   "premio": "Mentoria e final global",
+   "link": "https://www.cfainstitute.org/en/societies/challenge"
+  },
+  {
+   "id": "bloomberg-gtc",
+   "titulo": "Bloomberg Global Trading Challenge",
+   "pais": "EUA",
+   "org": "Bloomberg for Education",
+   "temas": [
+    "Carteira",
+    "Trading"
+   ],
+   "resumo": "Cinco semanas gerindo US$ 1 milhão virtual em ações. Em 2025 foram mais de 11 mil alunos de 50 países.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "Inscrições costumam abrir em setembro",
+   "evento": "Outubro e novembro, online",
+   "quem": "3 a 5 alunos e um professor. A faculdade precisa ter Terminal Bloomberg",
+   "premio": "Conferir no regulamento da edição",
+   "link": "https://www.bloomberg.com/company/press/bloombergs-global-trading-challenge-sets-participation-record/"
+  },
+  {
+   "id": "cme-challenge",
+   "titulo": "CME Group University Trading Challenge",
+   "pais": "EUA",
+   "org": "CME Group",
+   "temas": [
+    "Trading"
+   ],
+   "resumo": "Trading simulado de contratos futuros na plataforma da CQG, com equipes do mundo todo.",
+   "divulgado": "2026-09-01",
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "A de 2027 deve abrir em setembro",
+   "evento": "Outubro, online",
+   "quem": "3 a 5 alunos da mesma faculdade e do mesmo nível",
+   "premio": "Em dinheiro. Quem mora no Brasil só recebe com conta bancária nos EUA",
+   "link": "https://www.cmegroup.com/events/university-trading-challenge/2026-trading-challenge.html"
+  },
+  {
+   "id": "yale-yutc",
+   "titulo": "Yale Undergraduate Trading Competition",
+   "pais": "EUA",
+   "org": "Yale",
+   "temas": [
+    "Trading"
+   ],
+   "resumo": "Dois dias de jogos de trading em New Haven, com recrutadores do mercado. Não pede experiência.",
+   "divulgado": null,
+   "visto": "2026-12-22",
+   "inscricoes_ate": null,
+   "proxima": "A de 2027 fechou em 20/11. A próxima deve abrir perto de outubro de 2027",
+   "evento": "3 e 4 de abril de 2027, presencial",
+   "quem": "Graduação ou pós de qualquer país",
+   "premio": "Conferir no site",
+   "link": "https://yutc.org/"
+  }
+ ]
+}
