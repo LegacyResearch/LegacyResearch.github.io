@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-21",
- "gerado": "2026-12-22T14:13-03:00",
+ "gerado": "2026-12-22T16:11-03:00",
  "eventos": [
   {
    "dia": "2026-12-20",
@@ -318,6 +318,21 @@
   },
   {
    "dia": "2026-12-23",
+   "hora": "04:00",
+   "pais": "ALE",
+   "nome": "German Import Prices m/m",
+   "detalhe": "German Import Prices m/m",
+   "chave": "outro",
+   "imp": 1,
+   "atual": null,
+   "proj": "-0,4%",
+   "ant": "1,8%",
+   "fonte": "Forex Factory",
+   "id": 22,
+   "sigla": "German"
+  },
+  {
+   "dia": "2026-12-23",
    "hora": "04:02",
    "pais": "CHN",
    "nome": "Foreign Direct Investment ytd/y",
@@ -328,7 +343,7 @@
    "proj": null,
    "ant": "-2,4%",
    "fonte": "Forex Factory",
-   "id": 22,
+   "id": 23,
    "sigla": "Foreign"
   },
   {
@@ -343,7 +358,7 @@
    "proj": null,
    "ant": "2,3",
    "fonte": "Forex Factory",
-   "id": 23,
+   "id": 24,
    "sigla": "UBS"
   },
   {
@@ -362,7 +377,7 @@
     "resp": 107,
     "fonte": "Focus (Banco Central)"
    },
-   "id": 24,
+   "id": 25,
    "sigla": "IPCA",
    "atual": null,
    "ant": null
@@ -383,7 +398,7 @@
     "resp": 107,
     "fonte": "Focus (Banco Central)"
    },
-   "id": 25,
+   "id": 26,
    "sigla": "IPCA",
    "atual": null,
    "ant": null
@@ -400,7 +415,7 @@
    "proj": "0,2%",
    "ant": "-0,3%",
    "fonte": "Forex Factory",
-   "id": 26,
+   "id": 27,
    "sigla": "PIB"
   },
   {
@@ -415,7 +430,7 @@
    "proj": "0,2%",
    "ant": "0,3%",
    "fonte": "Forex Factory",
-   "id": 27,
+   "id": 28,
    "sigla": "Inflação"
   },
   {
@@ -430,7 +445,7 @@
    "proj": "4,3%",
    "ant": "4,3%",
    "fonte": "Forex Factory",
-   "id": 28,
+   "id": 29,
    "sigla": "PIB"
   },
   {
@@ -445,7 +460,7 @@
    "proj": "1,9%",
    "ant": "1,9%",
    "fonte": "Forex Factory",
-   "id": 29,
+   "id": 30,
    "sigla": "PIB"
   },
   {
@@ -460,7 +475,7 @@
    "proj": "0,4%",
    "ant": "0,5%",
    "fonte": "Forex Factory",
-   "id": 30,
+   "id": 31,
    "sigla": "Core"
   },
   {
@@ -472,10 +487,10 @@
    "chave": "outro",
    "imp": 1,
    "atual": null,
-   "proj": "-0,5%",
+   "proj": "-0,7%",
    "ant": "0,2%",
    "fonte": "Forex Factory",
-   "id": 31,
+   "id": 32,
    "sigla": "Durable"
   },
   {
@@ -490,7 +505,7 @@
    "proj": "0,3%",
    "ant": "0,7%",
    "fonte": "Forex Factory",
-   "id": 32,
+   "id": 33,
    "sigla": "Personal"
   },
   {
@@ -505,7 +520,7 @@
    "proj": "0,3%",
    "ant": "0,3%",
    "fonte": "Forex Factory",
-   "id": 33,
+   "id": 34,
    "sigla": "Personal"
   },
   {
@@ -520,7 +535,7 @@
    "proj": "655K",
    "ant": "701K",
    "fonte": "Forex Factory",
-   "id": 34,
+   "id": 35,
    "sigla": "New"
   },
   {
@@ -532,10 +547,10 @@
    "chave": "petroleo",
    "imp": 1,
    "atual": null,
-   "proj": null,
+   "proj": "-0,9M",
    "ant": "-2,1M",
    "fonte": "Forex Factory",
-   "id": 35,
+   "id": 36,
    "sigla": "Estoques"
   },
   {
@@ -547,10 +562,10 @@
    "chave": "outro",
    "imp": 1,
    "atual": null,
-   "proj": null,
+   "proj": "-100B",
    "ant": "-55B",
    "fonte": "Forex Factory",
-   "id": 36,
+   "id": 37,
    "sigla": "Natural"
   },
   {
@@ -565,7 +580,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 37,
+   "id": 38,
    "sigla": "BOC"
   },
   {
@@ -580,7 +595,7 @@
    "proj": "4,0%",
    "ant": "4,2%",
    "fonte": "Forex Factory",
-   "id": 38,
+   "id": 39,
    "sigla": "SInflação"
   },
   {
@@ -595,7 +610,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 39,
+   "id": 40,
    "sigla": "BOJ"
   },
   {
@@ -610,7 +625,7 @@
    "proj": "190K",
    "ant": "181K",
    "fonte": "Forex Factory",
-   "id": 40,
+   "id": 41,
    "sigla": "Pedidos"
   },
   {
@@ -625,7 +640,7 @@
    "proj": "3,2%",
    "ant": "2,9%",
    "fonte": "Forex Factory",
-   "id": 41,
+   "id": 42,
    "sigla": "Tokyo"
   },
   {
@@ -640,7 +655,7 @@
    "proj": "2,4%",
    "ant": "2,4%",
    "fonte": "Forex Factory",
-   "id": 42,
+   "id": 43,
    "sigla": "Taxa"
   },
   {
@@ -655,7 +670,7 @@
    "proj": "0,5%",
    "ant": "-10,0%",
    "fonte": "Forex Factory",
-   "id": 43,
+   "id": 44,
    "sigla": "Casas"
   }
  ],
