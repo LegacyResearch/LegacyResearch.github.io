@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-21",
- "gerado": "2026-12-22T21:22-03:00",
+ "gerado": "2026-12-23T13:51-03:00",
  "eventos": [
   {
    "dia": "2026-12-20",
@@ -333,21 +333,6 @@
   },
   {
    "dia": "2026-12-23",
-   "hora": "04:02",
-   "pais": "CHN",
-   "nome": "Foreign Direct Investment ytd/y",
-   "detalhe": "Foreign Direct Investment ytd/y",
-   "chave": "outro",
-   "imp": 1,
-   "atual": null,
-   "proj": null,
-   "ant": "-2,4%",
-   "fonte": "Forex Factory",
-   "id": 23,
-   "sigla": "Foreign"
-  },
-  {
-   "dia": "2026-12-23",
    "hora": "06:00",
    "pais": "SUI",
    "nome": "UBS Economic Expectations",
@@ -358,8 +343,50 @@
    "proj": null,
    "ant": "2,3",
    "fonte": "Forex Factory",
-   "id": 24,
+   "id": 23,
    "sigla": "UBS"
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "09:00",
+   "pais": "BR",
+   "nome": "IPCA",
+   "detalhe": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "chave": "ipca",
+   "imp": 3,
+   "fonte": "IBGE",
+   "proj": "0,47%",
+   "faixa": {
+    "min": "-0,53%",
+    "max": "0,94%",
+    "resp": 107,
+    "fonte": "Focus (Banco Central)"
+   },
+   "id": 24,
+   "sigla": "IPCA",
+   "atual": null,
+   "ant": null
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "09:00",
+   "pais": "BR",
+   "nome": "IPCA",
+   "detalhe": "Índice Nacional de Preços ao Consumidor Amplo Especial",
+   "chave": "ipca",
+   "imp": 3,
+   "fonte": "IBGE",
+   "proj": "0,47%",
+   "faixa": {
+    "min": "-0,53%",
+    "max": "0,94%",
+    "resp": 107,
+    "fonte": "Focus (Banco Central)"
+   },
+   "id": 25,
+   "sigla": "IPCA",
+   "atual": null,
+   "ant": null
   },
   {
    "dia": "2026-12-23",
@@ -373,7 +400,7 @@
    "proj": "0,2%",
    "ant": "-0,3%",
    "fonte": "Forex Factory",
-   "id": 25,
+   "id": 26,
    "sigla": "PIB"
   },
   {
@@ -388,7 +415,7 @@
    "proj": "0,2%",
    "ant": "0,3%",
    "fonte": "Forex Factory",
-   "id": 26,
+   "id": 27,
    "sigla": "Inflação"
   },
   {
@@ -403,7 +430,7 @@
    "proj": "4,3%",
    "ant": "4,3%",
    "fonte": "Forex Factory",
-   "id": 27,
+   "id": 28,
    "sigla": "PIB"
   },
   {
@@ -418,7 +445,7 @@
    "proj": "1,9%",
    "ant": "1,9%",
    "fonte": "Forex Factory",
-   "id": 28,
+   "id": 29,
    "sigla": "PIB"
   },
   {
@@ -433,7 +460,7 @@
    "proj": "0,4%",
    "ant": "0,5%",
    "fonte": "Forex Factory",
-   "id": 29,
+   "id": 30,
    "sigla": "Core"
   },
   {
@@ -448,7 +475,7 @@
    "proj": "-0,7%",
    "ant": "0,2%",
    "fonte": "Forex Factory",
-   "id": 30,
+   "id": 31,
    "sigla": "Durable"
   },
   {
@@ -463,7 +490,7 @@
    "proj": "0,3%",
    "ant": "0,7%",
    "fonte": "Forex Factory",
-   "id": 31,
+   "id": 32,
    "sigla": "Personal"
   },
   {
@@ -478,8 +505,23 @@
    "proj": "0,3%",
    "ant": "0,3%",
    "fonte": "Forex Factory",
-   "id": 32,
+   "id": 33,
    "sigla": "Personal"
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "10:30",
+   "pais": "EUA",
+   "nome": "Pedidos de seguro-desemprego",
+   "detalhe": "Unemployment Claims",
+   "chave": "jobless",
+   "imp": 1,
+   "atual": null,
+   "proj": "190K",
+   "ant": "181K",
+   "fonte": "Forex Factory",
+   "id": 34,
+   "sigla": "Pedidos"
   },
   {
    "dia": "2026-12-23",
@@ -493,7 +535,7 @@
    "proj": "655K",
    "ant": "701K",
    "fonte": "Forex Factory",
-   "id": 33,
+   "id": 35,
    "sigla": "New"
   },
   {
@@ -508,7 +550,7 @@
    "proj": "-0,9M",
    "ant": "-2,1M",
    "fonte": "Forex Factory",
-   "id": 34,
+   "id": 36,
    "sigla": "Estoques"
   },
   {
@@ -523,7 +565,7 @@
    "proj": "-100B",
    "ant": "-55B",
    "fonte": "Forex Factory",
-   "id": 35,
+   "id": 37,
    "sigla": "Natural"
   },
   {
@@ -538,7 +580,7 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 36,
+   "id": 38,
    "sigla": "BOC"
   },
   {
@@ -553,7 +595,7 @@
    "proj": "4,0%",
    "ant": "4,2%",
    "fonte": "Forex Factory",
-   "id": 37,
+   "id": 39,
    "sigla": "SInflação"
   },
   {
@@ -568,23 +610,23 @@
    "proj": null,
    "ant": null,
    "fonte": "Forex Factory",
-   "id": 38,
+   "id": 40,
    "sigla": "BOJ"
   },
   {
    "dia": "2026-12-24",
-   "hora": "10:30",
-   "pais": "EUA",
-   "nome": "Pedidos de seguro-desemprego",
-   "detalhe": "Unemployment Claims",
-   "chave": "jobless",
+   "hora": "04:02",
+   "pais": "CHN",
+   "nome": "Foreign Direct Investment ytd/y",
+   "detalhe": "Foreign Direct Investment ytd/y",
+   "chave": "outro",
    "imp": 1,
    "atual": null,
-   "proj": "190K",
-   "ant": "181K",
+   "proj": null,
+   "ant": "-2,4%",
    "fonte": "Forex Factory",
-   "id": 39,
-   "sigla": "Pedidos"
+   "id": 41,
+   "sigla": "Foreign"
   },
   {
    "dia": "2026-12-24",
@@ -598,7 +640,7 @@
    "proj": "3,2%",
    "ant": "2,9%",
    "fonte": "Forex Factory",
-   "id": 40,
+   "id": 42,
    "sigla": "Tokyo"
   },
   {
@@ -613,7 +655,7 @@
    "proj": "2,4%",
    "ant": "2,4%",
    "fonte": "Forex Factory",
-   "id": 41,
+   "id": 43,
    "sigla": "Taxa"
   },
   {
@@ -628,11 +670,9 @@
    "proj": "0,5%",
    "ant": "-10,0%",
    "fonte": "Forex Factory",
-   "id": 42,
+   "id": 44,
    "sigla": "Casas"
   }
  ],
- "avisos": [
-  "IBGE fora do ar: HTTP Error 403: Forbidden"
- ]
+ "avisos": []
 }
