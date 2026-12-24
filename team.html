@@ -435,7 +435,13 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 function brt(){ const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   return {dia:`${p.year}-${p.month}-${p.day}`, min:+p.hour * 60 + +p.minute}; }
 const somaDia = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
-const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; };
+// dias sem pregão na B3: fixos (com 24 e 31/12) e os que dependem da Páscoa (Carnaval, Sexta-feira Santa e Corpus Christi)
+const pascoa = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - (b >> 2) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * (c >> 2) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return `${y}-${String(Math.floor(n / 31)).padStart(2, '0')}-${String(n % 31 + 1).padStart(2, '0')}`; };
+const FIXOS = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-24', '12-25', '12-31'];
+const feriadoB3 = iso => { if (FIXOS.includes(iso.slice(5))) return true; const p = pascoa(+iso.slice(0, 4)); return [-48, -47, -2, 60].some(n => somaDia(p, n) === iso); };
+const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6 && !feriadoB3(iso); };
+// campo de data: só aceita dia de pregão; fora disso volta para o dia que estava
+function soPregao(id, msgId, carregar){ const el = $(id); let antes = el.value; el.addEventListener('focus', () => { antes = el.value; }); el.addEventListener('change', async () => { const d = el.value; if (d && util(d)) { antes = d; msg(msgId, ''); carregar(); return; } el.value = antes || ultimoPregao(); await carregar(); msg(msgId, d ? `A bolsa não abre em ${dTxt(d)}. Escolha um dia de pregão.` : 'Escolha um dia de pregão.', 'err'); }); }
 const travada = dia => { const a = brt(); return dia < a.dia || (dia === a.dia && a.min >= 600); };
 function proximoAberto(){ let d = brt().dia; while (!util(d) || travada(d)) d = somaDia(d, 1); return d; }
 function ultimoPregao(){ const a = brt(); let d = a.dia; if (a.min < 17 * 60) d = somaDia(d, -1); while (!util(d)) d = somaDia(d, -1); return d; }
@@ -572,7 +578,7 @@ function cartao(t, trav){
   else if (['livre','win'].includes(t.ativo) && !t.resultado) acoes = `<div class="acoes"><input placeholder="O que aconteceu (opcional)" id="ex-${t.id}" maxlength="400" aria-label="O que aconteceu"><button type="button" data-res="acertou" data-id="${t.id}">Acertou</button><button type="button" data-res="errou" data-id="${t.id}">Errou</button></div>`;
   return `<div class="ts ${st}">${av(quem, 30)}<div><h3>${esc(t.texto)}</h3><div class="meta">${esc(quem?.nome || 'equipe')} · ${dTxt(t.dia)} · confiança ${+t.confianca}%${t.porque ? ' · ' + esc(t.porque) : ''}</div></div>${selo}${t.explicacao ? `<p class="ex">${esc(t.explicacao)}</p>` : ''}${acoes}</div>`;
 }
-$('t-dia').addEventListener('change', carregarTeses);
+soPregao('t-dia', 'm-tese', () => carregarTeses());
 $('f-tese').addEventListener('submit', async e => { e.preventDefault();
   const a = $('t-ativo').value, c = a === 'livre' ? 'livre' : $('t-cond').value, texto = textoTese();
   if (!texto || texto.length < 3) return msg('m-tese', a === 'livre' ? 'Escreva a tese.' : 'Preencha o nível da tese.', 'err');
@@ -641,7 +647,7 @@ $('a-arq').addEventListener('change', async e => { const f = e.target.files[0]; 
   if (error) return msg('m-analise', 'Não deu para enviar: ' + error.message, 'err');
   PAGS.push({tipo:'imagem', aba:'', titulo:'', src:sb.storage.from('analises').getPublicUrl(nome).data.publicUrl, legenda:''});
   msg('m-analise', 'Imagem adicionada. Lembre de salvar.', 'ok'); desenharPags(); });
-async function salvar(publicar){ lerPags();
+async function salvar(publicar){ if (!util($('a-dia').value)) return msg('m-analise', 'A bolsa não abre nesse dia. Escolha um dia de pregão.', 'err'); lerPags();
   const vazias = PAGS.filter(p => p.tipo === 'texto' && !p.titulo && !(p.texto || []).length);
   if (publicar && vazias.length === PAGS.length) return msg('m-analise', 'Escreva pelo menos uma página antes de publicar.', 'err');
   const paginas = publicar ? PAGS.filter(p => !vazias.includes(p)) : PAGS;
@@ -651,7 +657,7 @@ async function salvar(publicar){ lerPags();
 $('a-rasc').addEventListener('click', () => salvar(false));
 $('a-pub').addEventListener('click', () => salvar(true));
 $('a-despub').addEventListener('click', () => salvar(false));
-$('a-dia').addEventListener('change', carregarAnalise);
+soPregao('a-dia', 'm-analise', () => carregarAnalise());
 
 // ---------- Andamento das teses ----------
 async function verAndamento(){
