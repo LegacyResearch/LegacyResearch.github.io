@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-22",
-  "proxima": "2026-12-25",
-  "nota": "Notícias desde 19/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-25",
+  "proxima": "2026-12-28",
+  "nota": "Notícias desde 22/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-21",
-      "fonte": "TheStreet",
-      "url": "https://www.thestreet.com/investing/coreweave-openai-loans-co-signer",
-      "titulo": "Bancos desconfiam da OpenAI e apertam crédito da CoreWeave",
-      "porque": "Segundo o FT, credores querem prazos de três anos em vez de cinco nos empréstimos ligados à OpenAI, e um deles já cobra 15% ao ano. <b>Quando o banco pede fiador, o círculo da IA começa a ranger.</b>"
+      "data": "2026-12-22",
+      "fonte": "Honolulu Star-Advertiser",
+      "url": "https://www.staradvertiser.com/2026/12/22/breaking-news/sp-downgrades-nvidia-amid-governance-concerns-export-scrutiny/",
+      "titulo": "S&P rebaixa a nota de crédito da Nvidia para AA-",
+      "porque": "A agência citou falhas de controle interno e investigações sobre exportação, e deixou perspectiva negativa. <b>A peça central do círculo da IA agora tem rachadura no balanço de governança.</b>"
     },
     {
-      "data": "2026-12-21",
-      "fonte": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/",
-      "titulo": "Anthropic tomba cerca de 9% na estreia no Nasdaq-100",
-      "porque": "A empresa que tinha acabado de passar de US$ 2 tri apanhou logo no primeiro pregão no índice. <b>Sinal de que o preço das estrelas da IA já está esticado</b> e qualquer notícia ruim pesa."
+      "data": "2026-12-22",
+      "fonte": "BBN Times",
+      "url": "https://www.bbntimes.com/technology/nasdaq-composite-drops-1-08-to-24-745-98-as-congress-passes-china-chip-bill-and-amd-nvidia-and-intel-slide",
+      "titulo": "Congresso aprova travas de chips à China e Nasdaq cai 1%",
+      "porque": "A Câmara aprovou por 331 a 0 limites na venda de chips avançados para a China, e Nvidia, AMD e Intel apanharam. <b>Menos mercado para vender chip é menos combustível para a cobra.</b>"
     },
     {
-      "data": "2026-12-21",
-      "fonte": "CNN Brasil, com Reuters",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-21-dezembro-2026/",
-      "titulo": "Ibovespa sobe 1,41% e volta aos 167 mil pontos",
-      "porque": "Com Petrobras e CSN puxando, a bolsa teve o melhor dia em semanas e o dólar ficou perto de R$ 5,65. <b>O dólar segue abaixo do alvo de R$ 5,7084</b>, e o Ibovespa em dólar encosta no marco zero."
+      "data": "2026-12-23",
+      "fonte": "Seu Dinheiro",
+      "url": "https://www.seudinheiro.com/2026/economia/trabuco-confirma-samuel-pessoa-george-santoro-e-laura-carvalho-na-equipe-economica-e-ibovespa-vira-para-alta-julw/",
+      "titulo": "Equipe de Trabuco agrada e Ibovespa vira para alta",
+      "porque": "Com Samuel Pessôa e Felipe Salto confirmados na Fazenda, os juros futuros caíram e o dólar foi a R$ 5,64. <b>Nomes com fama de fiscalistas aliviam justamente o pedágio que mais ameaça a tese.</b>"
     }
   ],
   "contra": [
     {
-      "data": "2026-12-21",
-      "fonte": "Eurasia Business News",
-      "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/",
-      "titulo": "Nasdaq emenda quarta alta seguida e passa dos 25 mil",
-      "porque": "A Nasdaq fechou em 25.017 pontos, mais de 3% acima do marco zero. <b>A bolha não está murchando, está respirando</b>, e é ela que lidera o placar por enquanto."
+      "data": "2026-12-23",
+      "fonte": "AP, via ABC News",
+      "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854",
+      "titulo": "Nasdaq sobe 1,1% e volta a fechar acima de 25 mil",
+      "porque": "A Nasdaq terminou em 25.028,96 pontos, cerca de 3,5% acima do marco zero. <b>Enquanto isso, o Ibovespa em dólar ainda está um pouco abaixo dele</b>, então o placar segue contra a tese."
     },
     {
-      "data": "2026-12-21",
-      "fonte": "The Motley Fool",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/",
-      "titulo": "Novo modelo Gemini faz Alphabet subir quase 3%",
-      "porque": "O lançamento do Gemini Helium bastou para animar a Alphabet. <b>O mercado ainda compra cada novidade de IA</b>, o que adia o esvaziamento lento que a tese precisa."
+      "data": "2026-12-23",
+      "fonte": "TechFlow",
+      "url": "https://www.techflowpost.com/en-US/newsletter/151034/us-stocks-close-dec23-2026-nasdaq-up-anthropic",
+      "titulo": "Um dia após rebaixamento, Nvidia sobe 4,4% e CoreWeave 6,6%",
+      "porque": "O tombo de terça durou pouco: chips e nomes de IA voltaram a disparar no pregão seguinte. <b>O mercado ainda trata cada queda da IA como chance de compra</b>, o oposto do murchar lento que a tese precisa."
     },
     {
-      "data": "2026-12-21",
-      "fonte": "CNN Brasil, com Reuters",
-      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-21-dezembro-2026/",
-      "titulo": "Mercado vê 83% de chance de o Fed subir juros em janeiro",
-      "porque": "Com o Treasury de 10 anos acima de 5%, dinheiro nos EUA rende bem sem risco. <b>Juro americano subindo puxa capital para fora dos emergentes</b>, e o estrangeiro já vem tirando dinheiro da B3 em dezembro."
+      "data": "2026-12-23",
+      "fonte": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/nomes-indicados-por-trabuco-mostram-pragmatismo-mas-trazem-desafios-para-articulacoes-dizem-especialistas/",
+      "titulo": "Especialistas veem ajuste fiscal como maior desafio da nova Fazenda",
+      "porque": "Analistas lembram que Pessôa pode enfrentar resistência no PT e que medidas concretas só devem vir a partir de março. <b>Nome bom não é corte de gasto</b>, e o risco fiscal continua no caminho até fevereiro."
     }
   ]
 }
