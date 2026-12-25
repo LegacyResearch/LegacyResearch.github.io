@@ -619,7 +619,7 @@ brilho(7.9, 1.4, .9, 2.4, .3);
 function planta(x, z, s = 1){ cil(.28 * s, .22 * s, .55 * s, mat('#E9E3D6', {roughness:.6}), x, .27 * s, z);
   const folha = mat('#2E7D5B', {flatShading:true, roughness:.9});
   for (const [dx, dy, dz, r] of [[0, 1, 0, .55], [.22, 1.4, -.1, .38], [-.2, 1.3, .15, .35]]) { const f = new T.Mesh(new T.IcosahedronGeometry(r * s, 0), folha); f.position.set(x + dx * s, dy * s, z + dz * s); f.castShadow = true; S.add(f); } }
-planta(8.4, -2.6, .8); planta(8.2, 5.1); planta(-8.1, 5.1, .9); planta(1.9, 4.9, .7);
+planta(8.4, -2.45, .7); planta(8.2, 5.1); planta(-8.1, 5.1, .9); planta(1.9, 4.9, .7);
 const PORTA = {x:W / 2 - .6, z:4.4};
 caixa(.06, 2.5, 1.6, new T.MeshBasicMaterial({color:0x2E8BFF, transparent:true, opacity:.28, blending:T.AdditiveBlending, depthWrite:false}), W / 2 - .03, 1.25, 4.4);
 brilho(W / 2 - .3, 1.2, 4.4, 3, .35);
@@ -630,7 +630,7 @@ for (const m of MESAS) OBST.push({x:m.x, z:m.z - .25, hx:1.15, hz:.6});
 OBST.push({x:RX, z:RZ - 2.2, hx:3, hz:.06}, {x:RX + 3, z:RZ - .6, hx:.06, hz:1.6}, {x:RX, z:RZ, hx:1.75, hz:.78}, {x:RX - 2.8, z:RZ, hx:.25, hz:1.25},
   {x:4.5, z:4.42, hx:1.62, hz:.62}, {x:4.5, z:2.9, hx:.62, hz:.62}, {x:2.6, z:2.9, hx:.46, hz:.46}, {x:6.4, z:2.9, hx:.46, hz:.46},
   {x:7.6, z:-1.2, hx:1.13, hz:.4}, {x:7.9, z:.35, hx:.82, hz:.42},
-  {x:8.4, z:-2.6, hx:.26, hz:.26}, {x:8.2, z:5.1, hx:.32, hz:.32}, {x:-8.1, z:5.1, hx:.3, hz:.3}, {x:1.9, z:4.9, hx:.22, hz:.22});
+  {x:8.4, z:-2.45, hx:.23, hz:.23}, {x:8.2, z:5.1, hx:.32, hz:.32}, {x:-8.1, z:5.1, hx:.3, hz:.3}, {x:1.9, z:4.9, hx:.22, hz:.22});
 // empurra um círculo para fora das caixas e das paredes; devolve a normal do choque mais forte
 function soltar(o, r){ let nrm = null;
   const lx = -W / 2 + r, ux = W / 2 - r, lz = -D / 2 + r, uz = D / 2 - r;
@@ -738,6 +738,75 @@ function criarBoneco(v){
   return {g, quadril, tronco, pE, pD, bE, bD, cabeca};
 }
 
+/* ---------------- Natal: aparece sozinho de 1º de dezembro a 6 de janeiro ---------------- */
+const NATAL = (() => { const d = new Date(), m = d.getMonth(), dia = d.getDate(); return m === 11 || (m === 0 && dia <= 6); })();
+const NAT = {piscas:[], neve:[], prox:0, passo:0};
+const natCor = c => new T.Color(c).convertSRGBToLinear();
+const natVerm = mat(natCor('#D8262E'), {roughness:.8}), natBranco = mat('#F4F6F8', {roughness:.95}), natOuro = mat(natCor('#F2B93B'), {roughness:.4, metalness:.3}), natVerde = mat(natCor('#2C8A58'), {roughness:.95, flatShading:true});
+const CORES_LUZ = [0xFF4D55, 0xFFC94D, 0x4DA3FF, 0x3DDC84];
+// lâmpadas: um grupo de instâncias por cor, para piscar sem pesar
+function luzinhas(pts, r = .05, pai = S){ const o = new T.Object3D(), geo = new T.SphereGeometry(r, 8, 6);
+  CORES_LUZ.forEach((c, k) => { const meus = pts.filter((_, i) => i % 4 === k); if (!meus.length) return;
+    const m = new T.MeshBasicMaterial({color:natCor(c), toneMapped:false}), im = new T.InstancedMesh(geo, m, meus.length); im.frustumCulled = false; im.raycast = () => {};
+    meus.forEach((q, i) => { o.position.set(q[0], q[1], q[2]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); pai.add(im); NAT.piscas.push({m, k, base:natCor(c)}); }); }
+function fioLuz(a, b, vaos, barriga, porVao, r){ const pts = [], n = vaos * porVao, linha = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, f = (t * vaos) % 1, y = -4 * barriga * f * (1 - f), q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + y, a[2] + (b[2] - a[2]) * t]; linha.push(new T.Vector3(...q)); pts.push([q[0], q[1] - .05, q[2]]); }
+  S.add(new T.Line(new T.BufferGeometry().setFromPoints(linha), new T.LineBasicMaterial({color:0x2C6B4B}))); luzinhas(pts, r); }
+function pinheiro(x, z, h, pai = S, y = 0){ const g = new T.Group(); g.position.set(x, y, z); pai.add(g); cil(h * .05, h * .06, h * .2, mat('#5B4030'), 0, h * .1, 0, g, 10);
+  for (const [b, alt, r] of [[.14, .42, .33], [.36, .38, .26], [.56, .32, .19], [.74, .26, .12]]) { const c = new T.Mesh(new T.ConeGeometry(r * h, alt * h, 14), natVerde); c.position.y = (b + alt / 2) * h; c.castShadow = true; g.add(c); }
+  return g; }
+function gorroNatal(cab, e = 1, y = .11 * e){ if (!NATAL) return; const g = new T.Group(); g.scale.setScalar(e); g.position.y = y; g.rotation.x = -.14; cab.add(g);
+  const aba = new T.Mesh(new T.TorusGeometry(.2, .048, 10, 24), natBranco); aba.rotation.x = Math.PI / 2; g.add(aba);
+  const c1 = new T.Mesh(new T.CylinderGeometry(.11, .215, .2, 18), natVerm); c1.position.y = .1; g.add(c1);
+  const dobra = new T.Group(); dobra.position.y = .19; dobra.rotation.z = -.95; g.add(dobra);
+  const j = new T.Mesh(new T.SphereGeometry(.112, 14, 10), natVerm); dobra.add(j);
+  const c2 = new T.Mesh(new T.CylinderGeometry(.03, .108, .24, 14), natVerm); c2.position.y = .12; dobra.add(c2);
+  const pom = new T.Mesh(new T.SphereGeometry(.06, 12, 10), natBranco); pom.position.y = .26; dobra.add(pom); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); }
+if (NATAL) {
+  const NG = new T.Group(); S.add(NG);
+  // árvore com presentes, no meio da sala
+  const AX = 1.35, AZ = .45, AH = 3; cil(1.15, 1.15, .02, natVerm, AX, .012, AZ, NG, 40); cil(1.2, 1.2, .012, natBranco, AX, .008, AZ, NG, 40);
+  const arv = pinheiro(AX, AZ, AH, NG), pisca = [], bolas = [];
+  for (let i = 0; i < 64; i++) { const t = i / 63, y = .5 + t * 2.25, r = (1 - (y - .4) / 2.75) * .98, a = t * Math.PI * 12; pisca.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  luzinhas(pisca, .045, arv);
+  const bM = [natVerm, natOuro, mat(natCor('#3D7BFF'), {roughness:.3, metalness:.3})];
+  for (let i = 0; i < 22; i++) { const t = i / 21, y = .55 + t * 1.8, r = (1 - (y - .4) / 2.75) * .95, a = i * 2.4, b = new T.Mesh(new T.SphereGeometry(.085, 12, 10), bM[i % 3]); b.position.set(Math.cos(a) * r, y, Math.sin(a) * r); arv.add(b); }
+  { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .1 : .24, a = i * Math.PI / 5; s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); }
+    const e = new T.Mesh(new T.ExtrudeGeometry(s, {depth:.06, bevelEnabled:false}), new T.MeshBasicMaterial({color:natCor(0xFFC93C), toneMapped:false})); e.position.set(0, AH + .12, 0); e.rotation.y = Math.PI / 4; arv.add(e); }
+  azulLuz(AX + .6, 1.7, AZ + .9, .9, 5, 0xFFB866);
+  const presente = (dx, dz, w, h, d, c, f, r) => { const g = new T.Group(); g.position.set(AX + dx, .02, AZ + dz); g.rotation.y = r; NG.add(g); caixa(w, h, d, c, 0, h / 2, 0, g); caixa(w * 1.02, h * 1.02, d * .16, f, 0, h / 2, 0, g); caixa(w * .16, h * 1.02, d * 1.02, f, 0, h / 2, 0, g);
+    for (const s of [-1, 1]) { const l = new T.Mesh(new T.TorusGeometry(.05, .018, 6, 14), f); l.position.set(s * .05, h + .04, 0); l.rotation.y = s * .5; g.add(l); } };
+  const azulP = mat(natCor('#2E6BEA'), {roughness:.6}), verdeP = mat(natCor('#1F8A55'), {roughness:.6});
+  presente(.35, .85, .42, .32, .42, azulP, natBranco, .3); presente(.92, .4, .36, .46, .36, natVerm, natOuro, -.2); presente(-.3, .95, .34, .24, .34, natBranco, natVerm, .6); presente(.8, .88, .28, .2, .28, natOuro, natVerm, .9); presente(1, -.2, .4, .26, .3, verdeP, natOuro, .1);
+  // pisca-pisca no alto das paredes e em volta do vidro da reunião
+  fioLuz([-W / 2 + .1, 3.28, -D / 2 + .16], [W / 2 - .1, 3.28, -D / 2 + .16], 9, .22, 8, .065); fioLuz([-W / 2 + .16, 3.28, -D / 2 + .2], [-W / 2 + .16, 3.28, D / 2 - .1], 6, .22, 8, .065);
+  fioLuz([RX - 3, 2.62, RZ - 2.17], [RX + 3, 2.62, RZ - 2.17], 4, .16, 7, .04); fioLuz([RX + 3.03, 2.62, RZ - 2.2], [RX + 3.03, 2.62, RZ + 1], 2, .16, 7, .04);
+  // neve acumulada em cima das paredes
+  { const o = new T.Object3D(), n = 150, im = new T.InstancedMesh(new T.SphereGeometry(.26, 12, 8), natBranco, n);
+    for (let i = 0; i < n; i++) { const f = i < 90; o.position.set(f ? -W / 2 - .15 + (i / 89) * (W + .15) : -W / 2 - .15, 3.4, f ? -D / 2 - .15 : -D / 2 + ((i - 90) / 59) * D); const e = 1.3 + Math.random() * .9, alt = .32 + .13 * Math.sin(i * .55) + Math.random() * .12; o.scale.set(f ? e : .72, alt, f ? .72 : e); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.frustumCulled = false; NG.add(im); }
+  // neve caindo do lado de fora do janelão
+  for (const [n, r, vel, x] of [[70, 2.6, .045, .03], [34, 4.2, .08, .04]]) { const t = tela(1024, 320, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#fff'; for (let i = 0; i < n; i++) { g.globalAlpha = .55 + Math.random() * .45; g.beginPath(); g.arc(Math.random() * w, 6 + Math.random() * (h - 12), r * (.6 + Math.random() * .6), 0, 7); g.fill(); } });
+    t.wrapT = t.wrapS = T.RepeatWrapping; const p = new T.Mesh(new T.PlaneGeometry(7.2, 2.2), new T.MeshBasicMaterial({map:t, transparent:true, depthWrite:false})); p.position.set(-W / 2 + x, 1.75, 1.6); p.rotation.y = Math.PI / 2; NG.add(p); NAT.neve.push({t, vel}); }
+  for (let i = 0; i < 16; i++) { const s = new T.Mesh(new T.SphereGeometry(.13, 10, 8), natBranco); s.scale.set(.7, .4 + Math.random() * .3, 2.2); s.position.set(-W / 2 + .1, .67, -1.85 + i * .46); NG.add(s); }
+  // guirlanda e uma meia para cada um do time, com a inicial
+  { const g = new T.Group(); g.position.set(.1, 2.35, -D / 2 + .14); NG.add(g); const o = new T.Mesh(new T.TorusGeometry(.38, .12, 7, 18), natVerde); g.add(o);
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, b = new T.Mesh(new T.SphereGeometry(.05, 8, 6), i % 2 ? natOuro : natVerm); b.position.set(Math.cos(a) * .38, Math.sin(a) * .38, .11); g.add(b); }
+    for (const s of [-1, 1]) { const l = new T.Mesh(new T.ConeGeometry(.1, .24, 4), natVerm); l.rotation.z = s * Math.PI / 2; l.position.set(s * .12, -.38, .15); g.add(l); } }
+  DB.perfis.slice(0, 5).forEach((p, i) => { const g = new T.Group(); g.position.set(1.35 + i * .62, 2.45, -D / 2 + .12); NG.add(g); caixa(.27, .13, .12, natBranco, 0, .2, 0, g); caixa(.22, .42, .1, natVerm, 0, -.06, 0, g); caixa(.36, .17, .1, natVerm, .07, -.29, 0, g);
+    const l = new T.Mesh(new T.PlaneGeometry(.2, .2), new T.MeshBasicMaterial({map:tela(64, 64, (c) => { c.clearRect(0, 0, 64, 64); c.fillStyle = '#fff'; c.font = '700 52px Space Grotesk, Inter, sans-serif'; c.textAlign = 'center'; c.fillText(((p.nome || p.email || '?').trim()[0] || '?').toUpperCase(), 32, 50); }), transparent:true})); l.position.set(0, -.04, .055); g.add(l); });
+  // um pinheirinho em cada mesa e bengalas doces na porta
+  for (const m of MESAS) { const a = pinheiro(-.88, .5, .42, m.g, 1.085); luzinhas([[.09, .14, .06], [-.09, .17, -.06], [-.05, .24, .08], [.07, .28, -.04], [0, .44, 0]], .02, a); }
+  { const listra = tela(64, 64, (g) => { g.fillStyle = '#F4F6F8'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#C4242B'; g.beginPath(); g.moveTo(0, 0); g.lineTo(64, 32); g.lineTo(64, 64); g.lineTo(0, 32); g.fill(); }); listra.wrapS = listra.wrapT = T.RepeatWrapping; listra.repeat.set(12, 1);
+    for (const z of [3.42, 5.5]) { const c = new T.CatmullRomCurve3([[0, 0], [0, .6], [0, 1.15], [-.06, 1.36], [-.22, 1.42], [-.36, 1.32], [-.38, 1.14]].map(([a, b]) => new T.Vector3(a, b, 0)));
+      const t = new T.Mesh(new T.TubeGeometry(c, 40, .06, 10), mat('#ffffff', {map:listra, roughness:.4})); t.position.set(W / 2 - .25, 0, z); t.castShadow = true; NG.add(t); } }
+  NG.traverse(o => { if (o.isMesh) o.raycast = () => {}; });
+  OBST.push({x:AX, z:AZ, hx:.62, hz:.62});
+}
+function natalAnima(agora, dt){ if (!NATAL || calmo) return;
+  for (const n of NAT.neve) n.t.offset.y = (n.t.offset.y + n.vel * dt) % 1;
+  if (agora < NAT.prox) return; NAT.prox = agora + 700; NAT.passo++;
+  for (const p of NAT.piscas) p.m.color.copy(p.base).multiplyScalar((p.k + NAT.passo) % 4 < 2 ? 1 : .32); }
+
 /* ---------------- membros ---------------- */
 const STATUS = {disp:['Disponível', '#2FBF71'], ausente:['Ausente', '#5E6875'], reuniao:['Em reunião', '#3D7BFF']};   // entrou = disponível; não entrou = ausente
 let salvo = null; try { salvo = JSON.parse(localStorage.getItem('legacy-boneco') || 'null'); } catch (_) {}
@@ -757,7 +826,7 @@ const mesa = id => MESAS.find(m => m.id === id);
 const rotulos = $('rotulos');
 function montar(p){
   if (p.b) S.remove(p.b.g);
-  p.b = criarBoneco(p.v); p.b.g.position.set(p.x, 0, p.z); p.b.g.visible = p.online; S.add(p.b.g); p.b.g.traverse(o => { if (o.isMesh) o.userData.pessoa = p.id; });
+  p.b = criarBoneco(p.v); gorroNatal(p.b.cabeca); p.b.g.position.set(p.x, 0, p.z); p.b.g.visible = p.online; S.add(p.b.g); p.b.g.traverse(o => { if (o.isMesh) o.userData.pessoa = p.id; });
   p.anel = new T.Mesh(new T.RingGeometry(.5, .62, 48), new T.MeshBasicMaterial({color:0x2FBF71, transparent:true, opacity:.5, blending:T.AdditiveBlending, depthWrite:false, side:T.DoubleSide}));
   p.anel.rotation.x = -Math.PI / 2; p.anel.position.y = .03; p.b.g.add(p.anel);
   if (!p.el) { p.el = document.createElement('div'); p.el.className = 'rot'; rotulos.appendChild(p.el); }
@@ -799,10 +868,170 @@ function goPro(dt){   // a câmera segue a cabeça; no fim encaixa olhando a tel
   if (GOPRO.sentou && !GOPRO.avisou && performance.now() - GOPRO.sentou > 900) { GOPRO.avisou = 1; try { parent.postMessage({tipo:'chegou'}, '*'); } catch (_) {} } }
 function sair(p){ p.faz = 'saindo'; rotaAte(p, PORTA.x, PORTA.z, () => { p.online = false; p.b.g.visible = false; p.el.style.display = 'none'; atualizar(); }); atualizar(); }
 
+/* ---------------- mascote: estátua do guepardo da Legacy + um guepardo de verdade passeando pela sala ---------------- */
+const pintasTex = (fundo, pinta, n, w = 512, h = 256) => tela(w, h, (g) => { g.fillStyle = fundo; g.fillRect(0, 0, w, h); g.fillStyle = pinta;
+  for (let i = 0; i < n; i++) { const x = Math.random() * w, y = Math.random() * h, r = 4 + Math.random() * 6; g.beginPath(); g.ellipse(x, y, r, r * (.75 + Math.random() * .5), Math.random() * 3, 0, 7); g.fill(); } });
+const semClique = o => o.traverse(m => { if (m.isMesh) m.raycast = () => {}; });   // o mascote não atrapalha os cliques na sala
+
+// ---- estátua: o mascote (um guepardo furry de moletom da Legacy) num pedestal, virado para a sala ----
+const ESTATUA = {x:8.3, z:-4.75};
+{ const st = new T.Group(); st.position.set(ESTATUA.x, 0, ESTATUA.z); st.rotation.y = .15; S.add(st);
+  const pedM = mat('#10141B', {roughness:.35, metalness:.5});
+  caixa(1.05, .5, 1.05, pedM, 0, .25, 0, st); caixa(1.15, .06, 1.15, pedM, 0, .53, 0, st);
+  for (const [x, z, w, d] of [[0, .53, 1.1, .03], [0, -.53, 1.1, .03], [.53, 0, .03, 1.1], [-.53, 0, .03, 1.1]]) caixa(w, .025, d, neon, x, .49, z, st);
+  const placaT = tela(512, 128, (g, w, h) => { g.fillStyle = '#0B0E14'; g.fillRect(0, 0, w, h); g.fillStyle = '#4DA3FF'; g.font = '700 38px Inter'; g.fillText('GUEPARDO', 30, 58);
+    g.fillStyle = '#8C96A3'; g.font = '500 26px Inter'; g.fillText('mascote da Legacy Research', 30, 100); });
+  const pq = new T.Mesh(new T.PlaneGeometry(.9, .225), new T.MeshBasicMaterial({map:placaT})); pq.position.set(0, .27, .528); st.add(pq);
+  const pelo = mat('#0F55F5', {roughness:.6, metalness:.1}), branco = mat('#6E9BFF', {roughness:.7}), preto = mat('#05070A', {roughness:.45}), olhoM = mat('#9CC2FF', {roughness:.2, emissive:'#0b2a66'});
+  const moleton = mat('#0B0E14', {roughness:.85}), moletonEsc = mat('#151A24', {roughness:.85});
+  const f = new T.Group(); f.position.y = .56; f.scale.setScalar(1.12); st.add(f);
+  const pc = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0, pai = f) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; pai.add(o); return o; };
+  const esf = (r, m, x, y, z, sx = 1, sy = 1, sz = 1, pai = f) => { const o = pc(new T.SphereGeometry(r, 18, 14), m, x, y, z, 0, 0, 0, pai); o.scale.set(sx, sy, sz); return o; };
+  const pinta = (x, y, z, r = .022, pai = f) => esf(r, preto, x, y, z, 1, 1, .5, pai);
+  const osso = (a, b, r, m, pai = f) => { const d = new T.Vector3().subVectors(b, a), L = d.length(); const o = pc(new T.CapsuleGeometry(r, Math.max(.01, L - 2 * r), 6, 12), m, 0, 0, 0, 0, 0, 0, pai);
+    o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return o; };
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  // pernas de felino (digitígradas): coxa para a frente, canela para trás, pé longo e pata
+  for (const s of [-1, 1]) {
+    const q = V(s * .13, .78, 0), jo = V(s * .15, .5, .1), ca = V(s * .15, .2, -.06), pe = V(s * .15, .06, .1);
+    osso(q, jo, .1, pelo); osso(jo, ca, .065, pelo); osso(ca, pe, .05, pelo); esf(.075, pelo, s * .15, .045, .15, 1, .6, 1.4);
+    for (const dx of [-.03, 0, .03]) esf(.018, branco, s * .15 + dx, .03, .245, 1, .8, 1);
+    pinta(s * .2, .66, .07); pinta(s * .1, .58, .12, .018); pinta(s * .19, .34, .0, .016); }
+  // moletom azul da Legacy, com capuz nas costas e a marca no peito
+  const tronco = pc(new T.CapsuleGeometry(.23, .38, 8, 18), moleton, 0, 1.06, 0); tronco.scale.set(1, 1, .82);
+  pc(new T.CylinderGeometry(.24, .24, .08, 18), moletonEsc, 0, .78, 0).scale.set(1, 1, .82);
+  esf(.17, moletonEsc, 0, 1.38, -.15, 1.1, .7, .6);
+  const marca = tela(256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = '800 46px Inter'; g.fillStyle = '#F4F6F8'; g.textAlign = 'center'; g.fillText('LEGACY', w / 2, 62);
+    g.font = '600 26px Inter'; g.fillStyle = '#3D7BFF'; g.fillText('RESEARCH', w / 2, 100); });
+  const mq = new T.Mesh(new T.PlaneGeometry(.3, .15), new T.MeshBasicMaterial({map:marca, transparent:true})); mq.position.set(0, 1.12, .195); f.add(mq);
+  // pescoço com pelo claro
+  esf(.12, branco, 0, 1.42, .06, 1, .8, .8);
+  // braço direito acenando, esquerdo com a mão na cintura (mangas do moletom, mãos de pelo)
+  const ombD = V(.27, 1.3, 0), cotD = V(.46, 1.5, .05), maoD = V(.5, 1.78, .08);
+  osso(ombD, cotD, .075, moleton); osso(cotD, maoD, .062, pelo); esf(.07, pelo, .51, 1.84, .09, 1, 1.1, .8);
+  for (const dx of [-.035, 0, .035]) osso(V(.51 + dx, 1.88, .1), V(.51 + dx * 1.3, 1.95, .1), .016, pelo);
+  pinta(.48, 1.62, .11, .016);
+  const ombE = V(-.27, 1.3, 0), cotE = V(-.42, 1.08, -.02), maoE = V(-.26, .94, .06);
+  osso(ombE, cotE, .075, moleton); osso(cotE, maoE, .06, pelo); esf(.065, pelo, -.25, .92, .08);
+  // cabeça de guepardo: crânio arredondado, bochechas com tufos, focinho branco, nariz preto, olhos âmbar e as "lágrimas"
+  const cab = new T.Group(); cab.position.set(0, 1.64, .04); cab.rotation.x = -.06; cab.rotation.z = .07; f.add(cab);
+  esf(.2, pelo, 0, 0, 0, 1, .9, .95, cab);
+  gorroNatal(cab, .62, .155);
+  for (const sx of [-1, 1]) { const tf = pc(new T.ConeGeometry(.06, .16, 5), pelo, sx * .2, -.07, .02, 0, 0, sx * 1.9, cab); tf.scale.set(1, 1, .6);
+    pc(new T.ConeGeometry(.045, .12, 5), branco, sx * .19, -.11, .05, 0, 0, sx * 2.1, cab); }
+  esf(.105, branco, 0, -.075, .14, 1.2, .78, .9, cab);
+  esf(.06, branco, 0, -.13, .12, 1, .55, .9, cab);
+  const nariz = pc(new T.ConeGeometry(.04, .04, 3), preto, 0, -.03, .235, Math.PI / 2 + .3, 0, Math.PI, cab); nariz.scale.set(1.2, 1, .7);
+  osso(V(0, -.05, .235), V(0, -.1, .225), .006, preto, cab);
+  for (const sx of [-1, 1]) {
+    esf(.042, branco, sx * .075, .04, .15, 1, .85, .6, cab); esf(.03, olhoM, sx * .078, .04, .172, 1, 1, .6, cab); esf(.014, preto, sx * .079, .04, .188, .7, 1.4, .5, cab);
+    osso(V(sx * .088, .015, .18), V(sx * .1, -.09, .19), .009, preto, cab);   // as "lágrimas" pretas do guepardo
+    osso(V(sx * .045, .085, .17), V(sx * .11, .08, .155), .008, preto, cab);   // sobrancelha
+    const orel = new T.Group(); orel.position.set(sx * .12, .15, -.02); orel.rotation.set(-.1, sx * -.3, sx * -.45); cab.add(orel);
+    pc(new T.ConeGeometry(.065, .12, 12), pelo, 0, .05, 0, 0, 0, 0, orel).scale.set(1, 1, .45);
+    pc(new T.ConeGeometry(.045, .085, 12), branco, 0, .04, .012, 0, 0, 0, orel).scale.set(1, 1, .3);
+    pc(new T.ConeGeometry(.066, .121, 12), preto, 0, .05, -.006, 0, 0, 0, orel).scale.set(1, 1, .4);
+    for (const [x, y, z] of [[.13, .1, .1], [.16, .02, .08], [.08, .14, .13], [.17, -.04, .02], [.1, .16, .02]]) pinta(sx * x, y, z, .015, cab); }
+  // rabo: longo, pintado, com anéis pretos e a ponta branca
+  const curva = new T.CatmullRomCurve3([V(0, .82, -.2), V(.06, .55, -.42), V(.2, .32, -.55), V(.42, .26, -.5), V(.58, .4, -.35), V(.62, .58, -.22)]);
+  for (let i = 0; i <= 26; i++) { const t = i / 26, pt = curva.getPoint(t), r = .055 - t * .022;
+    esf(r, i > 17 ? (i >= 25 ? branco : (i % 3 === 0 ? preto : pelo)) : pelo, pt.x, pt.y, pt.z, 1, 1, 1);
+    if (i < 17 && i % 4 === 2) pinta(pt.x, pt.y + r * .8, pt.z, .014); }
+  semClique(st); brilho(ESTATUA.x, .3, ESTATUA.z, 2.4, .35); azulLuz(ESTATUA.x + .8, 2.8, ESTATUA.z + 1, .9, 4);
+  OBST.push({x:ESTATUA.x, z:ESTATUA.z, hx:.62, hz:.62}); }
+
+// ---- o guepardo que passeia: corpo low-poly, anda, cheira as plantas, empurra a bola, deita no tapete, vê o telão ----
+const GP = (() => {
+  const pele = mat('#ffffff', {map:pintasTex('#0F55F5', '#05070A', 140), roughness:.6, metalness:.1}), barriga = mat('#6E9BFF', {roughness:.75}), preto = mat('#05070A', {roughness:.5});
+  const g = new T.Group(); S.add(g); const corpo = new T.Group(); g.add(corpo);
+  const pc = (geo, m, x, y, z, pai = corpo) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; pai.add(o); return o; };
+  const tronco = pc(new T.CapsuleGeometry(.15, .5, 6, 14), pele, 0, .5, 0); tronco.rotation.x = Math.PI / 2;
+  pc(new T.SphereGeometry(.17, 14, 12), pele, 0, .52, .26).scale.set(1, 1.05, 1);
+  pc(new T.SphereGeometry(.13, 12, 10), barriga, 0, .43, .2).scale.set(.9, .8, 1.3);
+  const pesc = pc(new T.CapsuleGeometry(.075, .16, 4, 10), pele, 0, .66, .4); pesc.rotation.x = .9;
+  const cab = new T.Group(); cab.position.set(0, .76, .5); corpo.add(cab);
+  pc(new T.SphereGeometry(.11, 14, 12), pele, 0, 0, 0, cab).scale.set(1, .88, 1.05);
+  pc(new T.SphereGeometry(.06, 10, 8), barriga, 0, -.035, .09, cab).scale.set(1.1, .75, 1);
+  pc(new T.SphereGeometry(.02, 8, 6), preto, 0, -.01, .15, cab);
+  for (const s of [-1, 1]) { pc(new T.SphereGeometry(.018, 8, 6), preto, s * .045, .025, .09, cab);
+    const lg = pc(new T.BoxGeometry(.01, .07, .008), preto, s * .05, -.02, .1, cab); lg.rotation.z = s * -.2;
+    pc(new T.ConeGeometry(.035, .06, 4), pele, s * .07, .085, -.02, cab).rotation.z = s * -.3; }
+  // pernas: ombro/quadril com joelho
+  const perna = (x, y, z) => { const om = new T.Group(); om.position.set(x, y, z); corpo.add(om);
+    pc(new T.CapsuleGeometry(.045, .18, 4, 8), pele, 0, -.12, 0, om); const jo = new T.Group(); jo.position.y = -.24; om.add(jo);
+    pc(new T.CapsuleGeometry(.035, .16, 4, 8), pele, 0, -.1, 0, jo); pc(new T.SphereGeometry(.045, 8, 6), barriga, 0, -.2, .02, jo).scale.set(1, .6, 1.3);
+    return {om, jo}; };
+  const PE = {fe:perna(-.09, .48, .3), fd:perna(.09, .48, .3), te:perna(-.09, .47, -.3), td:perna(.09, .47, -.3)};
+  // cauda em segmentos, com anéis pretos e ponta branca
+  const caudaS = []; let pai = corpo, y0 = .52, z0 = -.4;
+  for (let i = 0; i < 7; i++) { const s = new T.Group(); s.position.set(0, i ? 0 : y0, i ? -.09 : z0); pai.add(s);
+    const o = pc(new T.CapsuleGeometry(.03 - i * .002, .06, 3, 6), i > 3 && i % 2 ? preto : i === 6 ? barriga : pele, 0, 0, -.045, s); o.rotation.x = Math.PI / 2;
+    caudaS.push(s); pai = s; }
+  gorroNatal(cab, .5, .075);
+  semClique(g);
+  const ESTADO = {x:-6.8, z:.3, rot:0, rota:[], fase:0, faz:'parado', ate:0, alvo:null, pose:0, deitado:0, sentado:0, cheira:0, olha:null, vel:1.35};
+  g.position.set(ESTADO.x, 0, ESTADO.z);
+  return {g, corpo, cab, PE, caudaS, tronco, ...ESTADO};
+})();
+
+// lugares de interesse e o que ele faz em cada um
+const GP_LUGARES = [
+  {n:'planta', x:7.8, z:-2.4, ol:[8.4, -2.45], faz:'cheira'}, {n:'planta', x:7.6, z:4.95, ol:[8.2, 5.1], faz:'cheira'}, {n:'planta', x:1.3, z:4.6, ol:[1.9, 4.9], faz:'cheira'},
+  {n:'tapete', x:4.5, z:3.55, ol:[4.5, 1.2], faz:'deita'}, {n:'telão', x:4.3, z:2.15, ol:[4.5, 1.2], faz:'senta'},
+  {n:'café', x:7.4, z:-.35, ol:[7.6, -1.2], faz:'senta'}, {n:'janela', x:-7.9, z:.4, ol:[-9, .4], faz:'senta'},
+  {n:'estátua', x:ESTATUA.x - .95, z:ESTATUA.z - .2, ol:[ESTATUA.x, ESTATUA.z], faz:'senta'}, {n:'arquivos', x:7.4, z:1.3, ol:[7.9, .35], faz:'cheira'},
+  {n:'bola', bola:true, faz:'bola'}, {n:'pufe', x:.9, z:2.1, ol:[1.55, 2.5], faz:'deita'}, {n:'mesa', mesa:true, faz:'deita'}];
+const gpPerto = (x, z, r) => { for (const id in M) { const p = M[id]; if ((p.online || p.rota.length) && Math.hypot(p.x - x, p.z - z) < r) return true; } return false; };
+function gpRota(x, z){ const de = {x:GP.x, z:GP.z}, alvo = {x, z}, r = [];
+  if (!(regiao(de) === regiao(alvo) && regiao(alvo) === 'livre' && Math.hypot(de.x - x, de.z - z) < 3.2)) { const ns = caminho(perto(de), perto(alvo)); for (const n of ns) r.push({x:NOS[n][0], z:NOS[n][1]}); }
+  r.push(alvo); GP.rota = r; }
+function gpEscolhe(){ const op = GP_LUGARES.filter(l => l !== GP.alvo);
+  for (let t = 0; t < 12; t++) { const l = op[Math.floor(Math.random() * op.length)]; let x = l.x, z = l.z, ol = l.ol;
+    if (l.bola) { const b = CORPOS.find(c => c.tipo === 'bola'); if (!b) continue; x = b.x - .45; z = b.z; ol = [b.x, b.z]; }
+    if (l.mesa) { const ms = MESAS.filter(m => M[m.id] && M[m.id].online && M[m.id].lugar === 'mesa'); if (!ms.length) continue; const m = ms[Math.floor(Math.random() * ms.length)]; x = m.x + 1.45; z = -3.15; ol = [m.x, m.sz]; }
+    if (gpPerto(x, z, 1.4)) continue;   // não fica no caminho de ninguém
+    GP.alvo = l; GP.destino = {x, z, ol}; gpRota(x, z); GP.faz = 'anda'; return; }
+  GP.faz = 'parado'; GP.ate = performance.now() + 4000; }
+function gpMexendo(){ return GP.rota.length > 0 || GP.faz === 'bola'; }
+function gpAnima(dt){ const agora = performance.now(), P = GP;
+  // anda pela rota, desviando de quem estiver passando
+  let andando = false;
+  if (P.rota.length) { const a = P.rota[0], dx = a.x - P.x, dz = a.z - P.z, d = Math.hypot(dx, dz);
+    let vel = P.vel * dt; for (const id in M) { const p = M[id]; if (!p.online) continue; const dd = Math.hypot(p.x - (P.x + dx / (d || 1) * .5), p.z - (P.z + dz / (d || 1) * .5)); if (dd < .75) vel *= .15; }
+    if (d <= vel) { P.x = a.x; P.z = a.z; P.rota.shift(); if (!P.rota.length) { const l = P.alvo, ds = P.destino;
+        if (ds && ds.ol) P.olha = Math.atan2(ds.ol[0] - P.x, ds.ol[1] - P.z);
+        if (l && l.faz === 'bola') { const b = CORPOS.find(c => c.tipo === 'bola'); if (b && Math.hypot(b.x - P.x, b.z - P.z) < 1.1) chutar(b, b.x - P.x, b.z - P.z, 1.6 + Math.random()); P.faz = 'cheira'; P.ate = agora + 2500; }
+        else { P.faz = l ? l.faz : 'parado'; P.ate = agora + (P.faz === 'deita' ? 18000 + Math.random() * 14000 : P.faz === 'senta' ? 9000 + Math.random() * 8000 : 4500 + Math.random() * 3000); } } }
+    else { P.x += dx / d * vel; P.z += dz / d * vel; andando = vel > .001; const alvo = Math.atan2(dx, dz); let dr = alvo - P.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); P.rot += dr * Math.min(1, dt * 6); } }
+  else { if (P.olha != null) { let dr = P.olha - P.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); P.rot += dr * Math.min(1, dt * 3); }
+    // alguém chegou perto enquanto ele descansa: levanta e vai para outro canto
+    if (P.faz !== 'anda' && gpPerto(P.x, P.z, .95)) P.ate = 0;
+    if (agora > P.ate) { P.olha = null; gpEscolhe(); } }
+  const o = {x:P.x, z:P.z}; soltar(o, .32); P.x = o.x; P.z = o.z;
+  // pose: anda / senta / deita / cheira, com transição suave
+  const k = Math.min(1, dt * 4), alvoDe = (nome) => (!P.rota.length && P.faz === nome ? 1 : 0);
+  P.sentado += (alvoDe('senta') - P.sentado) * k; P.deitado += (alvoDe('deita') - P.deitado) * k; P.cheira += (alvoDe('cheira') - P.cheira) * k;
+  P.fase += dt * (andando ? 9 : 2);
+  const s = calmo ? 0 : Math.sin(P.fase), amp = andando ? .55 : 0, d = P.deitado, se = P.sentado;
+  P.g.position.set(P.x, 0, P.z); P.g.rotation.y = P.rot;
+  P.corpo.position.y = -d * .3 - se * .06 + (andando ? Math.abs(s) * .02 : Math.sin(P.fase * .8) * .004);
+  P.corpo.rotation.x = -se * .55;
+  P.corpo.position.z = -se * .12;
+  // pernas da frente
+  for (const [l, f] of [[P.PE.fe, 1], [P.PE.fd, -1]]) { l.om.rotation.x = s * amp * f - d * 1.35 + se * .5; l.jo.rotation.x = andando ? Math.max(0, -s * f) * .6 : d * .2; }
+  for (const [l, f] of [[P.PE.te, -1], [P.PE.td, 1]]) { l.om.rotation.x = s * amp * f + d * 1.2 + se * 1.25; l.jo.rotation.x = andando ? -Math.max(0, s * f) * .7 : -d * 1.9 - se * 2.1; }
+  // cabeça: cheira o chão, olha em volta quando deitado ou sentado
+  P.cab.rotation.x = P.cheira * .75 + se * .45 + d * .25 + (P.cheira > .5 && !calmo ? Math.sin(agora / 120) * .06 : 0);
+  P.cab.rotation.y = calmo ? 0 : (d + se) * Math.sin(agora / 2300) * .45;
+  // cauda balança devagar; quando deita, enrola de lado
+  P.caudaS.forEach((c, i) => { c.rotation.x = andando ? .12 + Math.sin(P.fase + i * .6) * .05 : .35 - d * .3; c.rotation.y = calmo ? 0 : Math.sin(agora / 700 + i * .5) * (.08 + d * .12) + d * .18; });
+}
+gpEscolhe();
+
 const relogio = new T.Clock(), v3 = new T.Vector3();
 var ultQuadro = 0, mexeAte = 0, nQuadro = 0, lento = 0, nivelLeve = 0;
 function mexeu(){ mexeAte = performance.now() + 700; }
-function algoMexe(){ if (performance.now() < mexeAte) return true;
+function algoMexe(){ if (performance.now() < mexeAte || gpMexendo()) return true;
   for (const id in M) { const p = M[id]; if (p.rota.length || performance.now() < (p.pondo || 0) || performance.now() < (p.pondoMon || 0)) return true; }
   for (const c of CORPOS) if (Math.abs(c.vx) > .01 || Math.abs(c.vz) > .01 || c.y > 0 || (c.tomb && c.tomb !== Math.PI / 2 - .12)) return true;
   for (const m of MESAS) if (performance.now() - m.cadT < 4000) return true;
@@ -817,6 +1046,7 @@ function anima(){
     if (nivelLeve === 1) { ren.setPixelRatio(1); tamanho(); } else { ren.shadowMap.enabled = false; S.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } } }
   if (mexe || nQuadro % 20 === 0) ren.shadowMap.needsUpdate = true;
   const dt = Math.min(CAM ? .1 : .05, relogio.getDelta());
+  natalAnima(agoraQ, dt);
   for (const id in M) { const p = M[id], b = p.b; if (!p.online && !p.rota.length) continue;
     let andando = false;
     if (p.rota.length) { const a = p.rota[0], dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz), vel = 2.6 * dt;
@@ -853,7 +1083,7 @@ function anima(){
       if (dig && !calmo) m.tela.material.map.offset.y = (m.tela.material.map.offset.y + dt * .03) % .5; }
   }
   for (const m of MESAS) if (!M[m.id]) m.tela.material.color.set(0x1a1f2a);
-  fisica(dt);
+  fisica(dt); gpAnima(dt);
   for (const m of MESAS) { const t = (performance.now() - m.cadT) / 1000; if (!m.cad) continue;
     if (calmo || t > 4) { m.cad.position.z = -.75; m.cad.rotation.y = 0; continue; }
     if (m.cadTipo === 'sai') { m.cad.position.z = -.75 - .38 * (1 - Math.exp(-7 * t)) * Math.exp(-.9 * t); m.cad.rotation.y = .55 * Math.exp(-1.6 * t) * Math.sin(5 * t); }
