@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-25",
-  "proxima": "2026-12-28",
-  "nota": "Notícias desde 22/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-28",
+  "proxima": "2026-12-31",
+  "nota": "Notícias desde 24/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-22",
-      "fonte": "Honolulu Star-Advertiser",
-      "url": "https://www.staradvertiser.com/2026/12/22/breaking-news/sp-downgrades-nvidia-amid-governance-concerns-export-scrutiny/",
-      "titulo": "S&P rebaixa a nota de crédito da Nvidia para AA-",
-      "porque": "A agência citou falhas de controle interno e investigações sobre exportação, e deixou perspectiva negativa. <b>A peça central do círculo da IA agora tem rachadura no balanço de governança.</b>"
+      "data": "2026-12-27",
+      "fonte": "AP, via ABC News",
+      "url": "https://abcnews.com/Technology/wireStory/investors-brace-wild-2027-us-curbs-tumbling-stocks-139203524",
+      "titulo": "Bolha da IA esvazia na Ásia e investidores esperam 2027 agitado",
+      "porque": "O Kospi já caiu mais de 40% desde junho e a SK Hynix cerca de 60%. <b>A cobra começou a murchar pelos fornecedores de chip</b>, longe da bolsa brasileira."
     },
     {
-      "data": "2026-12-22",
-      "fonte": "BBN Times",
-      "url": "https://www.bbntimes.com/technology/nasdaq-composite-drops-1-08-to-24-745-98-as-congress-passes-china-chip-bill-and-amd-nvidia-and-intel-slide",
-      "titulo": "Congresso aprova travas de chips à China e Nasdaq cai 1%",
-      "porque": "A Câmara aprovou por 331 a 0 limites na venda de chips avançados para a China, e Nvidia, AMD e Intel apanharam. <b>Menos mercado para vender chip é menos combustível para a cobra.</b>"
+      "data": "2026-12-26",
+      "fonte": "BeInCrypto",
+      "url": "https://beincrypto.com/nvidia-stock-huang-ai-models-customers",
+      "titulo": "Nvidia vai disputar modelos de IA com os próprios clientes",
+      "porque": "Huang disse que a Nvidia vai fazer modelos que concorrem com OpenAI e Anthropic, que ela mesma financia. Com a ação 41% abaixo do pico de outubro, <b>o círculo fica ainda mais enrolado</b>."
     },
     {
-      "data": "2026-12-23",
-      "fonte": "Seu Dinheiro",
-      "url": "https://www.seudinheiro.com/2026/economia/trabuco-confirma-samuel-pessoa-george-santoro-e-laura-carvalho-na-equipe-economica-e-ibovespa-vira-para-alta-julw/",
-      "titulo": "Equipe de Trabuco agrada e Ibovespa vira para alta",
-      "porque": "Com Samuel Pessôa e Felipe Salto confirmados na Fazenda, os juros futuros caíram e o dólar foi a R$ 5,64. <b>Nomes com fama de fiscalistas aliviam justamente o pedágio que mais ameaça a tese.</b>"
+      "data": "2026-12-27",
+      "fonte": "Benzinga",
+      "url": "https://www.benzinga.com/markets/equities/26/12/64442806/key-us-stock-market-risks-in-2027-ai-bubble-bond-vigilantes-cybersecurity",
+      "titulo": "Bolha da IA e juros longos lideram os riscos para 2027",
+      "porque": "As grandes nuvens dos EUA gastaram mais de US$ 790 bilhões em 2026 e o Treasury de 10 anos está acima de 5%. <b>Gasto bancado com dívida cara é exatamente o ponto fraco da cobra.</b>"
     }
   ],
   "contra": [
     {
-      "data": "2026-12-23",
-      "fonte": "AP, via ABC News",
-      "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854",
-      "titulo": "Nasdaq sobe 1,1% e volta a fechar acima de 25 mil",
-      "porque": "A Nasdaq terminou em 25.028,96 pontos, cerca de 3,5% acima do marco zero. <b>Enquanto isso, o Ibovespa em dólar ainda está um pouco abaixo dele</b>, então o placar segue contra a tese."
+      "data": "2026-12-24",
+      "fonte": "Reuters, via The Spokesman-Review",
+      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+      "titulo": "Trégua EUA-China puxa Nasdaq na véspera de Natal",
+      "porque": "A Nasdaq fechou em 25.187 pontos, uns 4% acima do marco zero, com Meta e Alphabet subindo. <b>A IA americana segue de pé</b> e o placar continua contra a tese."
     },
     {
-      "data": "2026-12-23",
-      "fonte": "TechFlow",
-      "url": "https://www.techflowpost.com/en-US/newsletter/151034/us-stocks-close-dec23-2026-nasdaq-up-anthropic",
-      "titulo": "Um dia após rebaixamento, Nvidia sobe 4,4% e CoreWeave 6,6%",
-      "porque": "O tombo de terça durou pouco: chips e nomes de IA voltaram a disparar no pregão seguinte. <b>O mercado ainda trata cada queda da IA como chance de compra</b>, o oposto do murchar lento que a tese precisa."
+      "data": "2026-12-26",
+      "fonte": "BlockTrends",
+      "url": "https://blocktrends.com.br/gringo-tira-666-mi-b3-overweight-encolhe-sinal-fluxo-2027/",
+      "titulo": "Gringo tira US$ 666 milhões da B3 em uma semana",
+      "porque": "Foi quase toda a saída dos emergentes fora da Ásia, e os fundos globais reduziram a aposta no Brasil. <b>A fuga pela bolsa brasileira ainda não está acontecendo</b> no fluxo."
     },
     {
-      "data": "2026-12-23",
-      "fonte": "CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/nomes-indicados-por-trabuco-mostram-pragmatismo-mas-trazem-desafios-para-articulacoes-dizem-especialistas/",
-      "titulo": "Especialistas veem ajuste fiscal como maior desafio da nova Fazenda",
-      "porque": "Analistas lembram que Pessôa pode enfrentar resistência no PT e que medidas concretas só devem vir a partir de março. <b>Nome bom não é corte de gasto</b>, e o risco fiscal continua no caminho até fevereiro."
+      "data": "2026-12-28",
+      "fonte": "Jovem Pan",
+      "url": "https://jovempan.com.br/economia/ibovespa-abre-28-12-2026/",
+      "titulo": "Ibovespa volta do feriado em queda, perto de 165 mil pontos",
+      "porque": "A bolsa abriu caindo 0,79% num dia de aversão a risco após o ataque dos EUA a Cuba. <b>Quando o mundo se assusta, o Brasil apanha junto</b>, que é o pedágio do contágio."
     }
   ]
 }
