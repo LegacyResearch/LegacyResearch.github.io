@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-28",
- "gerado": "2026-12-29T16:52-03:00",
+ "gerado": "2026-12-29T22:17-03:00",
  "eventos": [
   {
    "dia": "2026-12-27",
@@ -250,7 +250,7 @@
    "chave": "petroleo",
    "imp": 1,
    "atual": null,
-   "proj": "-0,5M",
+   "proj": "0,5M",
    "ant": "0,8M",
    "fonte": "Forex Factory",
    "id": 17,
@@ -325,7 +325,7 @@
    "chave": "outro",
    "imp": 1,
    "atual": null,
-   "proj": null,
+   "proj": "-92B",
    "ant": "-101B",
    "fonte": "Forex Factory",
    "id": 22,
