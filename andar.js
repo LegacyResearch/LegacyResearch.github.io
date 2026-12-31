@@ -135,6 +135,11 @@ P.traverse(o => o.userData.time = 1);
 const plT = document.createElement('button'); plT.type = 'button'; plT.className = 'pl gr'; plT.textContent = '2º andar · Time'; plT.onclick = () => subir(); rot.appendChild(plT);
 const pl1 = document.createElement('button'); pl1.type = 'button'; pl1.className = 'pl gr'; pl1.textContent = '1º andar · Agentes'; pl1.onclick = () => abrir(null); rot.appendChild(pl1);
 
+/* ---- Ano Novo: balões com o ano, junto com o Natal ---- */
+const BAL = legacyBaloes(T, calmo, c => new T.Color(c).convertSRGBToLinear().lerp(new T.Color(c), .4));
+BAL.numeros(A, 2, 4.8, -D / 2, 2.3); BAL.cacho(A, W / 2 - 2.6, .3, 1.7); BAL.cacho(A, -W / 2 + .8, D / 2 - .8, 1.7);
+BAL.numeros(P, 8.5, 4.6, -D / 2, 3); BAL.cacho(P, 9.5, 4.5, 1.9, 1.3); BAL.cacho(P, 1.5, 4.5, 1.9, 1.3);
+
 /* ---- prédio fechado: fachada, térreo, telhado e rua ---- */
 const F = new T.Group(); F.visible = false; S.add(F); const AN = 3.3, TOPO = AN * 3, carros = [];
 { const corpo = new T.Group(); F.add(corpo); F.corpo = corpo;
@@ -170,6 +175,7 @@ const F = new T.Group(); F.visible = false; S.add(F); const AN = 3.3, TOPO = AN 
   for (const [x, z] of [[-8.2, D / 2 + 3.4], [8.2, D / 2 + 3.4], [W / 2 + 3.6, -1.2]]) { cil(.05, .07, 3.4, aco, x, 1.7, z, F, 8); add(new T.SphereGeometry(.2, 12, 10), lum(0xFFE2AE), x, 3.45, z, F); luzChao('#FFC979', 5, 5, x, z, .55, F); }
   for (const [cor, z, v] of [['#3D7BFF', D / 2 + 8.4, 3.4], ['#E9EDF5', D / 2 + 5.6, -2.7]]) { const c = new T.Group(); F.add(c); caixa(2.3, .5, 1.1, mat(cor, {roughness:.35}), 0, .4, 0, c); caixa(1.2, .42, .96, mat('#0C1424', {roughness:.2}), -.1, .84, 0, c); const s = Math.sign(v); for (const k of [-.36, .36]) { caixa(.05, .14, .22, lum(0xFFF1CE), s * 1.16, .44, k, c); caixa(.05, .12, .22, lum(0xFF4A4F), -s * 1.16, .44, k, c); for (const q of [-.7, .7]) cil(.23, .23, .12, escuro, q, .15, k * 1.45, c, 14).rotation.x = Math.PI / 2; } carros.push({c, z, v, x:v > 0 ? -4 : 6}); }
 }
+BAL.numeros(F.corpo, 1.5, TOPO + 2.2, -1.6, 4.2, Math.PI / 4, 2); for (const x of [-2.3, 2.3]) BAL.cacho(F, x, D / 2 + 1.7, 2, 1.2);
 
 /* ---- movimento: mesa > porta > corredor > porta > destino ---- */
 const salaDe = id => SALAS.find(s => s.id === id);
@@ -215,6 +221,7 @@ function quadro(ms){ if (parado) { ult = ms; requestAnimationFrame(quadro); retu
   for (const s of SALAS) por(s.el, s.x + (s.fila === 'fundo' ? 0 : 0), s.fila === 'fundo' ? 3.15 : 2.35, s.fila === 'fundo' ? -D / 2 : s.z - FF / 2 + .3);
   for (const s of SALAS) s.el.hidden = predio || !s.ligada; pl1.hidden = !predio; if (predio) fechado ? por(pl1, W / 2, AN * 1.1, D / 2) : por(pl1, W / 2, -1.6, D / 2);
   plT.hidden = !predio; if (predio) fechado ? por(plT, W / 2, AN * 2.6 + .4, D / 2) : por(plT, 0, ALT + 3.4, -D / 2);
+  BAL.anima(tempo);
   if (NATAL && !calmo) { const z = Math.floor(tempo / .7); for (const l of luzes) l.m.color.copy(l.c).multiplyScalar((l.k + z) % 4 < 2 ? 1 : .3); if (neve && F.visible) { const a = neve.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const y = a.getY(i) - dt * (1.1 + i % 5 * .2); a.setY(i, y < 0 ? 20 : y); } a.needsUpdate = true; } }
   if (F.visible) { F.corpo.scale.y += (1 - F.corpo.scale.y) * (calmo ? 1 : 1 - Math.exp(-dt * 5)); F.ponta.visible = calmo || Math.sin(q * 3) > -.2; for (const c of carros) { if (!calmo) c.x += c.v * dt; if (Math.abs(c.x) > 21) c.x = -Math.sign(c.v) * 17; c.c.position.set(c.x, 0, c.z); } } ren.render(S, cam); requestAnimationFrame(quadro); }
 

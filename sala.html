@@ -451,6 +451,7 @@ window.LEGACY_DB = (async () => {
 })();
 </script>
 <script src="vendor/three-0.149.0.min.js"></script>
+<script src="baloes.js?v=1"></script>
 <script>
 const topoFoco = () => { try { return top.document.hasFocus(); } catch (_) { return document.hasFocus(); } };   // janela atrás de outra também conta como fora
 const NO_APP = /app=1/.test(location.search); let parado = false;
@@ -843,7 +844,10 @@ if (NATAL) {
   NG.traverse(o => { if (o.isMesh) o.raycast = () => {}; });
   OBST.push({x:AX, z:AZ, hx:.62, hz:.62});
 }
-function natalAnima(agora, dt){ if (!NATAL || calmo) return;
+// Ano Novo: o ano flutuando acima da parede do fundo e cachos de balões pela sala, junto com o Natal
+const BAL = legacyBaloes(T, calmo, natCor);
+if (innerWidth < 700) BAL.numeros(S, .6, 6, -D / 2, 1.9, Math.PI / 4, 2.4); else BAL.numeros(S, 6.4, 5.1, -D / 2, 2.1, Math.PI / 4, 1.6); BAL.cacho(S, XE + .8, D / 2 - .7, 1.7); BAL.cacho(S, 8.6, -D / 2 + .7, 1.9); BAL.cacho(S, XD - .7, 2.6, 1.7); BAL.cacho(S, -.9, 4.9, 1.5, 1, 6);
+function natalAnima(agora, dt){ BAL.anima(agora / 1000); if (!NATAL || calmo) return;
   for (const n of NAT.neve) n.t.offset.y = (n.t.offset.y + n.vel * dt) % 1;
   if (agora < NAT.prox) return; NAT.prox = agora + 700; NAT.passo++;
   for (const p of NAT.piscas) p.m.color.copy(p.base).multiplyScalar((p.k + NAT.passo) % 4 < 2 ? 1 : .32); }
