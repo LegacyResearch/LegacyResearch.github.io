@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-28",
-  "proxima": "2026-12-31",
-  "nota": "Notícias desde 24/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2026-12-31",
+  "proxima": "2027-01-03",
+  "nota": "Notícias desde 28/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-27",
-      "fonte": "AP, via ABC News",
-      "url": "https://abcnews.com/Technology/wireStory/investors-brace-wild-2027-us-curbs-tumbling-stocks-139203524",
-      "titulo": "Bolha da IA esvazia na Ásia e investidores esperam 2027 agitado",
-      "porque": "O Kospi já caiu mais de 40% desde junho e a SK Hynix cerca de 60%. <b>A cobra começou a murchar pelos fornecedores de chip</b>, longe da bolsa brasileira."
+      "data": "2026-12-30",
+      "fonte": "AP, via Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214225572.html",
+      "titulo": "Nasdaq cai 0,8% puxada por tecnologia e Nvidia",
+      "porque": "Terceira queda seguida, com a Nvidia recuando 2,5% e a Nasdaq perdendo 1,8% na semana. <b>A vantagem da Nasdaq sobre o marco zero encolheu para uns 2%</b>."
     },
     {
-      "data": "2026-12-26",
-      "fonte": "BeInCrypto",
-      "url": "https://beincrypto.com/nvidia-stock-huang-ai-models-customers",
-      "titulo": "Nvidia vai disputar modelos de IA com os próprios clientes",
-      "porque": "Huang disse que a Nvidia vai fazer modelos que concorrem com OpenAI e Anthropic, que ela mesma financia. Com a ação 41% abaixo do pico de outubro, <b>o círculo fica ainda mais enrolado</b>."
+      "data": "2026-12-29",
+      "fonte": "Yahoo Finance (TIKR)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/opinion-ai-trade-looks-awfully-185025919.html",
+      "titulo": "Meta queima caixa e credores já ficam com o pé atrás",
+      "porque": "A Meta gastou mais em capex do que gerou de caixa no 3º trimestre e já deve uns US$ 84 bilhões em bonds. <b>É a cobra pagando o banquete no cartão</b>, e o juro que ela paga subiu."
     },
     {
-      "data": "2026-12-27",
-      "fonte": "Benzinga",
-      "url": "https://www.benzinga.com/markets/equities/26/12/64442806/key-us-stock-market-risks-in-2027-ai-bubble-bond-vigilantes-cybersecurity",
-      "titulo": "Bolha da IA e juros longos lideram os riscos para 2027",
-      "porque": "As grandes nuvens dos EUA gastaram mais de US$ 790 bilhões em 2026 e o Treasury de 10 anos está acima de 5%. <b>Gasto bancado com dívida cara é exatamente o ponto fraco da cobra.</b>"
+      "data": "2026-12-31",
+      "fonte": "Yahoo Finance (TIKR)",
+      "url": "https://finance.yahoo.com/technology/articles/big-tech-capex-consensus-climbed-111159262.html",
+      "titulo": "Goldman: aposta de capex das big techs chega a US$ 1,9 tri",
+      "porque": "A previsão de gasto de Meta, Alphabet, Amazon, Microsoft e Oracle para 2026 e 2027 subiu US$ 800 bilhões em um ano. <b>Quanto maior a conta, maior o tombo se a receita não vier</b>."
     }
   ],
   "contra": [
     {
-      "data": "2026-12-24",
-      "fonte": "Reuters, via The Spokesman-Review",
-      "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
-      "titulo": "Trégua EUA-China puxa Nasdaq na véspera de Natal",
-      "porque": "A Nasdaq fechou em 25.187 pontos, uns 4% acima do marco zero, com Meta e Alphabet subindo. <b>A IA americana segue de pé</b> e o placar continua contra a tese."
-    },
-    {
-      "data": "2026-12-26",
-      "fonte": "BlockTrends",
-      "url": "https://blocktrends.com.br/gringo-tira-666-mi-b3-overweight-encolhe-sinal-fluxo-2027/",
-      "titulo": "Gringo tira US$ 666 milhões da B3 em uma semana",
-      "porque": "Foi quase toda a saída dos emergentes fora da Ásia, e os fundos globais reduziram a aposta no Brasil. <b>A fuga pela bolsa brasileira ainda não está acontecendo</b> no fluxo."
+      "data": "2026-12-30",
+      "fonte": "SpaceMoney",
+      "url": "https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-30-12-2026",
+      "titulo": "No último pregão do ano, Ibovespa recua e dólar vai a R$ 5,70",
+      "porque": "O dólar subiu 0,56% e fechou o ano em R$ 5,705, colado no alvo de R$ 5,7084. <b>Metade da aposta está no fio da navalha</b>."
     },
     {
       "data": "2026-12-28",
-      "fonte": "Jovem Pan",
-      "url": "https://jovempan.com.br/economia/ibovespa-abre-28-12-2026/",
-      "titulo": "Ibovespa volta do feriado em queda, perto de 165 mil pontos",
-      "porque": "A bolsa abriu caindo 0,79% num dia de aversão a risco após o ataque dos EUA a Cuba. <b>Quando o mundo se assusta, o Brasil apanha junto</b>, que é o pedágio do contágio."
+      "fonte": "CNN Brasil, via KioskNews",
+      "url": "https://kiosknews.app/article/115f4f04bdb51c0d",
+      "titulo": "Tesouro vê dívida pública chegando a 92,1% do PIB em 2031",
+      "porque": "A dívida bruta deve fechar 2026 em 83,8% do PIB e os juros comem quase 10% do PIB. <b>É o pedágio fiscal</b> que pode empurrar o dólar para cima."
+    },
+    {
+      "data": "2026-12-30",
+      "fonte": "Tribuna do Sertão",
+      "url": "https://www.tribunadosertao.com.br/geral/2026/12/30/1056520-investidores-estrangeiros-retiram-r-1458-bilhao-da-b3-em-22-de-dezembro",
+      "titulo": "Estrangeiros já tiraram R$ 18 bilhões da B3 em dezembro",
+      "porque": "Até o dia 22, o saldo do gringo no mês era negativo em R$ 18 bilhões. <b>A fuga para a bolsa brasileira segue no papel</b>, não no fluxo."
     }
   ]
 }
