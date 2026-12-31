@@ -1,0 +1,42 @@
+{
+  "name": "sala-da-legacy",
+  "productName": "Sala da Legacy",
+  "version": "1.0.0",
+  "description": "O escritório do time da Legacy Research no Windows.",
+  "author": "Legacy Research",
+  "private": true,
+  "main": "principal.js",
+  "scripts": {
+    "start": "electron .",
+    "montar": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.legacyresearch.sala",
+    "files": [
+      "principal.js",
+      "ponte.js",
+      "sem-internet.html",
+      "icone.png",
+      "teste.js"
+    ],
+    "win": {
+      "icon": "icone.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Sala da Legacy",
+      "artifactName": "Instalar-Sala-da-Legacy.exe",
+      "language": "1046",
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "deleteAppDataOnUninstall": true
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}

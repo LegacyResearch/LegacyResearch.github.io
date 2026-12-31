@@ -1,0 +1,44 @@
+name: Aplicativo do Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["aplicativo/**", ".github/workflows/aplicativo-windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: aplicativo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run montar
+      - name: Instalar e abrir de verdade
+        run: |
+          $env:PASTA_TESTE = "$env:RUNNER_TEMP\teste"; New-Item -ItemType Directory $env:PASTA_TESTE | Out-Null
+          Start-Process -Wait dist\Instalar-Sala-da-Legacy.exe -ArgumentList '/S'
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Sala da Legacy.exe' | Select-Object -First 1).FullName
+          Write-Host "instalado em: $exe"; Write-Host "atalho: $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Sala da Legacy.lnk")"
+          Get-Process 'Sala da Legacy' -ErrorAction SilentlyContinue | Stop-Process -Force
+          $p = Start-Process $exe -ArgumentList '--teste' -PassThru; if (-not $p.WaitForExit(120000)) { throw 'não terminou' }
+          Get-Content "$env:PASTA_TESTE\resultado.json"
+          Get-FileHash dist\Instalar-Sala-da-Legacy.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teste
+          path: ${{ runner.temp }}/teste
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: aplicativo/dist/Instalar-Sala-da-Legacy.exe
+          compression-level: 0
