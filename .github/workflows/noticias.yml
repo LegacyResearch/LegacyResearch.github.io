@@ -5,8 +5,13 @@ on:
     - cron: "6,21,36,51 * * * *"   # a cada 15 minutos; o robô só trabalha no horário que o time escolheu, uma vez por dia
   push:                             # mudou o robô? ensaia com as fontes reais, sem gravar nem avisar ninguém
     branches: [main]
-    paths: [noticias.py, indicadores.py, .github/workflows/noticias.yml]
+    paths: [noticias.py, indicadores.py, pregao.py, .github/workflows/noticias.yml]
   workflow_dispatch:                # botão para mandar na hora
+    inputs:
+      refazer:
+        description: Trocar a edição de hoje, sem avisar de novo
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,4 +36,4 @@ jobs:
           LEGACY_IA_URL: ${{ secrets.LEGACY_IA_URL }}          # só se um dia ligarem uma IA; vazio = regras
           LEGACY_IA_CHAVE: ${{ secrets.LEGACY_IA_CHAVE }}
           LEGACY_IA_MODELO: ${{ secrets.LEGACY_IA_MODELO }}
-        run: python noticias.py ${{ github.event_name == 'workflow_dispatch' && '--agora' || github.event_name == 'push' && '--ensaio' || '' }}
+        run: python noticias.py ${{ inputs.refazer && '--refazer' || github.event_name == 'workflow_dispatch' && '--agora' || github.event_name == 'push' && '--ensaio' || '' }}

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write      # para guardar o instalador na página de downloads
 
 jobs:
   montar:
@@ -42,3 +42,13 @@ jobs:
           name: instalador
           path: aplicativo/dist/Instalar-Sala-da-Legacy.exe
           compression-level: 0
+      - name: Link de download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "v$((Get-Content package.json | ConvertFrom-Json).version)"
+          gh release view $v 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) { gh release create $v --title "Sala da Legacy para Windows $v" --notes "Instalador da Sala da Legacy. Para entrar é preciso ter o login do team." }
+          gh release upload $v dist/Instalar-Sala-da-Legacy.exe --clobber
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          exit 0

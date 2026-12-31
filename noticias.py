@@ -12,6 +12,7 @@ ele só trabalha se já passou do horário e a edição do dia ainda não existe
 
 Uso:  python noticias.py                 (edição de verdade)
       python noticias.py --agora         (não espera o horário)
+      python noticias.py --refazer       (troca a edição de hoje, sem avisar de novo)
       python noticias.py --ensaio        (lê tudo de verdade e mostra o resultado, sem gravar nem avisar ninguém)
       python noticias.py --teste PASTA   (lê os RSS de uma pasta, para testar sem internet)
 
@@ -24,6 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import indicadores as indic
+import pregao
 
 BRT = ZoneInfo("America/Sao_Paulo")
 RAIZ = Path(__file__).resolve().parent
@@ -259,13 +261,13 @@ def principal():
     teste = sys.argv[sys.argv.index("--teste") + 1] if "--teste" in sys.argv else None
     agora = dt.datetime.fromisoformat(os.environ["AGORA"]) if teste and os.environ.get("AGORA") else dt.datetime.now(BRT)
     dia = agora.astimezone(BRT).date().isoformat()
-    ensaio = "--ensaio" in sys.argv
+    ensaio, refaz = "--ensaio" in sys.argv, "--refazer" in sys.argv
     if not teste and not ensaio:
         conf = banco("GET", "robo_config?id=eq.1&select=hora")
-        hora = (conf[0]["hora"] if conf else "20:00")[:5]
-        if banco("GET", f"noticias?dia=eq.{dia}&select=dia"):
+        hora = (conf[0]["hora"] if conf else "19:00")[:5]
+        if not refaz and banco("GET", f"noticias?dia=eq.{dia}&select=dia"):
             print("A edição de hoje já saiu."); return
-        if agora.strftime("%H:%M") < hora and "--agora" not in sys.argv:
+        if agora.strftime("%H:%M") < hora and "--agora" not in sys.argv and not refaz:
             print(f"Ainda não são {hora}."); return
     achados, avisos = reporter(agora, teste)
     if not achados and avisos:
@@ -274,9 +276,15 @@ def principal():
     ia = abertura_ia(topicos)
     ind = bloco_indicadores(dia, achados, avisos, teste)
     foco = indic.focus(dia, avisos, so_arquivo=bool(teste)) if dt.date.fromisoformat(dia).weekday() == 0 else None
+    preg = None
+    if not teste:
+        try:
+            preg = pregao.resumo(agora.astimezone(BRT))
+        except Exception as e:
+            avisos.append(f"Pregão: a fonte de preços não respondeu ({type(e).__name__})")
     campeas = sorted(((-v[0]["nota"], i, k) for i, (k, v) in enumerate(topicos.items()) if v))[:3]      # empate: Brasil primeiro
     rel = {"dia": dia, "gerado": agora.astimezone(BRT).isoformat(timespec="minutes"), "teste": bool(teste), "abertura": ia or abertura(topicos), "escrita_por": "IA" if ia else "regras",
-           "destaques": [{"topico": k, **topicos[k][0]} for *_, k in campeas], "topicos": topicos, "numeros": numeros(dia), "indicadores": ind["lista"], "indicadores_dia": ind["dia"], "vistos": ind["vistos"], "focus": foco,
+           "destaques": [{"topico": k, **topicos[k][0]} for *_, k in campeas], "topicos": topicos, "pregao": preg, "numeros": numeros(dia), "indicadores": ind["lista"], "indicadores_dia": ind["dia"], "vistos": ind["vistos"], "focus": foco,
            "bastidores": {"lidas": len(achados), "repetidas": repetidas, "cortadas": cortadas, "avisos": avisos, "fontes": sorted({a["fonte"] for a in achados})}}
     if teste:
         SAIDA.mkdir(parents=True, exist_ok=True)
@@ -284,6 +292,8 @@ def principal():
         (SAIDA / "indice.json").write_text(json.dumps(sorted((p.stem for p in SAIDA.glob("20*.json")), reverse=True)), encoding="utf-8")
     elif ensaio:
         print(json.dumps({k: v for k, v in rel.items() if k != "vistos"}, ensure_ascii=False, indent=1))
+    elif refaz:                                       # troca a edição do dia, sem avisar de novo
+        banco("PATCH", f"noticias?dia=eq.{dia}", {"dados": rel})
     else:
         banco("POST", "noticias", {"dia": dia, "dados": rel})
     print(f"{dia}: {len(achados)} lidas, {sum(map(len, topicos.values()))} no relatório, {len(cortadas)} cortadas, {len(avisos)} avisos")
