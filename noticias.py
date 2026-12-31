@@ -61,7 +61,7 @@ TEMAS = [
     (r"petrol|brent|opep|gasolina|diesel|combustive|petrobras|bpd", "Petróleo e combustíveis", "commodities", 5, "Mexe com a Petrobras e com os combustíveis, que entram na inflação."),
     (r"minerio|\baco\b|vale3|da vale\b|siderurg", "Minério e aço", "commodities", 5, "Pesa na Vale e nas siderúrgicas, que são grandes no Ibovespa."),
     (r"\bouro\b|\bprata\b", "Ouro", "commodities", 4, "Costuma subir quando o mercado procura proteção."),
-    (r"\bsoja\b|milho|\bcafe\b|safra|\bboi\b|acucar", "Agro", "commodities", 4, "Afeta exportação, preço dos alimentos e as empresas do agro."),
+    (r"\bsoja\b|\bmilho\b|\bcafe\b|\bsafras?\b|\bboi\b|\bacucar\b", "Agro", "commodities", 4, "Afeta exportação, preço dos alimentos e as empresas do agro."),
     (r"tarifa|tarifac|sancoes|guerra comercial|veto a venda|proibe carros|veiculos chineses", "Comércio entre países", "internacional", 5, "Barreiras mudam quem vende para quem e podem abrir ou fechar espaço para o Brasil."),
     (r"\bchina\b|chines|pequim", "China", "internacional", 5, "A China é a maior compradora do que o Brasil exporta."),
     (r"guerra|ataque|tregua|cessar-fogo|\bira\b|ucrania|russia|israel|venezuela|cuba\b", "Tensão entre países", "internacional", 4, "Tensão lá fora costuma mexer com petróleo, dólar e ouro."),
@@ -74,7 +74,7 @@ TEMAS = [
 ]
 # assuntos que não entram, mesmo que falem de dinheiro
 CORTES = [
-    (r"goleiro|futebol|jogador|celebridade|reveillon|fogos|show(s)?\b|loteria|mega-sena|horoscopo|novela|bbb\b", "não é de mercado"),
+    (r"goleiro|futebol|jogador|boxead|\bboxe\b|\batletas?\b|\bufc\b|morre aos|mega da virada|\bfilmes?\b|celebridade|reveillon|fogos|show(s)?\b|loteria|mega-sena|horoscopo|novela|bbb\b", "não é de mercado"),
     (r"quanto (renderam|rende)|onde investir|veja (como|onde)|onde estao as oportunidades|imersao|curso|dominar a tecnica|feriados|folgas|passo a passo|o que esperar de etfs", "serviço ou propaganda"),
 ]
 NOMES = {"brasil": "Brasil", "internacional": "Internacional", "commodities": "Commodities", "cripto": "Criptomoedas"}
