@@ -40,6 +40,8 @@ function widgetSala(){ const el = $('w-sala-l'); if (!el) return; const a = new 
 
 /* ================= sala: abrir como app ================= */
 function abrirSala(e){ if (e) e.preventDefault(); if (document.body.classList.contains('org')) return;
+  if (window.legacyApp) { location.href = 'app.html#time'; return; }                                  // já está no aplicativo
+  if (/Windows NT/.test(navigator.userAgent)) { location.href = 'baixar.html'; return; }             // no Windows, a sala é o aplicativo
   // janela própria, sem abas nem barra de endereço, como um app; se já estiver aberta, só vai para ela
   const w = Math.min(1480, screen.availWidth - 60), h = Math.min(920, screen.availHeight - 60), l = Math.max(0, (screen.availWidth - w) / 2 + (screen.availLeft || 0)), t = Math.max(0, (screen.availHeight - h) / 2 + (screen.availTop || 0));
   const j = window.open('sala.html', 'legacy-sala-app', `popup=yes,width=${w},height=${h},left=${l},top=${t}`); if (j) j.focus(); else location.href = 'sala.html'; }

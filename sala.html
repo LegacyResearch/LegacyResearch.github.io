@@ -293,7 +293,7 @@ body.cam .cena{background:#07090D}body.cam .app{grid-template-rows:minmax(0,1fr)
   <div><b style="font-size:20px">A Sala da Legacy é só para o time</b><p style="color:#8C96A3;margin:8px 0 16px">Entre com o seu e-mail e senha do team. A sala abre em seguida.</p>
   <a href="team.html?de=sala" target="_top" style="color:#fff;background:#3D7BFF;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600">Entrar no team</a></div></div>
 <script>/* aberta sozinha: entra no aplicativo, que tem a barra dos andares */
-if (!/[?&](app|cam|editor|primeira)=1/.test(location.search)) location.replace('app.html#time');</script>
+if (top === self && !/[?&](cam|editor|primeira)=1/.test(location.search)) location.replace('app.html#time');</script>
 <script>/* modo câmera ou editor: esconde o resto da sala antes do primeiro desenho */
 if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/editor=1/.test(location.search)) document.body.classList.add('editor');</script>
 <div class="app">

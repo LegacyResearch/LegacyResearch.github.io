@@ -33,7 +33,7 @@ details li{margin:5px 0;color:#C9D0D8}details em{font-style:normal;color:var(--m
 </style>
 </head>
 <body>
-<script>if (!/[?&]app=1/.test(location.search)) location.replace('app.html#noticias');</script>
+<script>if (top === self) location.replace('app.html#noticias');</script>
 <header class="topo"><div class="w"><div class="l"><button type="button" id="voltar">← Voltar</button><div class="ed"><button type="button" id="ant" aria-label="Edição anterior">‹</button><select id="dia" aria-label="Edição"></select><button type="button" id="pro" aria-label="Próxima edição">›</button></div></div><h1 id="tit">Notícias do dia</h1><p id="ab">Abrindo a edição…</p></div></header>
 <section class="num" id="num" aria-label="Últimos fechamentos" hidden></section>
 <section class="bl" id="b-pr" hidden><div class="w"><h2 id="pr-h"></h2><p id="pr-t"></p><dl class="pr" id="pr"></dl></div></section>

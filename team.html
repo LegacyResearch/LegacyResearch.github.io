@@ -127,6 +127,7 @@ button:disabled{opacity:.45;cursor:default}
 <a class="it" href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M4 10h16M8 4v4M16 4v4"/></svg>Calendário de posts</a>
 <a class="it" href="#desafios" data-v="desafios"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 15v6"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Desafios<span class="n hide" id="n-desafios"></span></a>
 <div class="grupo">Conta</div>
+<a class="it hide" href="baixar.html" id="it-baixar"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Baixar aplicativo</a>
 <a class="it" href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Meu perfil</a>
 <div class="pe">Ver o site: <a href="analise.html">Análise operacional</a> · <a href="teses.html">Teses</a></div>
 </aside>
@@ -888,7 +889,8 @@ window.TEAM = {sb, esc, brt, util, dTxt, pct, cor, av, perfil, carregarPerfis, p
 iniciar();
 }
 </script>
-<script src="team-inicio.js?v=5"></script>
+<script>if (/Windows NT/.test(navigator.userAgent) && !window.legacyApp) document.getElementById('it-baixar').classList.remove('hide');</script>
+<script src="team-inicio.js?v=6"></script>
 <script src="desafios.js?v=1"></script>
 </body>
 </html>
