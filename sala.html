@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sala da Legacy</title>
 <meta name="claude:search" content="Prévia do escritório virtual 3D do time da Legacy Research, visto em ângulo isométrico: personagens com corpo que sentam e digitam, andam pela sala e vão à sala de reunião; editor para personalizar o boneco; recados e chamados com notificação. Visual escuro com azul fluorescente.">
-<link rel="manifest" href="sala.webmanifest">
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="img/app-192.png">
 <link rel="apple-touch-icon" href="img/app-192.png">
@@ -279,23 +278,33 @@ body.cam .cena{background:#07090D}body.cam .app{grid-template-rows:minmax(0,1fr)
 @media (max-width:900px){.corpo{grid-template-columns:1fr}.side{display:none}.toasts{right:12px}.ed{grid-template-columns:1fr}.ed .pv{min-height:240px;border-radius:16px 16px 0 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+#gav{display:none}
+@media (max-width:900px){.bar{padding:8px 10px;gap:8px}.bar h1,.bar .n{display:none}.bar .dir{margin:0;width:100%;overflow-x:auto;scrollbar-width:none}.bar .dir>*{flex:none}#gav{display:inline-flex;order:-1}#reuniao{order:-1}
+.vj-menu{position:fixed;left:12px;right:12px;top:58px;width:auto}.topo-cena .postits{max-width:100%}
+.side{display:flex;position:fixed;right:0;top:0;bottom:0;width:min(340px,90vw);z-index:25;transform:translateX(102%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:-20px 0 50px rgba(0,0,0,.6)}body.gaveta .side{transform:none;visibility:visible}
+.gav-f{display:block!important}.dica{display:none}}
+.gav-f{display:none;all:unset;cursor:pointer;margin-left:auto;padding:4px 10px;font-size:22px;color:var(--mut)}@media (min-width:901px){.gav-f{display:none!important}}
+.rb-c,.rb-n{display:flex;flex-direction:column;gap:7px;margin:8px 0}.rb-c span,.rb-n a{border-left:3px solid var(--c);padding-left:9px;line-height:1.35;color:var(--tx);text-decoration:none}.rb-c b{display:block;font-size:12px;color:var(--c)}.rb-n a:hover{text-decoration:underline}.rb-n small{display:block;color:var(--mut);font-size:12px}.rb-abre{border:0;width:100%;min-height:42px;border-radius:9px;background:linear-gradient(100deg,#2450C8,#6A35C9);color:#fff;font-weight:600;cursor:pointer;margin:4px 0 3px}.rb-b{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.rb-b button{border:1px solid #5548B8;background:#1C1B4B;color:#fff;border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;cursor:pointer}.msg .t a{color:#9DBBFF}.msg .rb-n a{color:var(--tx)}.rb-abre:focus-visible,.rb-b button:focus-visible{outline:2px solid #fff}
+.andares{position:absolute;left:12px;bottom:48px;z-index:8;display:flex;gap:8px;flex-wrap:wrap}.andares button{border:1px solid #3D7BFF;background:#13213D;color:#fff;font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:11px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}.andares button:first-child{background:#2F68E8}.andares button:hover{filter:brightness(1.15)}.andares button:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(max-width:900px){.andares{bottom:12px;max-width:calc(100% - 120px)}}body.cam .andares,body.editor .andares{display:none}.chamada{bottom:104px}
 </style>
 </head>
 <body>
 <div id="porta-sala" hidden style="position:fixed;inset:0;z-index:100;place-items:center;background:#0B0D10;color:#F4F6F8;font:15px/1.5 Inter,system-ui,sans-serif;text-align:center;padding:24px">
-  <div><b style="font-size:20px">A Sala da Legacy é só para o time</b><p style="color:#8C96A3;margin:8px 0 16px">Entre no team com o seu e-mail e senha, e depois abra a sala.</p>
-  <a href="team.html" style="color:#fff;background:#3D7BFF;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600">Entrar no team</a></div></div>
+  <div><b style="font-size:20px">A Sala da Legacy é só para o time</b><p style="color:#8C96A3;margin:8px 0 16px">Entre com o seu e-mail e senha do team. A sala abre em seguida.</p>
+  <a href="team.html?de=sala" target="_top" style="color:#fff;background:#3D7BFF;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600">Entrar no team</a></div></div>
+<script>/* aberta sozinha: entra no aplicativo, que tem a barra dos andares */
+if (!/[?&](app|cam|editor|primeira)=1/.test(location.search)) location.replace('app.html#time');</script>
 <script>/* modo câmera ou editor: esconde o resto da sala antes do primeiro desenho */
 if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/editor=1/.test(location.search)) document.body.classList.add('editor');</script>
 <div class="app">
   <header class="bar">
-    <a id="voltar-team" href="index.html" hidden style="color:#9DBBFF;font-size:13px;text-decoration:none;margin-right:4px">← team</a><h1><i></i>Sala da Legacy</h1><span class="n" id="contagem"></span>
+    <a id="voltar-team" target="_top" href="team.html" hidden style="color:#9DBBFF;font-size:13px;text-decoration:none;margin-right:4px">← team</a><h1><i></i>Sala da Legacy</h1><span class="n" id="contagem"></span>
     <div class="dir">
       <div class="vj"><button class="btn sec" type="button" id="volto" aria-expanded="false"><i data-ico="cafe"></i> Volto já</button><div class="vj-menu" id="vj-menu" hidden></div></div>
       <button class="btn arqb" type="button" id="abrir-est"><i data-ico="pincel"></i> Estúdio <span id="n-est"></span></button>
       <button class="btn arqb" type="button" id="abrir-arq"><i data-ico="pasta"></i> Arquivos <span id="n-arq"></span></button>
       <button class="btn sec" type="button" id="som" aria-pressed="true" title="Som das notificações"><i data-ico="sino"></i> Som</button>
-      <button class="btn" type="button" id="instalar" style="display:none" title="Instala a sala como um aplicativo, com janela e ícone próprios">Instalar como app</button><button class="btn sec" type="button" id="personalizar">Meu boneco</button>
+      <button class="btn" type="button" id="instalar" style="display:none" title="Instala a sala como um aplicativo, com janela e ícone próprios">Instalar como app</button><button class="btn sec" type="button" id="gav">Time e conversas</button><button class="btn sec" type="button" id="personalizar">Meu boneco</button>
       <button class="btn" type="button" id="reuniao">Chamar reunião</button>
     </div>
   </header>
@@ -320,13 +329,14 @@ if (/cam=1/.test(location.search)) document.body.classList.add('cam'); if (/edit
         </div>
       </div>
       <div class="pop" id="pop" hidden role="dialog" aria-label="Ações com a pessoa"></div>
+      <div class="andares" role="group" aria-label="Mudar de andar"><button type="button" data-ir="agentes">↓ Andar dos robôs</button><button type="button" data-ir="predio">Ver o prédio</button></div>
       <div class="dica">Clique em alguém para conversar · no chão para andar · arraste para girar</div>
       <div class="zoom"><button type="button" id="zmais" aria-label="Aproximar">+</button><button type="button" id="zmenos" aria-label="Afastar">−</button></div>
     </div>
     <aside class="side">
       <div class="abas" role="tablist">
         <button type="button" role="tab" id="aba-sala" data-aba="sala" aria-selected="true">Sala</button>
-        <button type="button" role="tab" id="aba-conv" data-aba="conv" aria-selected="false">Conversas <span id="n-conv"></span></button>
+        <button type="button" role="tab" id="aba-conv" data-aba="conv" aria-selected="false">Conversas <span id="n-conv"></span></button><button type="button" class="gav-f" id="gav-f" aria-label="Fechar">×</button>
       </div>
       <div id="painel-sala" class="painel">
         <div class="bloco" style="border:0"><h3>No time</h3><div id="lista"></div></div>
@@ -418,7 +428,11 @@ window.LEGACY_DB = (async () => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const hoje = `${p.year}-${p.month}-${p.day}`, min = +p.hour * 60 + +p.minute;
   const soma = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6; };
+  // dia de pregão: tira fim de semana e feriados da B3 (os móveis saem da data da Páscoa)
+  const semPregao = iso => { const a = +iso.slice(0, 4), g = a % 19, c = a / 100 | 0, h = (c - (c / 4 | 0) - ((8 * c + 13) / 25 | 0) + 19 * g + 15) % 30, i = h - (h / 28 | 0) * (1 - (29 / (h + 1) | 0) * ((21 - g) / 11 | 0)),
+      j = (a + (a / 4 | 0) + i + 2 - c + (c / 4 | 0)) % 7, l = i - j, m = 3 + ((l + 40) / 44 | 0), d = l + 28 - 31 * (m / 4 | 0), pascoa = `${a}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    return ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-24', '12-25', '12-31'].includes(iso.slice(5)) || [-48, -47, -2, 60].some(n => soma(pascoa, n) === iso); };
+  const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6 && !semPregao(iso); };
   let prox = hoje; while (!util(prox) || prox < hoje || (prox === hoje && min >= 600)) prox = soma(prox, 1);
   const r = await Promise.all([
     sb.from('perfis').select('id,email,nome,funcao,foto_url,boneco,volta_em,volta_motivo,criado_em').order('criado_em'),
@@ -438,6 +452,11 @@ window.LEGACY_DB = (async () => {
 </script>
 <script src="vendor/three-0.149.0.min.js"></script>
 <script>
+const topoFoco = () => { try { return top.document.hasFocus(); } catch (_) { return document.hasFocus(); } };   // janela atrás de outra também conta como fora
+const NO_APP = /app=1/.test(location.search); let parado = false;
+const irPara = (v, dia) => { if (NO_APP) parent.postMessage({tipo:'legacy-ir', para:v, dia}, '*'); else location.href = 'app.html#' + v; };
+addEventListener('message', e => { if (e.source === parent && e.data && e.data.tipo === 'legacy-pausa') parado = !!e.data.v; });
+document.querySelector('.andares').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) irPara(b.dataset.ir); });
 (async () => {
 const DB = await window.LEGACY_DB; if (!DB) return;
 const EUID = DB.eu.id, sb = DB.sb;
@@ -467,18 +486,18 @@ const S = new T.Scene();
 let zoom = 1.14, giro = Math.PI / 4;
 const cam = new T.OrthographicCamera(-10, 10, 10, -10, .1, 200);
 let camWeb = null;
-const CAM = /cam=1/.test(location.search), GOPRO = CAM && /chegada=1/.test(location.search) ? {} : null, foco = new T.Vector3(0, 0, 0);
+const CAM = /cam=1/.test(location.search), GOPRO = CAM && /chegada=1/.test(location.search) ? {} : null, foco = new T.Vector3(1.7, 0, 0);
 function posCam(){ const r = 40; cam.position.set(foco.x + Math.sin(giro) * r, 30, foco.z + Math.cos(giro) * r); cam.lookAt(foco); }
 function tamanho(){ mexeu();
   const w = cena.clientWidth, h = cena.clientHeight; ren.setSize(w, h, false);
-  const v = 9.2 / zoom, a = w / h, sobe = CAM ? 0 : v * .34; cam.left = -v * a; cam.right = v * a; cam.top = v + sobe; cam.bottom = -v + sobe; cam.updateProjectionMatrix(); }   // a sala desce um pouco para o mural caber em cima
+  const a = w / h, v = Math.max(11, 8.8 / a) / zoom, sobe = CAM ? 0 : v * .34; cam.left = -v * a; cam.right = v * a; cam.top = v + sobe; cam.bottom = -v + sobe; cam.updateProjectionMatrix(); }   // a sala desce um pouco para o mural caber em cima
 posCam(); addEventListener('resize', tamanho);
 
 /* ---------------- luz ---------------- */
 ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.15;
 S.add(new T.HemisphereLight(0x8fa8ff, 0x07090d, .38));
 const sol = new T.DirectionalLight(0xdfe7ff, .42); sol.position.set(-8, 16, 10); sol.castShadow = true;
-sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.0005; Object.assign(sol.shadow.camera, {left:-14, right:14, top:14, bottom:-14}); S.add(sol);
+sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.0005; Object.assign(sol.shadow.camera, {left:-17, right:17, top:15, bottom:-15}); S.add(sol);
 const azulLuz = (x, y, z, i = 1.2, d = 7, cor = 0x2E8BFF) => { const l = new T.PointLight(cor, i, d, 2); l.position.set(x, y, z); S.add(l); return l; };
 
 const mat = (c, o = {}) => new T.MeshStandardMaterial({color:c, roughness:.8, metalness:.05, ...o});
@@ -491,41 +510,47 @@ const neon = new T.MeshBasicMaterial({color:0x4DA3FF});
 const faixa = (w, h, d, x, y, z) => caixa(w, h, d, neon, x, y, z);
 
 /* ---------------- sala: 18 x 12, paredes no fundo e à esquerda ---------------- */
-const W = 18, D = 12;
+const W = 22, D = 12, XE = -9, XD = 13, XC = 2;   // XE e XD: paredes da esquerda e da direita; XC: meio da sala
 const pisoTex = tela(512, 512, (g, w, h) => { g.fillStyle = '#161B23'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .025})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
   g.strokeStyle = 'rgba(255,255,255,.045)'; g.lineWidth = 2; for (let x = 0; x <= w; x += 128) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); g.beginPath(); g.moveTo(0, x); g.lineTo(w, x); g.stroke(); } });
 pisoTex.wrapS = pisoTex.wrapT = T.RepeatWrapping; pisoTex.repeat.set(W / 4, D / 4);
-const piso = caixa(W, .3, D, mat('#ffffff', {map:pisoTex, roughness:.55, metalness:.15}), 0, -.15, 0); piso.userData.chao = true;
+const piso = caixa(W, .3, D, mat('#ffffff', {map:pisoTex, roughness:.55, metalness:.15}), XC, -.15, 0); piso.userData.chao = true;
 // rodapé de luz no encontro do piso com as paredes
-faixa(W, .03, .05, 0, .03, -D / 2 + .03); faixa(.05, .03, D, -W / 2 + .03, .03, 0);
+faixa(W, .03, .05, XC, .03, -D / 2 + .03); faixa(.05, .03, D, XE + .03, .03, 0);
 // parede do fundo com ripas verticais
-caixa(W, 3.4, .3, mat('#11151C'), 0, 1.7, -D / 2 - .15);
+caixa(W, 3.4, .3, mat('#11151C'), XC, 1.7, -D / 2 - .15);
 const ripa = mat('#1A2029', {roughness:.6});
-for (let x = -W / 2 + .3; x < -W / 2 + 7; x += .28) caixa(.12, 3.1, .06, ripa, x, 1.65, -D / 2 + .03);
+for (let x = XE + .3; x < XE + 7; x += .28) caixa(.12, 3.1, .06, ripa, x, 1.65, -D / 2 + .03);
 // parede da esquerda com janelão para a cidade à noite
-caixa(.3, 3.4, D, mat('#0F131A'), -W / 2 - .15, 1.7, 0);
+caixa(.3, 3.4, D, mat('#0F131A'), XE - .15, 1.7, 0);
 const cidade = tela(1024, 340, (g, w, h) => { const ce = g.createLinearGradient(0, 0, 0, h); ce.addColorStop(0, '#060A14'); ce.addColorStop(1, '#142240'); g.fillStyle = ce; g.fillRect(0, 0, w, h);
   let x = 0; while (x < w) { const bw = 40 + Math.random() * 70, bh = 90 + Math.random() * 210; g.fillStyle = `hsl(220 30% ${6 + Math.random() * 6}%)`; g.fillRect(x, h - bh, bw, bh);
     for (let yy = h - bh + 10; yy < h - 8; yy += 14) for (let xx = x + 6; xx < x + bw - 6; xx += 11) if (Math.random() < .28) { g.fillStyle = Math.random() < .8 ? 'rgba(255,210,140,.75)' : 'rgba(110,170,255,.8)'; g.fillRect(xx, yy, 5, 7); }
     x += bw + 3; }
   g.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * h * .35, 1.5, 1.5); });
-const jan = new T.Mesh(new T.PlaneGeometry(7.2, 2.2), new T.MeshBasicMaterial({map:cidade})); jan.position.set(-W / 2 + .02, 1.75, 1.6); jan.rotation.y = Math.PI / 2; S.add(jan);
-for (const dz of [-3.6, -1.2, 1.2, 3.6]) caixa(.08, 2.3, .07, mat('#0A0D12'), -W / 2 + .05, 1.75, 1.6 + dz * .995);
-caixa(.1, .08, 7.3, mat('#0A0D12'), -W / 2 + .05, .62, 1.6); caixa(.1, .08, 7.3, mat('#0A0D12'), -W / 2 + .05, 2.88, 1.6);
+const jan = new T.Mesh(new T.PlaneGeometry(7.2, 2.2), new T.MeshBasicMaterial({map:cidade})); jan.position.set(XE + .02, 1.75, 1.6); jan.rotation.y = Math.PI / 2; S.add(jan);
+for (const dz of [-3.6, -1.2, 1.2, 3.6]) caixa(.08, 2.3, .07, mat('#0A0D12'), XE + .05, 1.75, 1.6 + dz * .995);
+caixa(.1, .08, 7.3, mat('#0A0D12'), XE + .05, .62, 1.6); caixa(.1, .08, 7.3, mat('#0A0D12'), XE + .05, 2.88, 1.6);
 // faixa de luz no alto das paredes
-faixa(W, .05, .05, 0, 3.35, -D / 2 + .03); faixa(.05, .05, D, -W / 2 + .03, 3.35, 0);
+faixa(W, .05, .05, XC, 3.35, -D / 2 + .03); faixa(.05, .05, D, XE + .03, 3.35, 0);
 // placa LEGACY RESEARCH iluminada na parede do fundo
 const placa = tela(1024, 220, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = '700 100px Space Grotesk, Inter, sans-serif'; g.shadowColor = '#2E8BFF'; g.shadowBlur = 26;
   g.fillStyle = '#F4F6F8'; g.fillText('LEGACY', 30, 145); const wl = g.measureText('LEGACY ').width; g.fillStyle = '#4DA3FF'; g.fillText('RESEARCH', 30 + wl, 145); });
 const pl = new T.Mesh(new T.PlaneGeometry(5.2, 1.12), new T.MeshBasicMaterial({map:placa, transparent:true})); pl.position.set(-3.8, 2.55, -D / 2 + .08); S.add(pl);
 brilho(-3.8, 2.5, -D / 2 + .3, 6, .25);
 // painel do Ibovespa
-const ibovTex = tela(640, 320, (g, w, h) => { g.fillStyle = '#04060A'; g.fillRect(0, 0, w, h); g.strokeStyle = '#121A28'; for (let y = 80; y < h; y += 46) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
-  g.fillStyle = '#8C96A3'; g.font = '600 30px Inter, sans-serif'; g.fillText('IBOVESPA', 28, 50); g.fillStyle = '#F4F6F8'; g.font = '700 30px Space Grotesk, sans-serif'; g.fillText('163.550', 210, 50); g.fillStyle = '#E5484D'; g.fillText('−0,98%', 360, 50);
-  const v = [168.9, 167.2, 166.1, 167.4, 165.6, 165.2, 164.6, 165.1, 163.9, 163.55]; const gr = g.createLinearGradient(0, 80, 0, h); gr.addColorStop(0, 'rgba(46,139,255,.35)'); gr.addColorStop(1, 'rgba(46,139,255,0)');
-  g.beginPath(); v.forEach((x, i) => { const px = 30 + i * 64, py = 90 + (169.5 - x) * 36; i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.lineTo(30 + 9 * 64, h); g.lineTo(30, h); g.fillStyle = gr; g.fill();
-  g.beginPath(); v.forEach((x, i) => { const px = 30 + i * 64, py = 90 + (169.5 - x) * 36; i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.strokeStyle = '#4DA3FF'; g.lineWidth = 5; g.stroke(); });
+const ibovC = document.createElement('canvas'); ibovC.width = 640; ibovC.height = 320; const ibovTex = new T.CanvasTexture(ibovC); ibovTex.encoding = T.sRGBEncoding; ibovTex.anisotropy = 4;
+function painelIbov(velas){ const g = ibovC.getContext('2d'), w = 640, h = 320; g.fillStyle = '#04060A'; g.fillRect(0, 0, w, h); g.strokeStyle = '#121A28'; g.lineWidth = 1; for (let y = 120; y < h; y += 46) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
+  g.fillStyle = '#8C96A3'; g.font = '600 28px Inter, sans-serif'; g.fillText('IBOVESPA', 28, 48);
+  if (!velas || velas.length < 3) { g.fillText('Buscando o fechamento…', 28, 100); ibovTex.needsUpdate = true; return; }
+  const v = velas.slice(-10).map(x => x.c), u = v[v.length - 1], va = (u / v[v.length - 2] - 1) * 100, dd = velas[velas.length - 1].t, mn = Math.min(...v), mx = Math.max(...v);
+  g.fillStyle = '#F4F6F8'; g.font = '700 38px Space Grotesk, sans-serif'; g.fillText(Math.round(u).toLocaleString('pt-BR'), 28, 96); g.fillStyle = va < 0 ? '#FF6B6F' : '#3FCB86'; g.font = '700 28px Inter, sans-serif'; g.fillText((va < 0 ? '−' : '+') + Math.abs(va).toFixed(2).replace('.', ',') + '%', 200, 94);
+  g.fillStyle = '#8C96A3'; g.font = '600 24px Inter, sans-serif'; g.textAlign = 'right'; g.fillText(`fechamento ${dd.slice(8)}/${dd.slice(5, 7)}`, w - 28, 48); g.textAlign = 'left';
+  const P = v.map((x, i) => [30 + i * 64, 282 - (x - mn) / ((mx - mn) || 1) * 140]), gr = g.createLinearGradient(0, 130, 0, h); gr.addColorStop(0, 'rgba(46,139,255,.35)'); gr.addColorStop(1, 'rgba(46,139,255,0)');
+  g.beginPath(); P.forEach(q => g.lineTo(...q)); g.lineTo(P[9] ? P[9][0] : 600, h); g.lineTo(30, h); g.fillStyle = gr; g.fill(); g.beginPath(); P.forEach(q => g.lineTo(...q)); g.strokeStyle = '#4DA3FF'; g.lineWidth = 5; g.stroke(); ibovTex.needsUpdate = true; mexeu(); }
+const buscaIbov = () => fetch('dados/ibov/velas_diarias.json').then(r => r.json()).then(d => painelIbov(d.velas)).catch(() => {});
+setTimeout(() => { painelIbov(null); buscaIbov(); }, 0); setInterval(buscaIbov, 30 * 60000);
 caixa(4.1, 2.15, .1, mat('#05070A', {roughness:.3}), 6.6, 2.15, -D / 2 + .02);
 const pIbov = new T.Mesh(new T.PlaneGeometry(3.9, 1.95), new T.MeshBasicMaterial({map:ibovTex})); pIbov.position.set(6.6, 2.15, -D / 2 + .08); S.add(pIbov);
 brilho(6.6, 2.1, -D / 2 + .4, 5, .22); azulLuz(6.6, 2, -4.6, .9, 6);
@@ -615,25 +640,41 @@ const etiq = tela(256, 64, (g) => { g.font = '700 30px Inter'; g.fillStyle = '#4
 const et = new T.Mesh(new T.PlaneGeometry(1.2, .3), new T.MeshBasicMaterial({map:etiq, transparent:true})); et.position.set(0, 2.62, .42); arq.add(et);
 brilho(7.9, 1.4, .9, 2.4, .3);
 
+/* ---------------- canto das notícias e elevador (parte nova da sala) ---------------- */
+const notC = document.createElement('canvas'); notC.width = 720; notC.height = 440; const notTex = new T.CanvasTexture(notC); notTex.encoding = T.sRGBEncoding; notTex.anisotropy = 4;
+function telaNoticias(n){ const g = notC.getContext('2d'); g.fillStyle = '#060A12'; g.fillRect(0, 0, 720, 440); { const gr = g.createLinearGradient(0, 0, 720, 0); gr.addColorStop(0, '#17348F'); gr.addColorStop(1, '#6A35C9'); g.fillStyle = gr; } g.fillRect(0, 0, 720, 62); g.fillStyle = '#fff'; g.font = '700 32px Space Grotesk, Inter, sans-serif'; g.fillText('NOTÍCIAS DO DIA', 26, 43);
+  if (n) { g.textAlign = 'right'; g.font = '700 26px Inter'; g.fillText(`${n.dia.slice(8)}/${n.dia.slice(5, 7)}`, 694, 42); g.textAlign = 'left'; }
+  const C = {brasil:['Brasil', '#5AA9FF'], internacional:['Internacional', '#8093FF'], commodities:['Commodities', '#A98BFF'], cripto:['Criptomoedas', '#D08BFF']};
+  Object.keys(C).forEach((k, i) => { const y = 84 + i * 88, x = n && n.topicos[k][0]; g.fillStyle = C[k][1]; g.fillRect(26, y, 6, 70); g.font = '700 20px Inter'; g.fillText(C[k][0], 46, y + 20); g.fillStyle = '#F4F6F8'; g.font = '600 24px Inter';
+    let t = x ? x.t : n ? 'Nada relevante hoje' : 'Aguardando a edição', l = ['', '']; for (const p of t.split(' ')) { const j = g.measureText(l[0] + p).width < 630 && !l[1] ? 0 : 1; if (g.measureText(l[j] + p).width > 610 && j) { l[1] += '…'; break; } l[j] += p + ' '; }
+    g.fillText(l[0], 46, y + 46); g.fillText(l[1], 46, y + 72); }); notTex.needsUpdate = true; mexeu(); }
+caixa(2.9, 1.85, .1, mat('#05070A', {roughness:.3}), 10.15, 1.95, -D / 2 + .02).userData.noticias = true;
+{ const t = new T.Mesh(new T.PlaneGeometry(2.76, 1.69), new T.MeshBasicMaterial({map:notTex})); t.position.set(10.15, 1.95, -D / 2 + .08); t.userData.noticias = true; S.add(t); }
+cil(1.5, 1.5, .02, mat('#1A2336', {roughness:1}), 10.1, .012, -3.9, S, 40);
+for (const [x, r] of [[9.35, Math.PI], [10.85, Math.PI]]) { const p = new T.Group(); p.position.set(x, 0, -3.7); p.rotation.y = r; S.add(p); caixa(.75, .4, .75, mat('#2C3A5C', {roughness:.9}), 0, .32, 0, p); caixa(.75, .5, .16, mat('#2C3A5C', {roughness:.9}), 0, .68, -.32, p); }
+{ const e = new T.Group(); e.position.set(12.35, 0, -D / 2 + .05); S.add(e); caixa(1.16, 2.5, .1, escuro, 0, 1.25, 0, e); for (const s of [-1, 1]) caixa(.47, 2.2, .05, aco, s * .245, 1.12, .07, e); for (const s of [-1, 1]) caixa(.04, 2.32, .05, neon, s * .53, 1.16, .08, e); caixa(1.1, .04, .05, neon, 0, 2.32, .08, e);
+  const t = new T.Mesh(new T.PlaneGeometry(1.1, .28), new T.MeshBasicMaterial({map:tela(256, 64, g => { g.font = '700 30px Inter'; g.textAlign = 'center'; g.fillStyle = '#4DA3FF'; g.fillText('ELEVADOR', 128, 42); }), transparent:true})); t.position.set(0, 2.68, .08); e.add(t); e.traverse(o => { o.userData.elevador = true; }); }
+setTimeout(() => telaNoticias(null), 0);
+
 /* ---------------- plantas e porta ---------------- */
 function planta(x, z, s = 1){ cil(.28 * s, .22 * s, .55 * s, mat('#E9E3D6', {roughness:.6}), x, .27 * s, z);
   const folha = mat('#2E7D5B', {flatShading:true, roughness:.9});
   for (const [dx, dy, dz, r] of [[0, 1, 0, .55], [.22, 1.4, -.1, .38], [-.2, 1.3, .15, .35]]) { const f = new T.Mesh(new T.IcosahedronGeometry(r * s, 0), folha); f.position.set(x + dx * s, dy * s, z + dz * s); f.castShadow = true; S.add(f); } }
-planta(8.4, -2.45, .7); planta(8.2, 5.1); planta(-8.1, 5.1, .9); planta(1.9, 4.9, .7);
-const PORTA = {x:W / 2 - .6, z:4.4};
-caixa(.06, 2.5, 1.6, new T.MeshBasicMaterial({color:0x2E8BFF, transparent:true, opacity:.28, blending:T.AdditiveBlending, depthWrite:false}), W / 2 - .03, 1.25, 4.4);
-brilho(W / 2 - .3, 1.2, 4.4, 3, .35);
+planta(12.4, -2.6, .8); planta(12.3, 5.5, .8); planta(-8.1, 5.1, .9); planta(1.9, 4.9, .7);
+const PORTA = {x:XD - .6, z:4.4};
+caixa(.06, 2.5, 1.6, new T.MeshBasicMaterial({color:0x2E8BFF, transparent:true, opacity:.28, blending:T.AdditiveBlending, depthWrite:false}), XD - .03, 1.25, 4.4);
+brilho(XD - .3, 1.2, 4.4, 3, .35);
 
 /* ---------------- física: móveis fixos, objetos que se mexem e cadeiras que rolam ---------------- */
 const OBST = [];   // caixas fixas no chão: {x, z, hx, hz}
 for (const m of MESAS) OBST.push({x:m.x, z:m.z - .25, hx:1.15, hz:.6});
 OBST.push({x:RX, z:RZ - 2.2, hx:3, hz:.06}, {x:RX + 3, z:RZ - .6, hx:.06, hz:1.6}, {x:RX, z:RZ, hx:1.75, hz:.78}, {x:RX - 2.8, z:RZ, hx:.25, hz:1.25},
   {x:4.5, z:4.42, hx:1.62, hz:.62}, {x:4.5, z:2.9, hx:.62, hz:.62}, {x:2.6, z:2.9, hx:.46, hz:.46}, {x:6.4, z:2.9, hx:.46, hz:.46},
-  {x:7.6, z:-1.2, hx:1.13, hz:.4}, {x:7.9, z:.35, hx:.82, hz:.42},
-  {x:8.4, z:-2.45, hx:.23, hz:.23}, {x:8.2, z:5.1, hx:.32, hz:.32}, {x:-8.1, z:5.1, hx:.3, hz:.3}, {x:1.9, z:4.9, hx:.22, hz:.22});
+  {x:9.35, z:-3.7, hx:.42, hz:.42}, {x:10.85, z:-3.7, hx:.42, hz:.42}, {x:7.6, z:-1.2, hx:1.13, hz:.4}, {x:7.9, z:.35, hx:.82, hz:.42},
+  {x:12.4, z:-2.6, hx:.23, hz:.23}, {x:12.3, z:5.5, hx:.32, hz:.32}, {x:-8.1, z:5.1, hx:.3, hz:.3}, {x:1.9, z:4.9, hx:.22, hz:.22});
 // empurra um círculo para fora das caixas e das paredes; devolve a normal do choque mais forte
 function soltar(o, r){ let nrm = null;
-  const lx = -W / 2 + r, ux = W / 2 - r, lz = -D / 2 + r, uz = D / 2 - r;
+  const lx = XE + r, ux = XD - r, lz = -D / 2 + r, uz = D / 2 - r;
   if (o.x < lx) { o.x = lx; nrm = {x:1, z:0}; } if (o.x > ux) { o.x = ux; nrm = {x:-1, z:0}; }
   if (o.z < lz) { o.z = lz; nrm = {x:0, z:1}; } if (o.z > uz) { o.z = uz; nrm = {x:0, z:-1}; }
   for (const b of OBST) { const cx = Math.max(b.x - b.hx, Math.min(b.x + b.hx, o.x)), cz = Math.max(b.z - b.hz, Math.min(b.z + b.hz, o.z));
@@ -779,15 +820,15 @@ if (NATAL) {
   const azulP = mat(natCor('#2E6BEA'), {roughness:.6}), verdeP = mat(natCor('#1F8A55'), {roughness:.6});
   presente(.35, .85, .42, .32, .42, azulP, natBranco, .3); presente(.92, .4, .36, .46, .36, natVerm, natOuro, -.2); presente(-.3, .95, .34, .24, .34, natBranco, natVerm, .6); presente(.8, .88, .28, .2, .28, natOuro, natVerm, .9); presente(1, -.2, .4, .26, .3, verdeP, natOuro, .1);
   // pisca-pisca no alto das paredes e em volta do vidro da reunião
-  fioLuz([-W / 2 + .1, 3.28, -D / 2 + .16], [W / 2 - .1, 3.28, -D / 2 + .16], 9, .22, 8, .065); fioLuz([-W / 2 + .16, 3.28, -D / 2 + .2], [-W / 2 + .16, 3.28, D / 2 - .1], 6, .22, 8, .065);
+  fioLuz([XE + .1, 3.28, -D / 2 + .16], [XD - .1, 3.28, -D / 2 + .16], 9, .22, 8, .065); fioLuz([XE + .16, 3.28, -D / 2 + .2], [XE + .16, 3.28, D / 2 - .1], 6, .22, 8, .065);
   fioLuz([RX - 3, 2.62, RZ - 2.17], [RX + 3, 2.62, RZ - 2.17], 4, .16, 7, .04); fioLuz([RX + 3.03, 2.62, RZ - 2.2], [RX + 3.03, 2.62, RZ + 1], 2, .16, 7, .04);
   // neve acumulada em cima das paredes
   { const o = new T.Object3D(), n = 150, im = new T.InstancedMesh(new T.SphereGeometry(.26, 12, 8), natBranco, n);
-    for (let i = 0; i < n; i++) { const f = i < 90; o.position.set(f ? -W / 2 - .15 + (i / 89) * (W + .15) : -W / 2 - .15, 3.4, f ? -D / 2 - .15 : -D / 2 + ((i - 90) / 59) * D); const e = 1.3 + Math.random() * .9, alt = .32 + .13 * Math.sin(i * .55) + Math.random() * .12; o.scale.set(f ? e : .72, alt, f ? .72 : e); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.frustumCulled = false; NG.add(im); }
+    for (let i = 0; i < n; i++) { const f = i < 90; o.position.set(f ? XE - .15 + (i / 89) * (W + .15) : XE - .15, 3.4, f ? -D / 2 - .15 : -D / 2 + ((i - 90) / 59) * D); const e = 1.3 + Math.random() * .9, alt = .32 + .13 * Math.sin(i * .55) + Math.random() * .12; o.scale.set(f ? e : .72, alt, f ? .72 : e); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.frustumCulled = false; NG.add(im); }
   // neve caindo do lado de fora do janelão
   for (const [n, r, vel, x] of [[70, 2.6, .045, .03], [34, 4.2, .08, .04]]) { const t = tela(1024, 320, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#fff'; for (let i = 0; i < n; i++) { g.globalAlpha = .55 + Math.random() * .45; g.beginPath(); g.arc(Math.random() * w, 6 + Math.random() * (h - 12), r * (.6 + Math.random() * .6), 0, 7); g.fill(); } });
-    t.wrapT = t.wrapS = T.RepeatWrapping; const p = new T.Mesh(new T.PlaneGeometry(7.2, 2.2), new T.MeshBasicMaterial({map:t, transparent:true, depthWrite:false})); p.position.set(-W / 2 + x, 1.75, 1.6); p.rotation.y = Math.PI / 2; NG.add(p); NAT.neve.push({t, vel}); }
-  for (let i = 0; i < 16; i++) { const s = new T.Mesh(new T.SphereGeometry(.13, 10, 8), natBranco); s.scale.set(.7, .4 + Math.random() * .3, 2.2); s.position.set(-W / 2 + .1, .67, -1.85 + i * .46); NG.add(s); }
+    t.wrapT = t.wrapS = T.RepeatWrapping; const p = new T.Mesh(new T.PlaneGeometry(7.2, 2.2), new T.MeshBasicMaterial({map:t, transparent:true, depthWrite:false})); p.position.set(XE + x, 1.75, 1.6); p.rotation.y = Math.PI / 2; NG.add(p); NAT.neve.push({t, vel}); }
+  for (let i = 0; i < 16; i++) { const s = new T.Mesh(new T.SphereGeometry(.13, 10, 8), natBranco); s.scale.set(.7, .4 + Math.random() * .3, 2.2); s.position.set(XE + .1, .67, -1.85 + i * .46); NG.add(s); }
   // guirlanda e uma meia para cada um do time, com a inicial
   { const g = new T.Group(); g.position.set(.1, 2.35, -D / 2 + .14); NG.add(g); const o = new T.Mesh(new T.TorusGeometry(.38, .12, 7, 18), natVerde); g.add(o);
     for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, b = new T.Mesh(new T.SphereGeometry(.05, 8, 6), i % 2 ? natOuro : natVerm); b.position.set(Math.cos(a) * .38, Math.sin(a) * .38, .11); g.add(b); }
@@ -798,7 +839,7 @@ if (NATAL) {
   for (const m of MESAS) { const a = pinheiro(-.88, .5, .42, m.g, 1.085); luzinhas([[.09, .14, .06], [-.09, .17, -.06], [-.05, .24, .08], [.07, .28, -.04], [0, .44, 0]], .02, a); }
   { const listra = tela(64, 64, (g) => { g.fillStyle = '#F4F6F8'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#C4242B'; g.beginPath(); g.moveTo(0, 0); g.lineTo(64, 32); g.lineTo(64, 64); g.lineTo(0, 32); g.fill(); }); listra.wrapS = listra.wrapT = T.RepeatWrapping; listra.repeat.set(12, 1);
     for (const z of [3.42, 5.5]) { const c = new T.CatmullRomCurve3([[0, 0], [0, .6], [0, 1.15], [-.06, 1.36], [-.22, 1.42], [-.36, 1.32], [-.38, 1.14]].map(([a, b]) => new T.Vector3(a, b, 0)));
-      const t = new T.Mesh(new T.TubeGeometry(c, 40, .06, 10), mat('#ffffff', {map:listra, roughness:.4})); t.position.set(W / 2 - .25, 0, z); t.castShadow = true; NG.add(t); } }
+      const t = new T.Mesh(new T.TubeGeometry(c, 40, .06, 10), mat('#ffffff', {map:listra, roughness:.4})); t.position.set(XD - .25, 0, z); t.castShadow = true; NG.add(t); } }
   NG.traverse(o => { if (o.isMesh) o.raycast = () => {}; });
   OBST.push({x:AX, z:AZ, hx:.62, hz:.62});
 }
@@ -836,8 +877,8 @@ for (const id in M) montar(M[id]);
 
 /* ---------------- movimento ---------------- */
 /* caminhos: pontos de passagem ligados entre si, para ninguém atravessar mesa, vidro ou sofá */
-const NOS = {k1:[6.2, -.45], porta:[8.4, 4.4], b1:[7.0, 5.4], r1:[7.0, 2.0], r2:[6.0, -2.0], c36:[3.6, -2.0], c06:[.6, -2.0], cm:[-.8, -2.0], c24:[-2.4, -2.0], c54:[-5.4, -2.0], cW:[-7.6, -2.0], s1:[-.8, 5.4], m2:[-2.4, 5.2], mE:[-2.1, 1.3]};
-const LIG = [['r2', 'k1'], ['k1', 'r1'], ['porta', 'b1'], ['porta', 'r1'], ['b1', 's1'], ['r1', 'r2'], ['r2', 'c36'], ['c36', 'c06'], ['c06', 'cm'], ['cm', 'c24'], ['c24', 'c54'], ['c54', 'cW'], ['cm', 's1'], ['s1', 'm2'], ['m2', 'mE']];
+const NOS = {k1:[6.2, -.45], porta:[12.3, 4.4], n1:[10.4, 2.4], n2:[10.4, -2.6], b1:[7.0, 5.4], r1:[7.0, 2.0], r2:[6.0, -2.0], c36:[3.6, -2.0], c06:[.6, -2.0], cm:[-.8, -2.0], c24:[-2.4, -2.0], c54:[-5.4, -2.0], cW:[-7.6, -2.0], s1:[-.8, 5.4], m2:[-2.4, 5.2], mE:[-2.1, 1.3]};
+const LIG = [['r2', 'k1'], ['k1', 'r1'], ['porta', 'b1'], ['porta', 'n1'], ['n1', 'r1'], ['n1', 'n2'], ['n2', 'r2'], ['b1', 's1'], ['r1', 'r2'], ['r2', 'c36'], ['c36', 'c06'], ['c06', 'cm'], ['cm', 'c24'], ['c24', 'c54'], ['c54', 'cW'], ['cm', 's1'], ['s1', 'm2'], ['m2', 'mE']];
 const VIZ = {}; for (const [a, b] of LIG) { (VIZ[a] = VIZ[a] || []).push(b); (VIZ[b] = VIZ[b] || []).push(a); }
 const regiao = ({x, z}) => x < -1.5 && z > .9 ? 'reuniao' : z < -2.2 && x < 5.2 ? 'mesas' : 'livre';
 function perto(pt){ const r = regiao(pt), cand = Object.keys(NOS).filter(k => r === 'reuniao' ? ['mE', 'm2'].includes(k) : !['mE', 'm2'].includes(k));
@@ -874,7 +915,7 @@ const pintasTex = (fundo, pinta, n, w = 512, h = 256) => tela(w, h, (g) => { g.f
 const semClique = o => o.traverse(m => { if (m.isMesh) m.raycast = () => {}; });   // o mascote não atrapalha os cliques na sala
 
 // ---- estátua: o mascote (um guepardo furry de moletom da Legacy) num pedestal, virado para a sala ----
-const ESTATUA = {x:8.3, z:-4.75};
+const ESTATUA = {x:12.1, z:.6};
 { const st = new T.Group(); st.position.set(ESTATUA.x, 0, ESTATUA.z); st.rotation.y = .15; S.add(st);
   const pedM = mat('#10141B', {roughness:.35, metalness:.5});
   caixa(1.05, .5, 1.05, pedM, 0, .25, 0, st); caixa(1.15, .06, 1.15, pedM, 0, .53, 0, st);
@@ -976,10 +1017,10 @@ const GP = (() => {
 
 // lugares de interesse e o que ele faz em cada um
 const GP_LUGARES = [
-  {n:'planta', x:7.8, z:-2.4, ol:[8.4, -2.45], faz:'cheira'}, {n:'planta', x:7.6, z:4.95, ol:[8.2, 5.1], faz:'cheira'}, {n:'planta', x:1.3, z:4.6, ol:[1.9, 4.9], faz:'cheira'},
+  {n:'planta', x:11.8, z:-2.5, ol:[12.4, -2.6], faz:'cheira'}, {n:'planta', x:11.7, z:5.3, ol:[12.3, 5.5], faz:'cheira'}, {n:'planta', x:1.3, z:4.6, ol:[1.9, 4.9], faz:'cheira'},
   {n:'tapete', x:4.5, z:3.55, ol:[4.5, 1.2], faz:'deita'}, {n:'telão', x:4.3, z:2.15, ol:[4.5, 1.2], faz:'senta'},
   {n:'café', x:7.4, z:-.35, ol:[7.6, -1.2], faz:'senta'}, {n:'janela', x:-7.9, z:.4, ol:[-9, .4], faz:'senta'},
-  {n:'estátua', x:ESTATUA.x - .95, z:ESTATUA.z - .2, ol:[ESTATUA.x, ESTATUA.z], faz:'senta'}, {n:'arquivos', x:7.4, z:1.3, ol:[7.9, .35], faz:'cheira'},
+  {n:'estátua', x:ESTATUA.x - 1.15, z:ESTATUA.z + .3, ol:[ESTATUA.x, ESTATUA.z], faz:'senta'}, {n:'arquivos', x:7.4, z:1.3, ol:[7.9, .35], faz:'cheira'},
   {n:'bola', bola:true, faz:'bola'}, {n:'pufe', x:.9, z:2.1, ol:[1.55, 2.5], faz:'deita'}, {n:'mesa', mesa:true, faz:'deita'}];
 const gpPerto = (x, z, r) => { for (const id in M) { const p = M[id]; if ((p.online || p.rota.length) && Math.hypot(p.x - x, p.z - z) < r) return true; } return false; };
 function gpRota(x, z){ const de = {x:GP.x, z:GP.z}, alvo = {x, z}, r = [];
@@ -1037,7 +1078,7 @@ function algoMexe(){ if (performance.now() < mexeAte || gpMexendo()) return true
   for (const m of MESAS) if (performance.now() - m.cadT < 4000) return true;
   return false; }
 function anima(){
-  requestAnimationFrame(anima);
+  requestAnimationFrame(anima); if (parado) return;
   const agoraQ = performance.now(), mexe = algoMexe(), fps = CAM ? 12 : mexe ? 60 : 30;
   if (agoraQ - ultQuadro < 1000 / fps - 3) return;
   const gasto = agoraQ - ultQuadro; ultQuadro = agoraQ; nQuadro++;
@@ -1114,10 +1155,11 @@ addEventListener('pointerup', e => { const a = arr; arr = null; if (!a || a.mov 
   const r = ren.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mouse, cam); const hits = ray.intersectObjects(S.children, true).filter(h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !(h.object.material && h.object.material.blending === T.AdditiveBlending); });
   const h0 = hits[0]; if (h0 && h0.object.userData.corpo != null) { const c = CORPOS[h0.object.userData.corpo]; chutar(c, c.x - cam.position.x + (Math.random() - .5) * 6, c.z - cam.position.z + (Math.random() - .5) * 6, c.tipo === 'bola' ? 5 : c.tipo === 'pufe' ? 6 : 4.5); $('pop').hidden = true; return; }
-  const hit = h0 && (h0.object.userData.pessoa || h0.object.userData.mural || h0.object.userData.cadeira || h0.object.userData.arquivos || h0.object.userData.estudio) ? h0 : h0 ? {object:{userData:{chao:true}}, point:h0.point} : null;
+  const hit = h0 && (h0.object.userData.pessoa || h0.object.userData.mural || h0.object.userData.elevador || h0.object.userData.noticias || h0.object.userData.cadeira || h0.object.userData.arquivos || h0.object.userData.estudio) ? h0 : h0 ? {object:{userData:{chao:true}}, point:h0.point} : null;
   $('pop').hidden = true;
   if (!hit) return;
   if (hit.object.userData.mural) { muralAba = 'time'; mural(); $('postits').hidden = false; $('mural-t').setAttribute('aria-expanded', 'true'); $('postits').querySelector('button')?.focus(); return; }
+  if (hit.object.userData.elevador) return irPara('agentes'); if (hit.object.userData.noticias) return irPara('noticias');
   if (hit.object.userData.pessoa) { if (hit.object.userData.pessoa !== EUID) popPessoa(hit.object.userData.pessoa, e.clientX, e.clientY); return; }
   if (hit.object.userData.estudio) { abrirEstudio(); EU.faz = 'andando'; rotaAte(EU, 4.5, 1.92, () => { EU.rot = Math.PI; EU.faz = 'no estúdio'; atualizar(); }); atualizar(); return; }
   if (hit.object.userData.arquivos) { abrirArquivos(); EU.faz = 'andando'; rotaAte(EU, 7.9, 1.5, () => { EU.rot = Math.PI; EU.faz = 'em pé'; atualizar(); }); atualizar(); return; }
@@ -1142,36 +1184,41 @@ function atualizar(){
     return `<div class="pessoa ${p.online ? '' : 'off'}"><span class="av" style="background:${p.v.camisa}">${p.ini}<i style="background:${s[1]}"></i></span>
       <div><b>${esc(p.nome)}${p.eu ? ' (você)' : ''}</b><span>${p.online ? `${s[0]} · ${fazTxt(p)}` : p.volta ? `Ausente · volta às ${hm(p.volta)}` : 'Ausente · fora do site'}</span></div>
       ${p.eu ? '' : `<div class="ac"><button type="button" data-dm="${p.id}" aria-label="Mensagem privada para ${esc(p.nome)}">${ic('chat')}</button><button type="button" data-cut="${p.id}" aria-label="Cutucar ${esc(p.nome)}">${ic('cutucar')}</button></div>`}</div>`; }).join('');
+  $('lista').innerHTML += `<h3 style="margin-top:18px">Robôs</h3><div class="pessoa">${avConv('robo')}<div><b>Robô das Notícias</b><span>Todo dia às ${horaTxt(ROBO.hora)}</span></div><div class="ac"><button type="button" data-dm="robo" aria-label="Conversar com o Robô das Notícias">${ic('chat')}</button></div></div>`;
   listaConv(); }
 $('lista').addEventListener('click', e => { const d = e.target.closest('[data-dm]'), c = e.target.closest('[data-cut]');
   if (d) abrirConv(d.dataset.dm); if (c) enviarMsg(c.dataset.cut, {tipo:'cutucar', texto:'te cutucou'}); });
 
 /* ---------------- conversas: grupo e privadas ---------------- */
 const hora = () => new Date().toTimeString().slice(0, 5);
-const CONV = {grupo:[]}, NL = {grupo:0};
+const CONV = {grupo:[], robo:[]}, NL = {grupo:0, robo:0};
 for (const id in M) if (id !== EUID) { CONV[id] = []; NL[id] = 0; }
 const hm2 = iso => new Date(iso).toTimeString().slice(0, 5);
 function deLinha(r){ const a = r.tipo === 'arquivo' ? ARQ_POR_ID(r.arquivo_id) : null;
   return {id:r.id, de:r.de, hora:hm2(r.criado_em), texto:r.texto, tipo:r.tipo === 'texto' || r.tipo === 'arquivo' ? undefined : r.tipo, arquivo:a ? {id:a.id, nome:a.nome, tam:a.tam} : r.tipo === 'arquivo' ? {nome:r.texto || 'arquivo', tam:''} : null}; }
 const convDe = r => r.para ? (r.de === EUID ? r.para : r.de) : 'grupo';
 let aberta = null;
-const nomeConv = k => k === 'grupo' ? 'Grupo da Legacy' : (M[k] ? M[k].nome : 'Alguém');
-function avConv(k){ return k === 'grupo' ? `<span class="av grupo">L</span>` : `<span class="av" style="background:${M[k].v.camisa}">${M[k].ini}<i style="background:${M[k].online ? STATUS.disp[1] : STATUS.ausente[1]}"></i></span>`; }
+const nomeConv = k => k === 'grupo' ? 'Grupo da Legacy' : k === 'robo' ? 'Robô das Notícias' : (M[k] ? M[k].nome : 'Alguém');
+const ROSTO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5V2.5" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="2.6" r="1.6" fill="#FFC94D"/><rect x="3.5" y="5" width="17" height="14" rx="6" fill="#F4F6F8"/><rect x="6" y="8.5" width="12" height="7" rx="3.5" fill="#07090D"/><circle cx="9.7" cy="12" r="1.3" fill="#8FC7FF"/><circle cx="14.3" cy="12" r="1.3" fill="#8FC7FF"/></svg>';
+function avConv(k){ return k === 'robo' ? `<span class="av" style="background:linear-gradient(135deg,#1B3A9E,#6A35C9)">${ROSTO}<i style="background:${STATUS.disp[1]}"></i></span>` : k === 'grupo' ? `<span class="av grupo">L</span>` : `<span class="av" style="background:${M[k].v.camisa}">${M[k].ini}<i style="background:${M[k].online ? STATUS.disp[1] : STATUS.ausente[1]}"></i></span>`; }
 function previaMsg(m){ if (!m) return 'Nenhuma mensagem ainda'; const q = m.de === EUID ? 'Você: ' : (M[m.de] ? M[m.de].nome.split(' ')[0] + ': ' : '');
   return q + (m.arquivo ? 'Arquivo: ' + m.arquivo.nome : m.texto); }
 function listaConv(){
-  const ks = ['grupo', ...Object.keys(M).filter(k => !M[k].eu)];
+  const ks = ['grupo', 'robo', ...Object.keys(M).filter(k => !M[k].eu)];
   $('conv-lista').innerHTML = ks.map(k => { const u = CONV[k][CONV[k].length - 1];
-    return `<button type="button" class="conv" data-conv="${k}">${avConv(k)}<span class="cv-t"><b>${k === 'grupo' ? ic('time') + ' ' : ic('cadeado') + ' '}${esc(nomeConv(k))}</b><span>${esc(previaMsg(u))}</span></span><span class="cv-d">${u ? u.hora : ''}${NL[k] ? `<i>${NL[k]}</i>` : ''}</span></button>`; }).join('');
+    return `<button type="button" class="conv" data-conv="${k}">${avConv(k)}<span class="cv-t"><b>${k === 'grupo' ? ic('time') + ' ' : k === 'robo' ? '' : ic('cadeado') + ' '}${esc(nomeConv(k))}</b><span>${esc(previaMsg(u))}</span></span><span class="cv-d">${u ? u.hora : ''}${NL[k] ? `<i>${NL[k]}</i>` : ''}</span></button>`; }).join('');
   const tot = Object.values(NL).reduce((a, b) => a + b, 0); $('n-conv').textContent = tot || ''; $('n-conv').classList.toggle('alerta', tot > 0); }
 $('conv-lista').addEventListener('click', e => { const b = e.target.closest('[data-conv]'); if (b) abrirConv(b.dataset.conv); });
-function abrirConv(k){ aba('conv'); aberta = k; NL[k] = 0; $('conv-lista').hidden = true; $('conv-fio').hidden = false;
+$('gav').onclick = () => document.body.classList.toggle('gaveta'); $('gav-f').onclick = () => document.body.classList.remove('gaveta');
+function abrirConv(k){ document.body.classList.add('gaveta'); aba('conv'); aberta = k; NL[k] = 0; $('conv-lista').hidden = true; $('conv-fio').hidden = false;
   $('fio-av').outerHTML = avConv(k).replace('class="av', 'id="fio-av" class="av');
   $('fio-nome').textContent = nomeConv(k);
   cabecalhoFio();
-  $('texto').placeholder = k === 'grupo' ? 'Mensagem para o grupo' : `Mensagem para ${M[k].nome}`;
+  $('texto').placeholder = k === 'robo' ? 'Pergunte: petróleo, 28/12, cripto…' : k === 'grupo' ? 'Mensagem para o grupo' : `Mensagem para ${M[k].nome}`;
+  document.querySelector('.clip').style.display = k === 'robo' ? 'none' : ''; if (k === 'robo') roboLido();
   fio(); listaConv(); setTimeout(() => $('texto').focus(), 0); }
 function cabecalhoFio(){ if (!aberta) return; const k = aberta;
+  if (k === 'robo') { $('fio-sub').textContent = `Manda as notícias todo dia às ${horaTxt(ROBO.hora)}`; $('fio-sub').classList.remove('dig'); return; }
   const dig = k === 'grupo' ? Object.values(M).filter(p => !p.eu && performance.now() < (p.digAte || 0)).map(p => p.nome) : (performance.now() < (M[k].digAte || 0) ? [M[k].nome] : []);
   $('fio-sub').textContent = dig.length ? `${dig.join(', ')} ${dig.length > 1 ? 'estão' : 'está'} digitando…` : k === 'grupo' ? 'Todos do time veem' : 'Privada · só vocês dois veem' + (M[k].online ? '' : ` · ${M[k].nome} está ausente, vai ver quando entrar`);
   $('fio-sub').classList.toggle('dig', dig.length > 0); }
@@ -1179,25 +1226,77 @@ $('texto').addEventListener('input', () => { if ($('texto').value) digitar(EU); 
 $('voltar').onclick = () => { aberta = null; $('conv-fio').hidden = true; $('conv-lista').hidden = false; listaConv(); };
 function fio(){ if (!aberta) return;
   $('msgs').innerHTML = CONV[aberta].map(m => { const eu = m.de === EUID;
-    const corpo = m.arquivo ? `<a class="anexo" href="#" data-arq-id="${m.arquivo.id || ''}">${ic('clip')} <b>${esc(m.arquivo.nome)}</b><span>${m.arquivo.tam}</span></a>` : `${m.tipo === 'reuniao' ? ic('reuniao') + ' ' : m.tipo === 'cutucar' ? ic('cutucar') + ' ' : ''}${esc(m.texto)}`;
-    return `<div class="msg ${eu ? 'eu' : ''} ${m.tipo === 'reuniao' ? 'reuniao' : ''}"><div class="q">${eu ? 'Você' : `<b>${esc(M[m.de] ? M[m.de].nome : 'Alguém')}</b>`} · ${m.hora}</div><div class="t">${corpo}</div></div>`; }).join('')
-    || `<p class="vazio">${aberta === 'grupo' ? 'Nenhuma mensagem no grupo ainda.' : `Comece uma conversa privada com ${esc(M[aberta].nome)}.`}</p>`;
+    const corpo = m.arquivo ? `<a class="anexo" href="#" data-arq-id="${m.arquivo.id || ''}">${ic('clip')} <b>${esc(m.arquivo.nome)}</b><span>${m.arquivo.tam}</span></a>` : `${m.tipo === 'reuniao' ? ic('reuniao') + ' ' : m.tipo === 'cutucar' ? ic('cutucar') + ' ' : ''}${comLink(m.texto)}${m.extra || ''}`;
+    return `<div class="msg ${eu ? 'eu' : ''} ${m.tipo === 'reuniao' ? 'reuniao' : ''}"><div class="q">${eu ? 'Você' : `<b>${esc(m.de === 'robo' ? nomeConv('robo') : M[m.de] ? M[m.de].nome : 'Alguém')}</b>`} · ${m.hora}</div><div class="t">${corpo}</div></div>`; }).join('')
+    || `<p class="vazio">${aberta === 'grupo' ? 'Nenhuma mensagem no grupo ainda.' : `Comece uma conversa privada com ${esc(nomeConv(aberta))}.`}</p>`;
   $('msgs').scrollTop = 1e6; }
-$('msgs').addEventListener('click', e => { const a = e.target.closest('[data-arq-id]'); if (!a) return; e.preventDefault(); abrirArq(ARQ_POR_ID(+a.dataset.arqId)); });
+$('msgs').addEventListener('click', e => { if (roboClique(e)) return; const a = e.target.closest('[data-arq-id]'); if (!a) return; e.preventDefault(); abrirArq(ARQ_POR_ID(+a.dataset.arqId)); });
 function enviarMsg(k, m, de = EUID){ if (de !== EUID) { chegou(k, de, m); return; }
+  if (k === 'robo') return roboPergunta(m.texto || '');
   const loc = {de:EUID, hora:hora(), ...m}; CONV[k].push(loc); if (aberta === k) fio(); listaConv();
   if (m.tipo === 'cutucar') toast(`Você cutucou ${M[k].nome}`, 'Aparece como notificação no computador dele.');
   sb.from('mensagens').insert({para:k === 'grupo' ? null : k, texto:m.arquivo ? m.arquivo.nome : (m.texto || ''), tipo:m.tipo || (m.arquivo ? 'arquivo' : 'texto'), arquivo_id:m.arquivo ? m.arquivo.id : null})
     .select('id').single().then(({data, error}) => { if (error) toast('Não deu para enviar', 'A mensagem não saiu. Confira a internet e tente de novo.'); else loc.id = data.id; }); }
 function chegou(k, de, m){ if (!CONV[k]) { CONV[k] = []; NL[k] = 0; } CONV[k].push({de, hora:hora(), ...m});
   const vendo = aberta === k && !$('painel-conv').hidden; if (!vendo) NL[k]++; if (aberta === k) fio(); listaConv();
-  const nd = M[de] ? M[de].nome : 'Alguém', titulo = m.tipo === 'reuniao' ? `${nd} chamou uma reunião` : m.tipo === 'cutucar' ? `${nd} te cutucou` : k === 'grupo' ? `${nd} no grupo` : `${nd} · mensagem privada`;
+  const nd = de === 'robo' ? nomeConv('robo') : M[de] ? M[de].nome : 'Alguém', titulo = de === 'robo' ? nd : m.tipo === 'reuniao' ? `${nd} chamou uma reunião` : m.tipo === 'cutucar' ? `${nd} te cutucou` : k === 'grupo' ? `${nd} no grupo` : `${nd} · mensagem privada`;
   const texto = m.arquivo ? 'Arquivo: ' + m.arquivo.nome : m.texto;
   tocar(m.tipo || 'msg'); if (!vendo) toast(titulo, texto, k);
-  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(titulo, {body:texto}); } catch (_) {} }
+  try { if ('Notification' in window && Notification.permission === 'granted' && (document.hidden || !topoFoco())) { const n = new Notification(titulo, {body:texto, icon:'img/app-192.png', tag:'legacy-' + k}); n.onclick = () => { try { top.legacyApp ? top.legacyApp.abrir() : top.focus(); } catch (_) { focus(); } if (NO_APP) irPara('time'); abrirConv(k); n.close(); }; } } catch (_) {} }
 $('envia').addEventListener('submit', e => { e.preventDefault(); const t = $('texto').value.trim(); if (!t || !aberta) return; enviarMsg(aberta, {texto:t}); $('texto').value = ''; });
 const tamTxt = n => n > 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
 $('anexo').addEventListener('change', e => { if (e.target.files.length && aberta) telaEnvio(e.target.files, aberta); e.target.value = ''; });
+
+/* ---------------- Robô das Notícias: um contato como qualquer outro ---------------- */
+// As edições ficam na tabela "noticias" do banco. O robô grava uma por dia, no horário da tabela "robo_config", e todo mundo recebe a mensagem.
+// As respostas são buscas no arquivo: não usam IA nenhuma.
+const ROBO = {ed:[], hora:'20:00'}, ASSUNTO = {brasil:['Brasil', '#5AA9FF'], internacional:['Internacional', '#8093FF'], commodities:['Commodities', '#A98BFF'], cripto:['Criptomoedas', '#D08BFF']};
+const horaTxt = h => { const [a, b] = String(h).split(':'); return +a + 'h' + (b && b !== '00' ? b : ''); }, ddmm = d => `${d.slice(8)}/${d.slice(5, 7)}`;
+const comLink = t => esc(t || '').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">abrir a notícia</a>`);
+const semAcento = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const todasDe = e => Object.keys(ASSUNTO).flatMap(k => (e.dados.topicos[k] || []).map(n => ({...n, k, dia:e.dia})));
+const bt = (attr, t) => `<button type="button" ${attr}>${esc(t)}</button>`, linhaBt = l => `<span class="rb-b">${l.join('')}</span>`;
+const resumoInd = d => { const l = d.indicadores || [], f = d.focus; return (f ? `<span style="--c:#8093FF"><b>Boletim Focus</b>${esc(f.frase)}</span>` : '') + l.slice(0, 3).map(i => `<span style="--c:#A98BFF"><b>${esc(i.nome)}${i.atual ? ' · ' + esc(i.atual) : ''}</b>${esc(i.veredito)}${i.bolsa ? `: bolsa ${i.bolsa.var > 0 ? '+' : i.bolsa.var < 0 ? '−' : ''}${Math.abs(i.bolsa.var).toFixed(2).replace('.', ',')}%${i.bolsa.tipo === 'dia' ? ' no dia' : i.bolsa.tipo === 'abertura' ? ' até o começo do pregão' : ' logo depois'}` : ''}${d.indicadores_dia !== d.dia ? ` (${ddmm(d.indicadores_dia)})` : ''}</span>`).join(''); };
+const cartao = e => { const n = todasDe(e); return `<span class="rb-c">${(e.dados.destaques || []).slice(0, 3).map(x => `<span style="--c:${ASSUNTO[x.topico][1]}"><b>${ASSUNTO[x.topico][0]}</b>${esc(x.t)}</span>`).join('')}${resumoInd(e.dados)}</span><button type="button" class="rb-abre" data-edicao="${e.dia}">Abrir as ${n.length} notícias</button>`; };
+const msgEdicao = e => ({de:'robo', hora:`${ddmm(e.dia)} ${hm2(e.criado_em)}`, texto:`Notícias de ${ddmm(e.dia)}`, extra:cartao(e)});
+const roboLido = () => { NL.robo = 0; try { if (ROBO.ed[0]) localStorage.setItem('legacy-robo-visto', ROBO.ed[0].dia); } catch (_) {} };
+const roboFala = (texto, extra) => { CONV.robo.push({de:'robo', hora:hora(), texto, extra}); if (aberta === 'robo') fio(); listaConv(); };
+const listaNot = l => `<span class="rb-n">${l.slice(0, 6).map(n => `<a href="${/^https:\/\//.test(n.fontes[0].url) ? esc(n.fontes[0].url) : '#'}" target="_blank" rel="noopener" style="--c:${ASSUNTO[n.k][1]}">${esc(n.t)}<small>${ddmm(n.dia)} · ${esc(n.fontes[0].nome)}</small></a>`).join('')}</span>`;
+const SUGESTOES = () => linhaBt([bt('data-diga="última edição"', 'Última edição'), bt('data-diga="indicadores"', 'Indicadores'), bt('data-diga="focus"', 'Focus'), bt('data-diga="edições antigas"', 'Edições antigas'), bt('data-diga="mudar horário"', 'Mudar horário'), ...('Notification' in window && Notification.permission === 'default' ? [bt('data-avisos="1"', 'Ligar avisos do navegador')] : [])]);
+function roboPergunta(txt){ txt = txt.trim(); if (!txt) return; CONV.robo.push({de:EUID, hora:hora(), texto:txt}); if (aberta === 'robo') fio(); listaConv(); setTimeout(() => roboResponde(txt), 350); }
+function roboResponde(txt){ const q = semAcento(txt), antigas = () => linhaBt(ROBO.ed.slice(0, 12).map(e => bt(`data-edicao="${e.dia}"`, ddmm(e.dia))));
+  if (!ROBO.ed.length && !/horario/.test(q)) return roboFala('Ainda não guardei nenhuma edição. A primeira chega às ' + horaTxt(ROBO.hora) + '.');
+  if (/horario|que horas|mandar? as|enviar? as/.test(q)) { const h = q.match(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/); if (h && +h[1] < 24 && +(h[2] || 0) < 60) return roboHora(`${h[1].padStart(2, '0')}:${h[2] || '00'}`);
+    return roboFala(`Hoje eu mando às ${horaTxt(ROBO.hora)}. Escolha um horário ou escreva, por exemplo, "horário 21h30". A mudança vale para todo mundo.`, linhaBt(['07:00', '12:00', '18:30', '20:00', '22:00'].map(x => bt(`data-hora="${x}"`, horaTxt(x))))); }
+  if (/^(oi|ola|ajuda|bom dia|boa tarde|boa noite|menu)\b/.test(q)) return roboFala('Oi! Eu guardo todas as edições. Pergunte por um dia ("28/12", "ontem"), um assunto ("cripto") ou uma palavra ("petróleo").', SUGESTOES());
+  if (/antig|arquivo|edicoes|lista/.test(q)) return roboFala('Estas são as edições guardadas:', antigas());
+  if (/\bfocus\b/.test(q)) { const e = ROBO.ed.find(x => x.dados.focus); return e ? roboFala(`Focus na edição de ${ddmm(e.dia)}. Ele sai toda segunda.`, `<span class="rb-c">${resumoInd({...e.dados, indicadores:[]})}</span><button type="button" class="rb-abre" data-edicao="${e.dia}">Ver os números do Focus</button>`) : roboFala('Ainda não guardei nenhum Focus. Ele entra na edição de segunda.'); }
+  if (/indicador|mexeu|mexeram/.test(q)) { const e = ROBO.ed.find(x => (x.dados.indicadores || []).length); return e ? roboFala(`Indicadores de ${ddmm(e.dados.indicadores_dia || e.dia)}:`, `<span class="rb-c">${resumoInd({...e.dados, focus:null, dia:e.dados.indicadores_dia})}</span><button type="button" class="rb-abre" data-edicao="${e.dia}">Ver como foi medido</button>`) : roboFala('Ainda não guardei nenhum indicador.'); }
+  if (/ultima/.test(q)) return roboFala(`Notícias de ${ddmm(ROBO.ed[0].dia)}`, cartao(ROBO.ed[0]));
+  // dia
+  const p = new Date(Date.now() - 3 * 36e5), iso = d => d.toISOString().slice(0, 10), menos = n => iso(new Date(+p - n * 864e5)); let dia = null, m = q.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  if (m) { const mm = m[2].padStart(2, '0'), dd = m[1].padStart(2, '0'); dia = m[3] ? `${m[3].length === 2 ? '20' + m[3] : m[3]}-${mm}-${dd}` : (`${p.getUTCFullYear()}-${mm}-${dd}` > iso(p) ? p.getUTCFullYear() - 1 : p.getUTCFullYear()) + `-${mm}-${dd}`; }
+  else if (/anteontem/.test(q)) dia = menos(2); else if (/ontem/.test(q)) dia = menos(1); else if (/\bhoje\b/.test(q)) dia = menos(0);
+  else { const s = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'].findIndex(x => q.includes(x)); if (s >= 0) dia = menos((p.getUTCDay() - s + 7) % 7); }
+  let base = ROBO.ed; if (dia) { base = ROBO.ed.filter(e => e.dia === dia); if (!base.length) return roboFala(dia === menos(0) ? `A edição de hoje ainda não saiu. Ela chega às ${horaTxt(ROBO.hora)}.` : `Não tenho edição de ${ddmm(dia)}. Estas eu tenho:`, dia === menos(0) ? '' : antigas()); }
+  const VZ = new Set('o a os as um uma de do da dos das em no na nos nas que e sobre para pra por com me mostra mostre manda mande ver quero queria tem teve saiu saiu? noticia noticias edicao dia hoje ontem anteontem segunda terca quarta quinta sexta sabado domingo feira qual quais foi foram aconteceu'.split(' '));
+  const pal = q.replace(/\d{1,2}\/\d{1,2}(\/\d+)?/g, ' ').split(/[^a-z0-9]+/).filter(x => x.length > 1 && !VZ.has(x));
+  const dito = txt.split(/[^\p{L}\d]+/u).filter(x => pal.includes(semAcento(x))).join(' ');
+  if (!pal.length) return dia ? roboFala(`Notícias de ${ddmm(dia)}`, cartao(base[0])) : roboFala('Não entendi. Pergunte por um dia, um assunto ou uma palavra.', SUGESTOES());
+  const ass = {brasil:'brasil', internacional:'internacional', mundo:'internacional', commodities:'commodities', commodity:'commodities', cripto:'cripto', criptomoeda:'cripto', criptomoedas:'cripto'}, k = pal.length === 1 && ass[pal[0]];
+  const l = base.flatMap(todasDe), r = k ? l.filter(n => n.k === k) : l.map(n => ({n, p:pal.filter(w => semAcento(`${n.t} ${n.tema}`).includes(w.length > 5 ? w.slice(0, -1) : w)).length})).filter(x => x.p).sort((a, b) => b.p - a.p || (a.n.dia < b.n.dia ? 1 : -1)).map(x => x.n);
+  roboFala(r.length ? `Achei ${r.length} ${r.length > 1 ? 'notícias' : 'notícia'} de ${k ? ASSUNTO[k][0] : dito}${r.length > 6 ? '. As 6 principais' : ''}:` : `Não achei nada de "${dito}" ${dia ? 'em ' + ddmm(dia) : `nas ${ROBO.ed.length} edições guardadas`}.`, r.length ? listaNot(r) : ''); }
+async function roboHora(h){ const {error} = await sb.from('robo_config').update({hora:h, mudado_por:EUID, mudado_em:new Date().toISOString()}).eq('id', 1); if (error) return roboFala('Não consegui mudar o horário. Tente de novo daqui a pouco.'); ROBO.hora = h; cabecalhoFio(); atualizar(); roboFala(`Combinado: vou mandar todo dia às ${horaTxt(h)}, para todo mundo.`); }
+function roboClique(e){ const b = e.target.closest('[data-edicao],[data-diga],[data-hora],[data-avisos]'); if (!b) return false; const d = b.dataset;
+  if (d.edicao) irPara('noticias', d.edicao); else if (d.diga) roboPergunta(d.diga); else if (d.hora) roboHora(d.hora);
+  else Notification.requestPermission().then(r => roboFala(r === 'granted' ? 'Avisos ligados neste navegador.' : 'O navegador não deixou ligar os avisos.')).catch(() => roboFala('O navegador não deixou ligar os avisos.')); return true; }
+function roboNova(r){ if (!r || ROBO.ed.some(e => e.dia === r.dia)) return; ROBO.ed.unshift(r); ROBO.ed.sort((a, b) => a.dia < b.dia ? 1 : -1); telaNoticias(ROBO.ed[0].dados); if (!CAM && !EDITOR) { chegou('robo', 'robo', msgEdicao(r)); if (aberta === 'robo') roboLido(); } }
+async function roboCarrega(){ const [a, c] = await Promise.all([sb.from('noticias').select('*').order('dia', {ascending:false}).limit(120), sb.from('robo_config').select('*').eq('id', 1).maybeSingle()]);
+  if (c.data) ROBO.hora = String(c.data.hora).slice(0, 5); ROBO.ed = (a.data || []).filter(e => e.dados && e.dados.topicos); CONV.robo = ROBO.ed.slice(0, 5).reverse().map(msgEdicao); telaNoticias(ROBO.ed[0] ? ROBO.ed[0].dados : null);
+  let visto = null; try { visto = localStorage.getItem('legacy-robo-visto'); } catch (_) {} if (!visto) roboLido();
+  else if (ROBO.ed[0] && ROBO.ed[0].dia > visto && !CAM) { NL.robo = ROBO.ed.filter(e => e.dia > visto).length; toast('Robô das Notícias', `Notícias de ${ddmm(ROBO.ed[0].dia)} esperando você`, 'robo'); }   // quem estava fora fica sabendo ao entrar
+  atualizar(); }
+addEventListener('message', e => { if (e.source === parent && e.data && e.data.tipo === 'legacy-compartilhar' && typeof e.data.texto === 'string') enviarMsg('grupo', {texto:e.data.texto.slice(0, 600)}); });
 
 /* ---------------- reunião ---------------- */
 function reuniaoTodos(){
@@ -1308,7 +1407,7 @@ function colarNoMonitor(p, n){
 function colarNoMural(p, a){ const vis = AVISOS.filter(x => !x.feito && (!x.vale || x.vale())), sl = slotMundo(Math.min(17, vis.indexOf(a)));
   if (!p.online) { mural(); return; }
   a.pendente = true; mural(); const voltar = p.sentado && p.lugar === 'mesa';
-  p.faz = 'indo ao mural'; rotaAte(p, -W / 2 + .78, Math.max(QZ - QW / 2 + .3, Math.min(QZ + QW / 2 - .3, sl.z)), () => { p.rot = -Math.PI / 2; p.faz = 'colando um post-it no mural'; p.pondo = performance.now() + 1500; atualizar();
+  p.faz = 'indo ao mural'; rotaAte(p, XE + .78, Math.max(QZ - QW / 2 + .3, Math.min(QZ + QW / 2 - .3, sl.z)), () => { p.rot = -Math.PI / 2; p.faz = 'colando um post-it no mural'; p.pondo = performance.now() + 1500; atualizar();
     setTimeout(() => { a.pendente = false; mural(); tocar('msg'); }, 850);
     setTimeout(() => { p.pondo = 0; if (voltar) irMesa(p); else { p.faz = 'em pé'; atualizar(); } }, 1700); }); atualizar(); }
 function mural(){
@@ -1373,9 +1472,9 @@ function quadro3d(vis){ const g = quadroTex.c.getContext('2d'); g.drawImage(cort
     for (const w of ws) { if ((l + w).length > 15) { g.fillText(l, -60, yy); yy += 20; l = ''; if (yy > 54) break; } l += w + ' '; } if (yy <= 54) g.fillText(l, -60, yy);
     g.font = '13px Inter'; g.fillStyle = 'rgba(27,26,22,.6)'; g.fillText(String(a.quem), -60, 66); g.restore(); });
   quadroTex.t.needsUpdate = true; }
-{ const q = new T.Mesh(new T.PlaneGeometry(QW, QH), new T.MeshStandardMaterial({map:quadroTex.t, roughness:.9})); q.position.set(-W / 2 + .15, QY, QZ); q.rotation.y = Math.PI / 2; q.userData.mural = true; S.add(q);
-  caixa(.1, QH + .16, QW + .16, mat('#2A1E12', {roughness:.7}), -W / 2 + .03, QY, QZ); caixa(.14, .05, QW * .9, aco, -W / 2 + .1, QY - QH / 2 - .06, QZ);
-  const luzQ = new T.SpotLight(0xfff1dc, .9, 6, .7, .5); luzQ.position.set(-6.4, 3.2, QZ); luzQ.target.position.set(-W / 2, QY, QZ); S.add(luzQ, luzQ.target); }
+{ const q = new T.Mesh(new T.PlaneGeometry(QW, QH), new T.MeshStandardMaterial({map:quadroTex.t, roughness:.9})); q.position.set(XE + .15, QY, QZ); q.rotation.y = Math.PI / 2; q.userData.mural = true; S.add(q);
+  caixa(.1, QH + .16, QW + .16, mat('#2A1E12', {roughness:.7}), XE + .03, QY, QZ); caixa(.14, .05, QW * .9, aco, XE + .1, QY - QH / 2 - .06, QZ);
+  const luzQ = new T.SpotLight(0xfff1dc, .9, 6, .7, .5); luzQ.position.set(-6.4, 3.2, QZ); luzQ.target.position.set(XE, QY, QZ); S.add(luzQ, luzQ.target); }
 
 /* ---------------- som das notificações ---------------- */
 let somOn = true, actx = null;
@@ -1690,6 +1789,8 @@ if (!EDITOR) {
         if (p && p.online && !CAM) colarNoMural(p, a); else mural(); if (!CAM) toast(`${a.quem} colou um aviso no mural`, a.txt); }
       else if (t === 'UPDATE') { const a = AVISOS.find(x => x.dbid === r.id); if (a && a.feito !== r.feito) { a.feito = r.feito; mural(); } }
       else if (t === 'DELETE') { const a = AVISOS.find(x => x.dbid === (o && o.id)); if (a) { a.feito = true; mural(); } } })
+    .on('postgres_changes', {event:'INSERT', schema:'public', table:'noticias'}, ({new:r}) => roboNova(r))
+    .on('postgres_changes', {event:'UPDATE', schema:'public', table:'robo_config'}, ({new:r}) => { if (r) { ROBO.hora = String(r.hora).slice(0, 5); atualizar(); cabecalhoFio(); } })
     .on('postgres_changes', {event:'*', schema:'public', table:'posts'}, () => { clearTimeout(window.__estT); window.__estT = setTimeout(carregarEstudio, 400); })
     .on('postgres_changes', {event:'*', schema:'public', table:'arquivos'}, ({eventType:t, new:r, old:o}) => {
       if (t === 'INSERT' && r.de !== EUID && !ARQ_POR_ID(r.id)) { ARQ.unshift(deArq(r)); arquivos(); }
@@ -1698,7 +1799,7 @@ if (!EDITOR) {
   setInterval(retrack, 3000);
 }
 
-atualizar(); mural(); if (!EDITOR) anima();
+roboCarrega(); atualizar(); mural(); if (!EDITOR) anima();
 })();
 </script>
 </body>

@@ -508,7 +508,7 @@ $('drop').addEventListener('click', e => { const b = e.target.closest('[data-ir]
 // ---------- Login e senha ----------
 $('f-login').addEventListener('submit', async e => { e.preventDefault(); msg('m-login', 'Entrando…');
   const {error} = await sb.auth.signInWithPassword({email:$('l-email').value.trim(), password:$('l-senha').value});
-  if (error) return msg('m-login', 'E-mail ou senha incorretos.', 'err'); msg('m-login', ''); iniciar(); });
+  if (error) return msg('m-login', 'E-mail ou senha incorretos.', 'err'); msg('m-login', ''); if (/[?&]de=sala/.test(location.search)) return location.replace('app.html#time'); iniciar(); });
 $('esqueci').addEventListener('click', async () => { const email = $('l-email').value.trim();
   if (!email) return msg('m-login', 'Escreva seu e-mail no campo acima e clique de novo.', 'err');
   const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala da Legacy</title>
+<link rel="manifest" href="sala.webmanifest"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B0D10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* a casca do aplicativo: a mesma barra em todos os andares; cada vista fica carregada, então trocar é instantâneo */
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07090D;color:#F4F6F8;font:600 14px/1.3 Inter,system-ui,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh}
+nav{display:flex;align-items:center;gap:4px;padding:6px 12px;background:#0B0D10;border-bottom:1px solid #252B35}
+nav b{font:700 16px 'Space Grotesk',sans-serif;margin-right:14px;white-space:nowrap}nav b span{color:#4DA3FF}
+nav button,nav a{text-decoration:none;border:0;background:none;color:#98A2AF;font:inherit;cursor:pointer;min-height:40px;padding:0 14px;border-radius:10px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+nav button:hover,nav a:hover{color:#fff}nav button[aria-current]{background:#13213D;color:#fff}nav button:focus-visible{outline:2px solid #fff}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav [aria-current] svg{stroke:#4DA3FF}
+nav a{margin-left:auto}nav a:focus-visible{outline:2px solid #fff}
+main{position:relative;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#07090D;opacity:0;visibility:hidden;transition:opacity .16s ease-out,visibility 0s .16s}
+iframe.on{opacity:1;visibility:visible;transition:opacity .16s ease-out}
+@media(max-width:700px){.app{grid-template-rows:minmax(0,1fr) auto}nav{order:2;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border:0;border-top:1px solid #252B35;justify-content:space-around}nav a{margin:0}nav b{display:none}nav button,nav a{flex-direction:column;gap:2px;font-size:12px;padding:6px 10px;min-height:50px;flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){iframe{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Lugares da Legacy"><b>LEGACY <span>RESEARCH</span></b>
+<button type="button" data-v="predio"><svg viewBox="0 0 24 24"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h2M7 12h2M7 16h2M16 13h1M16 17h1"/></svg>Prédio</button>
+<button type="button" data-v="time"><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15.5 5.3a3 3 0 010 5.4M17 14c1.9.5 3.2 2.3 3.6 4.8"/></svg>Time</button>
+<button type="button" data-v="agentes"><svg viewBox="0 0 24 24"><path d="M5 9h14v9H5zM12 9V5M9 13v1M15 13v1M12 5h.01M3 12v3M21 12v3"/></svg>Agentes</button>
+<a href="team.html"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg>Site do team</a></nav>
+<main id="palco">
+<iframe id="f-andar" title="Prédio e andar dos agentes" data-src="andar.html?app=1"></iframe>
+<iframe id="f-sala" title="Sala do time" data-src="sala.html?app=1"></iframe>
+<iframe id="f-noticias" title="Notícias do dia" data-src="noticias.html?app=1"></iframe>
+</main></div>
+<script>{
+const VISTAS = {predio:'f-andar', agentes:'f-andar', time:'f-sala', noticias:'f-noticias'}, quadros = [...document.querySelectorAll('iframe')], botoes = [...document.querySelectorAll('[data-v]')];
+let atual = null, volta = 'time', pedido = null, escondida = false;
+const diz = (f, m) => { try { f.contentWindow.postMessage(m, '*'); } catch (_) {} };
+const carrega = f => { if (f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; } };
+const estado = (f, ja) => { diz(f, {tipo:'legacy-pausa', v:escondida || !f.classList.contains('on')}); if (f.id === 'f-andar' && VISTAS[atual] === 'f-andar') diz(f, {tipo:'legacy-vista', predio:atual === 'predio', ja}); };
+function ir(v, dia){ if (v === 'voltar') v = volta; if (v === 'noticias') { if (atual && atual !== 'noticias') volta = atual; pedido = {tipo:'legacy-edicao', dia:dia || null}; diz(document.getElementById('f-noticias'), pedido); } if (!VISTAS[v]) v = 'predio'; if (v === atual) return; const antes = atual && VISTAS[atual]; atual = v; const alvo = document.getElementById(VISTAS[v]); carrega(alvo);
+  for (const f of quadros) { f.classList.toggle('on', f === alvo); f.inert = f !== alvo; estado(f, antes !== VISTAS[v]); }
+  for (const b of botoes) b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v); }
+for (const f of quadros) f.addEventListener('load', () => { if (f.dataset.src) return; estado(f, true); if (f.id === 'f-noticias' && pedido) diz(f, pedido); });
+for (const b of botoes) b.onclick = () => ir(b.dataset.v);
+addEventListener('message', e => { if (e.data && e.data.tipo === 'legacy-ir' && quadros.some(f => f.contentWindow === e.source)) ir(e.data.para, e.data.dia);
+  if (e.data && e.data.tipo === 'legacy-compartilhar' && e.source === document.getElementById('f-noticias').contentWindow) diz(document.getElementById('f-sala'), e.data); });
+// o programa do Windows avisa quando a janela some: as cenas param, mas as mensagens continuam chegando
+window.legacyJanela = v => { escondida = !v; quadros.forEach(f => diz(f, {tipo:'legacy-pausa', v:escondida || !f.classList.contains('on')})); };
+addEventListener('hashchange', () => ir(location.hash.slice(1)));
+ir(location.hash.slice(1) || 'time');
+setTimeout(() => quadros.forEach((f, i) => setTimeout(() => carrega(f), i * 900)), 1800);   // deixa os outros andares prontos, para a troca ser na hora
+}</script>
+</body></html>

@@ -3,7 +3,7 @@
   "short_name": "Sala Legacy",
   "description": "O escritório virtual do time da Legacy Research.",
   "id": "/sala.html",
-  "start_url": "/sala.html",
+  "start_url": "/app.html#time",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0B0D10",
