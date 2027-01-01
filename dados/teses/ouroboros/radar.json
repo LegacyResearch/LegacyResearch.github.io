@@ -1,51 +1,51 @@
 {
-  "atualizado": "2026-12-31",
-  "proxima": "2027-01-03",
-  "nota": "Notícias desde 28/12. A cada 3 dias entram notícias novas.",
+  "atualizado": "2027-01-01",
+  "proxima": "2027-01-04",
+  "nota": "Notícias desde 30/12. A cada 3 dias entram notícias novas.",
   "a_favor": [
     {
-      "data": "2026-12-30",
-      "fonte": "AP, via Yahoo Finance",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214225572.html",
-      "titulo": "Nasdaq cai 0,8% puxada por tecnologia e Nvidia",
-      "porque": "Terceira queda seguida, com a Nvidia recuando 2,5% e a Nasdaq perdendo 1,8% na semana. <b>A vantagem da Nasdaq sobre o marco zero encolheu para uns 2%</b>."
-    },
-    {
-      "data": "2026-12-29",
-      "fonte": "Yahoo Finance (TIKR)",
-      "url": "https://finance.yahoo.com/technology/ai/articles/opinion-ai-trade-looks-awfully-185025919.html",
-      "titulo": "Meta queima caixa e credores já ficam com o pé atrás",
-      "porque": "A Meta gastou mais em capex do que gerou de caixa no 3º trimestre e já deve uns US$ 84 bilhões em bonds. <b>É a cobra pagando o banquete no cartão</b>, e o juro que ela paga subiu."
+      "data": "2026-12-31",
+      "fonte": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/",
+      "titulo": "Nasdaq cai quase 1% no último dia do ano; Nvidia recua",
+      "porque": "A Nasdaq fechou 2026 em 24.493 pontos, quarta queda seguida, com a Nvidia pressionada por uma investigação de desvio de chips em Singapura. <b>A vantagem dela sobre o marco zero caiu para pouco mais de 1%</b>."
     },
     {
       "data": "2026-12-31",
-      "fonte": "Yahoo Finance (TIKR)",
-      "url": "https://finance.yahoo.com/technology/articles/big-tech-capex-consensus-climbed-111159262.html",
-      "titulo": "Goldman: aposta de capex das big techs chega a US$ 1,9 tri",
-      "porque": "A previsão de gasto de Meta, Alphabet, Amazon, Microsoft e Oracle para 2026 e 2027 subiu US$ 800 bilhões em um ano. <b>Quanto maior a conta, maior o tombo se a receita não vier</b>."
+      "fonte": "Invezz (com The Information e FT)",
+      "url": "https://invezz.com/za/news/2026/12/31/why-oracle-stock-is-down-today",
+      "titulo": "Oracle pode pegar crédito da Broadcom para comprar chips da OpenAI",
+      "porque": "Segundo o The Information, a Broadcom pode emprestar até US$ 15,7 bi para a Oracle comprar chips feitos para a OpenAI, cliente da própria Oracle. <b>É o ouroboros desenhado</b>: a ação caiu mais de 40% no ano e o caixa livre do trimestre ficou negativo em US$ 24,4 bi."
+    },
+    {
+      "data": "2026-12-30",
+      "fonte": "Proactive Investors",
+      "url": "https://www.proactiveinvestors.com/companies/news/1104154/fed-minutes-signal-more-rate-hikes-ahead-in-2027-1104154.html",
+      "titulo": "Ata do Fed cita freio no investimento em IA como risco",
+      "porque": "O Fed colocou a desaceleração do investimento em IA e a fraqueza do setor de tecnologia na lista de riscos para o crescimento. <b>Até o banco central já olha para a cobra</b>, e juro mais alto encarece a dívida das big techs."
     }
   ],
   "contra": [
     {
       "data": "2026-12-30",
-      "fonte": "SpaceMoney",
-      "url": "https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-30-12-2026",
-      "titulo": "No último pregão do ano, Ibovespa recua e dólar vai a R$ 5,70",
-      "porque": "O dólar subiu 0,56% e fechou o ano em R$ 5,705, colado no alvo de R$ 5,7084. <b>Metade da aposta está no fio da navalha</b>."
-    },
-    {
-      "data": "2026-12-28",
-      "fonte": "CNN Brasil, via KioskNews",
-      "url": "https://kiosknews.app/article/115f4f04bdb51c0d",
-      "titulo": "Tesouro vê dívida pública chegando a 92,1% do PIB em 2031",
-      "porque": "A dívida bruta deve fechar 2026 em 83,8% do PIB e os juros comem quase 10% do PIB. <b>É o pedágio fiscal</b> que pode empurrar o dólar para cima."
+      "fonte": "Money Times",
+      "url": "https://www.moneytimes.com.br/dolar-fecha-ultimo-pregao-do-ano-em-alta-de-093-e-acumula-ganhos-de-439-em-2026-davs/",
+      "titulo": "Dólar fecha 2026 a R$ 5,73, acima do alvo da tese",
+      "porque": "O dólar à vista subiu 0,92% no último pregão e terminou o ano com alta de 4,39%. <b>No fechamento oficial, ele já passou do alvo de R$ 5,7084</b>, então essa metade da aposta começa 2027 no vermelho."
     },
     {
       "data": "2026-12-30",
-      "fonte": "Tribuna do Sertão",
-      "url": "https://www.tribunadosertao.com.br/geral/2026/12/30/1056520-investidores-estrangeiros-retiram-r-1458-bilhao-da-b3-em-22-de-dezembro",
-      "titulo": "Estrangeiros já tiraram R$ 18 bilhões da B3 em dezembro",
-      "porque": "Até o dia 22, o saldo do gringo no mês era negativo em R$ 18 bilhões. <b>A fuga para a bolsa brasileira segue no papel</b>, não no fluxo."
+      "fonte": "InfoMoney",
+      "url": "https://www.infomoney.com.br/economia/arcabouco-fiscal-divida-publica-orcamento-2027/",
+      "titulo": "Arcabouço fiscal entra em 2027 sem segurar a dívida",
+      "porque": "A IFI projeta dívida bruta de 86,4% do PIB em 2027 e vê 81,6% de chance de ela passar de 90% até 2030, com o teto de gastos de 2027 já todo ocupado. <b>É o pedágio fiscal em números</b>."
+    },
+    {
+      "data": "2026-12-30",
+      "fonte": "Money Times",
+      "url": "https://www.moneytimes.com.br/ibovespa-fecha-em-queda-de-007-com-cautela-apos-ata-do-fed-e-acumula-alta-de-433-davs/",
+      "titulo": "Ibovespa perde 5,7% em dezembro e Caged mostra vagas fechadas",
+      "porque": "A bolsa fechou o ano em 168.104 pontos, mas caiu 5,74% só em dezembro, e o Caged de novembro veio com 12.751 vagas formais a menos. <b>Sinal de desaceleração</b>, justo o pedágio que a tese teme."
     }
   ]
 }
