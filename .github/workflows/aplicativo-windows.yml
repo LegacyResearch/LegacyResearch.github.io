@@ -27,9 +27,9 @@ jobs:
         run: |
           $env:PASTA_TESTE = "$env:RUNNER_TEMP\teste"; New-Item -ItemType Directory $env:PASTA_TESTE | Out-Null
           Start-Process -Wait dist\Instalar-Sala-da-Legacy.exe -ArgumentList '/S'
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Sala da Legacy.exe' | Select-Object -First 1).FullName
-          Write-Host "instalado em: $exe"; Write-Host "atalho: $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Sala da Legacy.lnk")"
-          Get-Process 'Sala da Legacy' -ErrorAction SilentlyContinue | Stop-Process -Force
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Legacy.exe' | Select-Object -First 1).FullName
+          Write-Host "instalado em: $exe"; Write-Host "atalho: $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Legacy.lnk")"
+          Get-Process 'Legacy' -ErrorAction SilentlyContinue | Stop-Process -Force
           $p = Start-Process $exe -ArgumentList '--teste' -PassThru; if (-not $p.WaitForExit(120000)) { throw 'não terminou' }
           Get-Content "$env:PASTA_TESTE\resultado.json"
           Get-FileHash dist\Instalar-Sala-da-Legacy.exe
@@ -48,7 +48,20 @@ jobs:
         run: |
           $v = "v$((Get-Content package.json | ConvertFrom-Json).version)"
           gh release view $v 2>$null | Out-Null
-          if ($LASTEXITCODE -ne 0) { gh release create $v --title "Sala da Legacy para Windows $v" --notes "Instalador da Sala da Legacy. Para entrar é preciso ter o login do team." }
-          gh release upload $v dist/Instalar-Sala-da-Legacy.exe --clobber
+          if ($LASTEXITCODE -ne 0) { gh release create $v --title "Legacy para Windows $v" --notes "Escritório digital da Legacy. Para entrar é preciso ter o login do team." }
+          gh release upload $v dist/Instalar-Sala-da-Legacy.exe dist/Instalar-Sala-da-Legacy.exe.blockmap dist/latest.yml --clobber
           if ($LASTEXITCODE -ne 0) { exit 1 }
           exit 0
+      - name: O programa antigo se atualiza sozinho?
+        run: |
+          Start-Sleep 20
+          npx electron-builder --win nsis --x64 --publish never '-c.extraMetadata.version=1.0.9' '-c.directories.output=velho'
+          Get-Process 'Legacy' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Process -Wait velho\Instalar-Sala-da-Legacy.exe -ArgumentList '/S'
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Legacy.exe' | Select-Object -First 1).FullName
+          Get-Process 'Legacy' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Write-Host "antes: $((Get-Item $exe).VersionInfo.ProductVersion)"
+          Start-Process $exe -ArgumentList '--teste-atualiza'
+          $quer = (Get-Content package.json | ConvertFrom-Json).version; $v = ''
+          for ($i = 0; $i -lt 24; $i++) { Start-Sleep 10; $v = (Get-Item $exe -ErrorAction SilentlyContinue).VersionInfo.ProductVersion; if ($v -like "$quer*") { break } }
+          Write-Host "depois: $v"; if ($v -notlike "$quer*") { exit 1 }

@@ -509,7 +509,7 @@ $('drop').addEventListener('click', e => { const b = e.target.closest('[data-ir]
 // ---------- Login e senha ----------
 $('f-login').addEventListener('submit', async e => { e.preventDefault(); msg('m-login', 'Entrando…');
   const {error} = await sb.auth.signInWithPassword({email:$('l-email').value.trim(), password:$('l-senha').value});
-  if (error) return msg('m-login', 'E-mail ou senha incorretos.', 'err'); msg('m-login', ''); if (/[?&]de=sala/.test(location.search)) return location.replace('app.html#time'); iniciar(); });
+  if (error) return msg('m-login', 'E-mail ou senha incorretos.', 'err'); msg('m-login', ''); if (/[?&]de=sala/.test(location.search)) return location.replace('app.html#time'); if (parent !== self) parent.postMessage({tipo:'legacy-entrou'}, location.origin); iniciar(); });
 $('esqueci').addEventListener('click', async () => { const email = $('l-email').value.trim();
   if (!email) return msg('m-login', 'Escreva seu e-mail no campo acima e clique de novo.', 'err');
   const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
@@ -890,7 +890,7 @@ iniciar();
 }
 </script>
 <script>if (/Windows NT/.test(navigator.userAgent) && !window.legacyApp) document.getElementById('it-baixar').classList.remove('hide');</script>
-<script src="team-inicio.js?v=6"></script>
+<script src="team-inicio.js?v=7"></script>
 <script src="desafios.js?v=1"></script>
 </body>
 </html>
