@@ -26,6 +26,9 @@ GRAFICO = {"Bolsa e dólar": "ibov", "Juros no Brasil": "ibov", "Inflação": "d
            "Petróleo e combustíveis": "brent", "Ouro": "ouro", "Criptomoedas": "btc", "Regras de cripto": "btc", "Comércio entre países": "dolar", "China": "ibov", "Minério e aço": "ibov"}
 
 
+ANTERIOR = {}
+
+
 def num(v, casas=2):
     return f"{v:,.{casas}f}".replace(",", "x").replace(".", ",").replace("x", ".")
 
@@ -38,24 +41,50 @@ def preco(a, v):
     return f"{a[4]}{num(v, a[3])}{a[5]}"
 
 
+def troca_de_contrato(yf, tk, ultimo):
+    """Petróleo e ouro são contratos que vencem. No dia da troca, a série contínua compara o contrato novo com o velho e erra a
+    variação. Aqui o robô acha o contrato do preço de hoje e devolve o fechamento anterior dele mesmo."""
+    raiz, bolsa = {"BZ=F": ("BZ", "NYM"), "GC=F": ("GC", "CMX")}[tk]
+    d = ultimo[0]
+    for i in range(0, 5):
+        m = d.month + i
+        cod = f"{raiz}{'FGHJKMNQUVXZ'[(m - 1) % 12]}{(d.year + (m - 1) // 12) % 100:02d}.{bolsa}"
+        try:
+            f = yf.Ticker(cod).history(period="15d")["Close"].dropna()
+        except Exception:
+            continue
+        l = [(i2.date(), float(v)) for i2, v in f.items()]
+        if len(l) > 1 and l[-1][0] == d and abs(l[-1][1] / ultimo[1] - 1) < .0005:
+            return l[-2][1]
+    return None
+
+
 def buscar():
-    """Fechamentos diários de cada ativo, do mais antigo ao mais novo."""
+    """Fechamentos diários de cada ativo, do mais antigo ao mais novo, e o fechamento anterior certo de quem troca de contrato."""
     import yfinance as yf
     s = {}
+    ANTERIOR.clear()
     for a in ATIVOS:
         try:
             f = yf.Ticker(a[2]).history(period="2y")["Close"].dropna()
             l = [(i.date(), float(v)) for i, v in f.items()]
             if len(l) > 130:
                 s[a[0]] = l
+                if a[2] in ("BZ=F", "GC=F"):
+                    p = troca_de_contrato(yf, a[2], l[-1])
+                    print("contrato:", a[1], l[-1], "anterior na série", l[-2][1], "no mesmo contrato", p, file=sys.stderr)
+                    if p:
+                        ANTERIOR[a[0]] = p
         except Exception as e:
             print("preços:", a[1], type(e).__name__, file=sys.stderr)
     return s
 
 
-def conta(l):
+def conta(l, anterior=None):
     d, c = l[-1]
     var = [(l[i][1] / l[i - 1][1] - 1) * 100 for i in range(1, len(l))]
+    if anterior:
+        var[-1] = (c / anterior - 1) * 100
     antes = lambda f: next((v for x, v in reversed(l) if f(x)), None)
     seg = d - dt.timedelta(days=d.weekday())
     desde = lambda b: (c / b - 1) * 100 if b else None
@@ -115,7 +144,7 @@ def mercado(dia, series):
     """Devolve (matérias, gráficos, abertura). A primeira matéria é o destaque: o movimento mais fora do comum do dia."""
     lim = dt.date.fromisoformat(dia)
     series = {k: [x for x in l if x[0] <= lim] for k, l in series.items()}
-    k = {i: conta(l) for i, l in series.items() if len(l) > 130}
+    k = {i: conta(l, ANTERIOR.get(i)) for i, l in series.items() if len(l) > 130}
     ms = [materia(a, k[a[0]], dia, k) for a in ATIVOS if a[0] in k and a[0] != "nasdaq"]
     ms.sort(key=lambda m: (m["velho"], -(m["forca"] + (.5 if m["ativo"] == "ibov" else 0))))
     graf = {}
@@ -177,7 +206,7 @@ def confere(r, fonte):
         corpo = " ".join(r["texto"])
     except (KeyError, TypeError):
         return "veio incompleta"
-    if not (isinstance(r["texto"], list) and 1 <= len(r["texto"]) <= 5) or not 50 <= len(corpo.split()) <= 260 or len(r["titulo"]) > 130:
+    if not (isinstance(r["texto"], list) and 1 <= len(r["texto"]) <= 5) or not 30 <= len(corpo.split()) <= 260 or len(r["titulo"]) > 130:
         return "tamanho fora do combinado"
     fora = numeros_de(tudo) - numeros_de(fonte)
     if fora:
@@ -216,7 +245,7 @@ def pergunta(sistema, dados):
 
 def material(topicos):
     """O que vai para a mesa do redator."""
-    return [{"id": n["id"], "assunto": n["tema"], "titulo_da_fonte": n["t"], "material": "\n".join(n.get("_corpo", []))} for l in topicos.values() for n in l if sum(len(c.split()) for c in n.get("_corpo", [])) >= 60]
+    return [{"id": n["id"], "assunto": n["tema"], "titulo_da_fonte": n["t"], "material": "\n".join(n.get("_corpo", []))} for l in topicos.values() for n in l if sum(len(c.split()) for c in n.get("_corpo", [])) >= 25]
 
 
 def aplicar(topicos, textos):

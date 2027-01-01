@@ -77,7 +77,7 @@ TEMAS = [
 # assuntos que não entram, mesmo que falem de dinheiro
 CORTES = [
     (r"goleiro|futebol|jogador|boxead|\bboxe\b|\batletas?\b|\bufc\b|morre aos|mega da virada|\bfilmes?\b|celebridade|reveillon|fogos|show(s)?\b|loteria|mega-sena|horoscopo|novela|bbb\b", "não é de mercado"),
-    (r"quanto (renderam|rende)|onde investir|veja (como|onde)|onde estao as oportunidades|imersao|curso|dominar a tecnica|feriados|folgas|passo a passo|o que esperar de etfs", "serviço ou propaganda"),
+    (r"quanto (renderam|rende)|veja o que aconteceu|onde investir|veja (como|onde)|onde estao as oportunidades|imersao|curso|dominar a tecnica|feriados|folgas|passo a passo|o que esperar de etfs", "serviço ou propaganda"),
 ]
 NOMES = {"brasil": "Brasil", "internacional": "Internacional", "commodities": "Commodities", "cripto": "Criptomoedas"}
 VAZIAS = set("a o as os de da do das dos em no na nos nas e ou para por com sem que se um uma ao aos mais menos sobre apos ate como diz veja contra entre".split())
@@ -179,18 +179,13 @@ def banco(metodo, caminho, corpo=None):
         return json.loads(t) if t else None
 
 
-def numeros(dia):
-    """Últimos fechamentos. Se o Yahoo falhar, usa o que o robô das teses já guardou."""
-    lista = [("Ibovespa", "^BVSP", 0), ("Dólar", "BRL=X", 2), ("S&P 500", "^GSPC", 0), ("Nasdaq", "^IXIC", 0), ("Petróleo Brent", "BZ=F", 2), ("Ouro", "GC=F", 0), ("Bitcoin", "BTC-USD", 0)]
+def numeros(dia, series):
+    """A faixa de preços do alto da página. Se o Yahoo falhar, usa o que o robô das teses já guardou."""
     saida = []
-    try:
-        import yfinance as yf
-        for nome, tk, casas in lista:
-            f = yf.Ticker(tk).history(period="7d")["Close"].dropna()
-            if len(f) > 1:
-                saida.append({"nome": nome, "valor": round(float(f.iloc[-1]), casas), "casas": casas, "var": round((f.iloc[-1] / f.iloc[-2] - 1) * 100, 2), "dia": f.index[-1].date().isoformat()})
-    except Exception as e:
-        print("Yahoo:", e, file=sys.stderr)
+    for a in materias.ATIVOS:
+        if a[0] in series:
+            k = materias.conta(series[a[0]], materias.ANTERIOR.get(a[0]))
+            saida.append({"nome": a[1], "valor": round(k["c"], a[3]), "casas": a[3], "var": round(k["var"], 2), "dia": k["d"].isoformat()})
     if not saida:
         try:
             a, b = [x for x in csv.DictReader(open(RAIZ / "dados/teses/ouroboros/placar.csv", encoding="utf-8")) if x["data"] <= dia][-2:]
@@ -291,8 +286,10 @@ def principal():
         except Exception as e:
             avisos.append(f"Redação: {type(e).__name__}")      # sem os textos, a edição sai do mesmo jeito
         agora = dt.datetime.now(BRT)
+    series = {}
     try:
-        mats, graf, resumo = materias.mercado(dia, materias.buscar() if not teste else {})
+        series = materias.buscar() if not teste else {}
+        mats, graf, resumo = materias.mercado(dia, series)
     except Exception as e:
         mats, graf, resumo = [], {}, ""
         avisos.append(f"Mercado: não deu para escrever ({type(e).__name__})")
@@ -309,7 +306,7 @@ def principal():
             avisos.append(f"Pregão: a fonte de preços não respondeu ({type(e).__name__})")
     campeas = sorted(((-v[0]["nota"], i, k) for i, (k, v) in enumerate(topicos.items()) if v))[:3]      # empate: Brasil primeiro
     rel = {"dia": dia, "gerado": agora.astimezone(BRT).isoformat(timespec="minutes"), "teste": bool(teste), "abertura": (resumo + " " if resumo else "") + abertura(topicos), "escrita_por": "IA" if escritas else "regras", "escritas": escritas, "materias": mats, "graficos": graf,
-           "destaques": [{"topico": k, **topicos[k][0]} for *_, k in campeas], "topicos": topicos, "pregao": preg, "numeros": numeros(dia), "indicadores": ind["lista"], "indicadores_dia": ind["dia"], "vistos": ind["vistos"], "focus": foco,
+           "destaques": [{"topico": k, **topicos[k][0]} for *_, k in campeas], "topicos": topicos, "pregao": preg, "numeros": numeros(dia, series), "indicadores": ind["lista"], "indicadores_dia": ind["dia"], "vistos": ind["vistos"], "focus": foco,
            "bastidores": {"lidas": len(achados), "repetidas": repetidas, "cortadas": cortadas, "avisos": avisos, "fontes": sorted({a["fonte"] for a in achados})}}
     if teste:
         SAIDA.mkdir(parents=True, exist_ok=True)
