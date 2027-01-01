@@ -19,7 +19,7 @@ Uso:  python noticias.py                 (edição de verdade)
 Se um dia quiserem uma IA escrevendo a abertura, preencham LEGACY_IA_URL, LEGACY_IA_CHAVE e LEGACY_IA_MODELO nos segredos do GitHub.
 Serve qualquer empresa com API no formato "chat/completions". Sem isso, a abertura é montada pelas regras.
 """
-import csv, datetime as dt, email.utils, html, json, os, re, sys, unicodedata, urllib.request
+import csv, datetime as dt, email.utils, html, json, os, re, sys, time, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -265,10 +265,20 @@ def principal():
     if not teste and not ensaio:
         conf = banco("GET", "robo_config?id=eq.1&select=hora")
         hora = (conf[0]["hora"] if conf else "19:00")[:5]
-        if not refaz and banco("GET", f"noticias?dia=eq.{dia}&select=dia"):
-            print("A edição de hoje já saiu."); return
-        if agora.strftime("%H:%M") < hora and "--agora" not in sys.argv and not refaz:
-            print(f"Ainda não são {hora}."); return
+        # o GitHub atrasa horas para chamar: quem chega antes do horário espera aqui, relendo o horário a cada 5 minutos
+        fim = agora + dt.timedelta(hours=5, minutes=25)
+        while True:
+            if not refaz and banco("GET", f"noticias?dia=eq.{dia}&select=dia"):
+                print("A edição de hoje já saiu."); return
+            if agora.strftime("%H:%M") >= hora or "--agora" in sys.argv or refaz:
+                break
+            alvo = agora.replace(hour=int(hora[:2]), minute=int(hora[3:5]), second=0, microsecond=0)
+            if alvo > fim:
+                print(f"Ainda não são {hora}, e falta muito: a próxima chamada cuida."); return
+            time.sleep(min(300, max(5, (alvo - agora).total_seconds() + 1)))
+            agora = dt.datetime.now(BRT)
+            conf = banco("GET", "robo_config?id=eq.1&select=hora")
+            hora = (conf[0]["hora"] if conf else "19:00")[:5]
     achados, avisos = reporter(agora, teste)
     if not achados and avisos:
         sys.exit("Nenhuma fonte respondeu: " + "; ".join(avisos))      # não publica relatório vazio por falha de internet

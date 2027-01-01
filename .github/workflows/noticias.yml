@@ -2,7 +2,10 @@ name: Robô das Notícias
 
 on:
   schedule:
-    - cron: "6,21,36,51 * * * *"   # a cada 15 minutos; o robô só trabalha no horário que o time escolheu, uma vez por dia
+    - cron: "6,21,36,51 * * * *"   # o GitHub atrasa horas; quem chega até 5h25 antes do horário fica esperando. Sai uma edição por dia
+  workflow_run:                     # mais chances de chegar a tempo: vai junto com os outros robôs do site
+    workflows: ["Agenda do dia (indicadores)", "Velas do Ibovespa e conferência das teses"]
+    types: [completed]
   push:                             # mudou o robô? ensaia com as fontes reais, sem gravar nem avisar ninguém
     branches: [main]
     paths: [noticias.py, indicadores.py, pregao.py, .github/workflows/noticias.yml]
@@ -17,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: noticias
+  group: noticias-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'hora' || github.event_name }}   # o botão não fica preso atrás de quem espera
   cancel-in-progress: false
 
 jobs:
