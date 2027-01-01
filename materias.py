@@ -91,7 +91,7 @@ def conta(l, anterior=None):
     seq = 1
     while seq < len(var) and var[-seq - 1] * var[-1] > 0:
         seq += 1
-    tri = l[-63:]
+    tri = [x for x in l if x[0] >= d - dt.timedelta(days=91)]
     return {"d": d, "c": c, "var": var[-1], "normal": statistics.median(abs(v) for v in var[-21:-1]), "seq": seq,
             "semana": desde(antes(lambda x: x < seg)), "mes": desde(antes(lambda x: (x.year, x.month) < (d.year, d.month))), "ano": desde(antes(lambda x: x.year < d.year)),
             "alto": max(tri, key=lambda x: x[1]), "baixo": min(tri, key=lambda x: x[1])}
@@ -150,7 +150,8 @@ def mercado(dia, series):
     graf = {}
     for a in ATIVOS:
         if a[0] in k:
-            l, q = series[a[0]][-126:], k[a[0]]
+            q = k[a[0]]
+            l = [x for x in series[a[0]] if x[0] >= q["d"] - dt.timedelta(days=183)]
             graf[a[0]] = {"nome": a[1], "casas": a[3], "antes": a[4], "depois": a[5], "ini": l[0][0].isoformat(), "dias": [(x[0] - l[0][0]).days for x in l], "v": [round(x[1], a[3] + (1 if a[3] else 0)) for x in l],
                           "var": round(q["var"], 2), "mes": round(q["mes"], 2) if q["mes"] is not None else None}
     novos = [m for m in ms if not m["velho"]]
