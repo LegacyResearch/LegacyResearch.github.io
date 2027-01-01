@@ -8,7 +8,7 @@ on:
     types: [completed]
   push:                             # mudou o robô? ensaia com as fontes reais, sem gravar nem avisar ninguém
     branches: [main]
-    paths: [noticias.py, indicadores.py, pregao.py, .github/workflows/noticias.yml]
+    paths: [noticias.py, indicadores.py, pregao.py, materias.py, .github/workflows/noticias.yml]
   workflow_dispatch:                # botão para mandar na hora
     inputs:
       refazer:
@@ -36,7 +36,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://dggwdkssypuamjyshkmg.supabase.co' }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          LEGACY_IA_URL: ${{ secrets.LEGACY_IA_URL }}          # só se um dia ligarem uma IA; vazio = regras
+          LEGACY_IA_URL: ${{ secrets.LEGACY_IA_URL }}          # reserva: com a chave, uma IA de fora escreve no lugar do Claude
           LEGACY_IA_CHAVE: ${{ secrets.LEGACY_IA_CHAVE }}
           LEGACY_IA_MODELO: ${{ secrets.LEGACY_IA_MODELO }}
         run: python noticias.py ${{ inputs.refazer && '--refazer' || github.event_name == 'workflow_dispatch' && '--agora' || github.event_name == 'push' && '--ensaio' || '' }}
