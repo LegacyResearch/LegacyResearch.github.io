@@ -59,7 +59,7 @@ iframe.on{opacity:1;visibility:visible;transition:opacity .16s ease-out}
 <iframe id="f-team" title="Trabalho do time" data-src="team.html"></iframe>
 </main>
 <footer class="est"><span id="rede"><i></i>Conectado</span><span id="dica-t">Ctrl+1 a Ctrl+4 troca de lugar</span><span id="ver"></span></footer></div>
-<div id="troca" role="dialog" aria-modal="true" aria-labelledby="troca-t" hidden><div><h2 id="troca-t">Saiu o aplicativo novo</h2><p>Este é o antigo. O novo tem cara de programa e se atualiza sozinho. É a última vez que você precisa baixar.</p><ol><li>Clique em <b>Baixar o novo</b>.</li><li>Feche este aqui: botão direito no ícone da Legacy, perto do relógio, e <b>Sair</b>.</li><li>Abra o arquivo baixado. O seu login continua valendo.</li></ol><div><button type="button" id="troca-b">Baixar o novo</button><button type="button" id="troca-d">Depois</button></div></div></div>
+<div id="troca" role="dialog" aria-modal="true" aria-labelledby="troca-t" hidden><div><h2 id="troca-t">Saiu o aplicativo novo</h2><p>Este é o antigo. O novo tem cara de programa e se atualiza sozinho. É a última vez que você precisa baixar.</p><ol><li>Clique em <b>Baixar o novo</b>.</li><li>Abra o arquivo baixado. Ele fecha este aqui e instala por cima.</li><li>Use o atalho novo, <b>Legacy</b>. Se pedir, entre com o mesmo login do team.</li></ol><div><button type="button" id="troca-b">Baixar o novo</button><button type="button" id="troca-d">Depois</button></div></div></div>
 <button type="button" id="nova" hidden>A sala foi atualizada. Abrir a versão nova</button>
 <script>{
 const PROG = !!window.legacyApp; if (!PROG) document.getElementById('f-team').remove();   // no navegador, o site do team continua sendo uma página à parte
