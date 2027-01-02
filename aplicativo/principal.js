@@ -22,6 +22,8 @@ else {
 function visivel(v){ if (jan && daCasa(jan.webContents.getURL())) jan.webContents.executeJavaScript(`window.legacyJanela && legacyJanela(${v})`).catch(() => {}); }
 function abrir(){ if (!jan) return; if (jan.isMinimized()) jan.restore(); jan.show(); jan.focus(); visivel(true); }
 
+const barra = color => ({color, symbolColor:'#C9D0D8', height:37});   // preta na abertura, da cor do programa depois
+
 function comecar(){
   nativeTheme.themeSource = 'dark';
   const deixa = (wc, p, o) => ['notifications', 'media', 'display-capture'].includes(p) && daCasa(o);   // avisos, e microfone e tela para a reunião
@@ -33,7 +35,7 @@ function comecar(){
   session.defaultSession.setPermissionCheckHandler((wc, p, o) => deixa(wc, p, o));
   let escondido = process.argv.includes('--escondido'); if (fs.existsSync(MARCA)) { escondido = true; fs.rmSync(MARCA, {force:true}); }
   let b = {width:1440, height:900}; try { const g = JSON.parse(fs.readFileSync(GUARDA, 'utf8')); if (screen.getAllDisplays().some(d => g.x < d.workArea.x + d.workArea.width - 100 && g.x + g.width > d.workArea.x + 100 && g.y >= d.workArea.y - 10 && g.y < d.workArea.y + d.workArea.height - 60)) b = g; } catch (_) {}
-  jan = new BrowserWindow({...b, minWidth:760, minHeight:560, show:!escondido, title:'Legacy', titleBarStyle:'hidden', titleBarOverlay:{color:'#0B0D10', symbolColor:'#C9D0D8', height:37}, icon:path.join(__dirname, 'icone.png'), backgroundColor:'#0A0C14', autoHideMenuBar:true,
+  jan = new BrowserWindow({...b, minWidth:760, minHeight:560, show:!escondido, title:'Legacy', titleBarStyle:'hidden', titleBarOverlay:barra('#000000'), icon:path.join(__dirname, 'icone.png'), backgroundColor:'#000000', autoHideMenuBar:true,
     webPreferences:{preload:path.join(__dirname, 'ponte.js'), contextIsolation:true, sandbox:true, nodeIntegration:false, backgroundThrottling:false, additionalArguments:['--versao-legacy=' + app.getVersion()]}});   // sem freio: as mensagens chegam com a janela fechada
   Menu.setApplicationMenu(null); if (b.max && !escondido) jan.maximize();
   const guarda = () => { try { fs.writeFileSync(GUARDA, JSON.stringify({...jan.getNormalBounds(), max:jan.isMaximized()})); } catch (_) {} };
@@ -53,6 +55,8 @@ function comecar(){
   jan.on('close', e => { guarda(); if (saindo) return; e.preventDefault(); jan.hide(); visivel(false); });
   jan.on('minimize', () => visivel(false)); jan.on('restore', () => visivel(true)); jan.on('show', () => visivel(true));
   ipcMain.on('abrir', e => { if (daCasa(e.senderFrame && e.senderFrame.url)) abrir(); });
+  ipcMain.on('pronto', e => { if (daCasa(e.senderFrame && e.senderFrame.url)) jan.setTitleBarOverlay(barra('#0B0D10')); });
+  w.on('did-start-navigation', d => { if (d.isMainFrame && !d.isSameDocument) jan.setTitleBarOverlay(barra('#000000')); });
   ipcMain.on('tentar', () => jan.loadURL(CASA));
   ipcMain.on('pisca', e => { if (daCasa(e.senderFrame && e.senderFrame.url) && !jan.isFocused()) jan.flashFrame(true); }); jan.on('focus', () => jan.flashFrame(false));
   const at = require('./atualiza.js')({app, jan, MARCA, sair:() => { saindo = true; }});
@@ -68,6 +72,7 @@ function comecar(){
     {label:'Abrir junto com o Windows', type:'checkbox', checked:app.getLoginItemSettings(inicio).openAtLogin, click:i => { app.setLoginItemSettings({openAtLogin:i.checked, ...inicio}); menu(); }},
     {type:'separator'},
     {label:'Versão ' + app.getVersion(), enabled:false}, {label:'Sair', click:() => app.quit()}]));
-  menu(); jan.loadURL(CASA);
-  if (TESTE) require('./teste.js')({app, jan, abrir, SITE});
+  menu(); if (TESTE) require('./teste.js')({app, jan, abrir, SITE});
+  const casa = () => { w.once('did-navigate', () => w.navigationHistory.clear()); jan.loadURL(CASA).catch(() => {}); };   // a abertura fica na tela até o site chegar
+  jan.loadFile(path.join(__dirname, 'abertura.html')).then(casa, casa);
 }

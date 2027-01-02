@@ -1,7 +1,7 @@
 {
   "name": "sala-da-legacy",
   "productName": "Legacy",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "O escritório digital da Legacy Research no Windows.",
   "author": "Legacy Research",
   "private": true,
@@ -16,6 +16,7 @@
       "principal.js",
       "ponte.js",
       "sem-internet.html",
+      "abertura.html",
       "icone.png",
       "teste.js",
       "atualiza.js"
